@@ -1,0 +1,233 @@
+{
+  "provenance": {
+    "timestamp_utc": "2026-12-16T23:47:08.462618+00:00",
+    "git_commit": "f1e8f8f68fd1abf8037815e28fddf279df1f5321",
+    "git_dirty": false,
+    "command": "scripts/data_stats.py",
+    "versions": {
+      "python": "3.12.16",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+      "torch": "2.11.0+cu128",
+      "torch_cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "transformers": "5.27.1",
+      "peft": null,
+      "vllm": null,
+      "datasets": "5.2.0",
+      "driver": "| NVIDIA-SMI 620.67.01              KMD Version: 621.01        CUDA UMD Version: 13.5     |"
+    }
+  },
+  "note": "Audit only. Labels are never modified.",
+  "all": {
+    "n_examples": 60000,
+    "counts": {
+      "args": 168172,
+      "args_equal_declared_default": 10777,
+      "args_null": 212,
+      "calls": 100011,
+      "calls_nonflat_schema": 4,
+      "examples_with_explicit_default": 7535,
+      "examples_with_gold_changes_under_lenient": 7535,
+      "examples_with_null": 125,
+      "examples_with_required_no_default_omitted": 275,
+      "examples_with_required_with_default_omitted": 1640,
+      "examples_with_type_mismatch": 1245,
+      "optional_params_omitted": 31556,
+      "required_no_default_omitted": 318,
+      "required_with_default_omitted": 3439,
+      "type_int_for_float": 6636,
+      "type_mismatch": 2752,
+      "type_ok": 158531,
+      "type_unchecked": 253
+    },
+    "type_mismatch_rate_of_checked_args": 0.01638885414991752,
+    "int_for_float_rate_of_checked_args": 0.03951905382952495,
+    "top_type_mismatches": [
+      {
+        "declared": "int",
+        "gold_value_type": "float",
+        "count": 1878
+      },
+      {
+        "declared": "int, optional",
+        "gold_value_type": "float",
+        "count": 139
+      },
+      {
+        "declared": "str, optional",
+        "gold_value_type": "NoneType",
+        "count": 132
+      },
+      {
+        "declared": "float",
+        "gold_value_type": "str",
+        "count": 111
+      },
+      {
+        "declared": "int",
+        "gold_value_type": "str",
+        "count": 106
+      },
+      {
+        "declared": "List[float]",
+        "gold_value_type": "str",
+        "count": 92
+      },
+      {
+        "declared": "int, optional",
+        "gold_value_type": "str",
+        "count": 70
+      },
+      {
+        "declared": "str",
+        "gold_value_type": "int",
+        "count": 45
+      },
+      {
+        "declared": "str, optional",
+        "gold_value_type": "int",
+        "count": 43
+      },
+      {
+        "declared": "int, optional",
+        "gold_value_type": "NoneType",
+        "count": 39
+      },
+      {
+        "declared": "bool, optional",
+        "gold_value_type": "NoneType",
+        "count": 29
+      },
+      {
+        "declared": "List[int]",
+        "gold_value_type": "str",
+        "count": 12
+      },
+      {
+        "declared": "str",
+        "gold_value_type": "NoneType",
+        "count": 10
+      },
+      {
+        "declared": "str, optional",
+        "gold_value_type": "bool",
+        "count": 9
+      },
+      {
+        "declared": "List",
+        "gold_value_type": "str",
+        "count": 6
+      }
+    ],
+    "by_declared_base_type": {
+      "str|ok": 96367,
+      "int|ok": 43609,
+      "float|int_for_float": 6636,
+      "float|ok": 4725,
+      "List[int]|ok": 3632,
+      "List[float]|ok": 3230,
+      "int|mismatch": 2232,
+      "bool|ok": 2170,
+      "list|ok": 872,
+      "List[List[int]]|ok": 673,
+      "List[Union[int|ok": 647,
+      "List|ok": 625,
+      "Tuple[float|ok": 578,
+      "List[str]|ok": 408,
+      "Dict|ok": 402,
+      "Callable[[float]|unchecked": 253,
+      "str|mismatch": 242,
+      "List[List[float]]|ok": 237,
+      "List[Tuple[float|ok": 232,
+      "List[List[str]]|ok": 124,
+      "float|mismatch": 111,
+      "List[float]|mismatch": 92,
+      "bool|mismatch": 38,
+      "List[int]|mismatch": 12,
+      "List|mismatch": 6,
+      "List[Union[int|mismatch": 6,
+      "Tuple[float|mismatch": 6,
+      "List[List[str]]|mismatch": 2,
+      "set|mismatch": 2,
+      "list|mismatch": 1
+    }
+  },
+  "test": {
+    "n_examples": 1000,
+    "counts": {
+      "args": 2820,
+      "args_equal_declared_default": 219,
+      "args_null": 3,
+      "calls": 1707,
+      "examples_with_explicit_default": 141,
+      "examples_with_gold_changes_under_lenient": 141,
+      "examples_with_null": 2,
+      "examples_with_required_no_default_omitted": 2,
+      "examples_with_required_with_default_omitted": 28,
+      "examples_with_type_mismatch": 16,
+      "optional_params_omitted": 469,
+      "required_no_default_omitted": 3,
+      "required_with_default_omitted": 71,
+      "type_int_for_float": 85,
+      "type_mismatch": 39,
+      "type_ok": 2693,
+      "type_unchecked": 3
+    },
+    "type_mismatch_rate_of_checked_args": 0.013844515441959531,
+    "int_for_float_rate_of_checked_args": 0.03017394391196308,
+    "top_type_mismatches": [
+      {
+        "declared": "int",
+        "gold_value_type": "float",
+        "count": 30
+      },
+      {
+        "declared": "int",
+        "gold_value_type": "str",
+        "count": 3
+      },
+      {
+        "declared": "str",
+        "gold_value_type": "int",
+        "count": 2
+      },
+      {
+        "declared": "int, optional",
+        "gold_value_type": "NoneType",
+        "count": 2
+      },
+      {
+        "declared": "float",
+        "gold_value_type": "str",
+        "count": 1
+      },
+      {
+        "declared": "str, optional",
+        "gold_value_type": "NoneType",
+        "count": 1
+      }
+    ],
+    "by_declared_base_type": {
+      "str|ok": 1668,
+      "int|ok": 727,
+      "float|int_for_float": 85,
+      "float|ok": 77,
+      "List[float]|ok": 55,
+      "List[int]|ok": 53,
+      "bool|ok": 51,
+      "int|mismatch": 35,
+      "Tuple[float|ok": 10,
+      "List[Union[int|ok": 10,
+      "list|ok": 8,
+      "List|ok": 8,
+      "List[str]|ok": 8,
+      "List[List[float]]|ok": 8,
+      "List[List[int]]|ok": 5,
+      "List[Tuple[float|ok": 3,
+      "Callable[[float]|unchecked": 3,
+      "str|mismatch": 3,
+      "Dict|ok": 2,
+      "float|mismatch": 1
+    }
+  }
+}
