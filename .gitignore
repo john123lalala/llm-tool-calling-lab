@@ -1,0 +1,18 @@
+# venvs and caches
+.venv*/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# data downloads, checkpoints, adapters (these live outside the repo anyway)
+data/
+checkpoints/
+adapters/
+*.safetensors
+*.bin
+
+# private notes and secrets
+NOTES_zh.md
+.env
