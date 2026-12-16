@@ -22,7 +22,13 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from llmlab.data import load_rows, load_splits
-from llmlab.metrics import aggregate, parse_output, score_example
+from llmlab.metrics import (
+    POSTHOC_NOTE,
+    aggregate,
+    parse_output,
+    posthoc_wrap_brackets,
+    score_example,
+)
 from llmlab.prompts import SYSTEM_INSTRUCTIONS, json_prompt, native_prompt, select_few_shot
 from llmlab.provenance import provenance
 
@@ -128,6 +134,20 @@ def main() -> int:
         r = rows[i]
         s = score_example(parse_output(done[i]["output"], fmt), r["answers"], r["tools"])
         scored.append({**s, "id": i, "n_gold_calls": len(r["answers"])})
+    posthoc = None
+    if fmt == "json":
+        ph_scored, n_repaired = [], 0
+        for i in ids:
+            r = rows[i]
+            parsed, repaired = posthoc_wrap_brackets(done[i]["output"])
+            n_repaired += repaired
+            s = score_example(parsed, r["answers"], r["tools"])
+            ph_scored.append({**s, "n_gold_calls": len(r["answers"])})
+        posthoc = {
+            "note": POSTHOC_NOTE,
+            "n_repaired": n_repaired,
+            "metrics": aggregate(ph_scored),
+        }
     result = {
         "name": name,
         "provenance": provenance(),
@@ -150,6 +170,7 @@ def main() -> int:
             "split_seed": splits["seed"],
         },
         "metrics": aggregate(scored),
+        "posthoc_diagnostic": posthoc,
         "truncated": sum(done[i]["truncated"] for i in ids),
         "runtime": {
             "wall_seconds_this_run": wall,
@@ -166,6 +187,12 @@ def main() -> int:
         + " ".join(f"{m}={a[m]['mean']:.3f}" for m in a)
         + f" truncated={result['truncated']} peak_vram={result['runtime']['peak_vram_gb']:.1f}GB"
     )
+    if posthoc:
+        p = posthoc["metrics"]["all"]
+        print(
+            f"  [post-hoc diagnostic, not a metric] repaired={posthoc['n_repaired']} "
+            + " ".join(f"{m}={p[m]['mean']:.3f}" for m in p)
+        )
     return 0
 
 

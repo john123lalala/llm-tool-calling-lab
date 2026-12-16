@@ -178,3 +178,24 @@ def test_aggregate_groups():
     assert agg["calls_1"]["json_valid"]["n"] == 2
     assert agg["calls_3+"]["tool_selection"]["n"] == 1
     json.dumps(agg)  # serializable
+
+
+# ---- post-hoc diagnostic
+
+
+def test_posthoc_wrap_brackets():
+    from llmlab.metrics import posthoc_wrap_brackets
+
+    one = '{"name": "a", "arguments": {"x": 1}}'
+    assert posthoc_wrap_brackets(one) == ([call("a", x=1)], True)
+    two = one + ', {"name": "b", "arguments": {}}'
+    assert posthoc_wrap_brackets(two) == ([call("a", x=1), call("b")], True)
+    assert posthoc_wrap_brackets("[" + one + "]") == ([call("a", x=1)], False)  # already valid
+    assert posthoc_wrap_brackets("```json\n" + one + "\n```") == ([call("a", x=1)], True)
+    assert posthoc_wrap_brackets("Sure: " + one) == (None, False)  # no text extraction
+    assert posthoc_wrap_brackets("{broken") == (None, False)
+
+
+def test_main_metric_unchanged_by_posthoc():
+    one = '{"name": "search", "arguments": {"q": "a"}}'
+    assert not score(parse_json_output(one), [call("search", q="a")])["json_valid"]

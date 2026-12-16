@@ -176,3 +176,27 @@ def aggregate(scored: list[dict], n_boot: int = 10_000, seed: int = 0) -> dict[s
         g: {m: bootstrap_ci([float(s[m]) for s in rows], n_boot, seed) for m in METRICS}
         for g, rows in groups.items()
     }
+
+
+# ---------------------------------------------------------------- post-hoc diagnostic
+# Added after seeing val smoke-test outputs. NOT a pre-registered metric; never in main tables.
+
+POSTHOC_NOTE = (
+    "Post-hoc diagnostic, NOT a pre-registered metric: outputs that are not a valid list of "
+    "calls but start with '{' and parse after wrapping in '[ ]' are repaired before scoring."
+)
+
+
+def posthoc_wrap_brackets(text: str) -> tuple[Any | None, bool]:
+    """Returns (parsed, repaired). If the output is not already a valid list of calls, a bare
+    object or a comma-separated run of objects is wrapped in [ ] if that makes it parse."""
+    parsed = parse_json_output(text)
+    if is_valid_shape(parsed):
+        return parsed, False
+    body = strip_code_fence(text).strip()
+    if not body.startswith("{"):
+        return None, False
+    try:
+        return json.loads("[" + body + "]"), True
+    except (json.JSONDecodeError, ValueError):
+        return None, False
