@@ -20,8 +20,10 @@ import random
 import sys
 import time
 
-import torch
-import torch.nn.functional as F
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
+
+import torch  # noqa: E402
+import torch.nn.functional as F  # noqa: E402
 from peft import LoraConfig, PeftModel, get_peft_model
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -144,12 +146,12 @@ def main() -> int:
     ckpt_steps = sorted({max(1, round(f * total)) for f in cfg["checkpoint_fractions"]})
     stop_at = min(total, args.max_steps) if args.max_steps else total
 
+    torch.cuda.set_per_process_memory_fraction(cfg.get("max_vram_fraction", 1.0))
     base = AutoModelForCausalLM.from_pretrained(
         cfg["model"], dtype=torch.bfloat16, attn_implementation="sdpa", use_kernels=False
     ).cuda()
     if cfg["grad_checkpointing"]:
-        base.gradient_checkpointing_enable()
-        base.enable_input_require_grads()
+        base.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     last = os.path.join(out, "last")
     start = 0
     if os.path.exists(os.path.join(last, "state.pt")):
@@ -190,6 +192,24 @@ def main() -> int:
              "rng_cpu": torch.get_rng_state(), "rng_cuda": torch.cuda.get_rng_state()},
             os.path.join(last, "state.pt"),
         )  # fmt: skip
+
+    # Memory preflight: forward+backward on the batch with the most tokens, no optimizer step.
+    # RNG state is saved and restored, so training is identical with or without it.
+    rng = (torch.get_rng_state(), torch.cuda.get_rng_state())
+    worst = max(schedule, key=lambda b: len(b) * max(lengths[i] for i in b))
+    torch.cuda.reset_peak_memory_stats()
+    pb = {k: v.cuda() for k, v in collate([examples[i] for i in worst], tok.pad_token_id).items()}
+    with torch.autocast("cuda", dtype=torch.bfloat16):
+        target_loss(model, pb)[0].backward()
+    opt.zero_grad(set_to_none=True)
+    del pb
+    preflight_vram = torch.cuda.max_memory_allocated() / 1e9
+    torch.set_rng_state(rng[0])
+    torch.cuda.set_rng_state(rng[1])
+    print(
+        f"  preflight: worst batch {len(worst)}x{max(lengths[i] for i in worst)} tokens, "
+        f"peak {preflight_vram:.2f} GB"
+    )
 
     torch.cuda.reset_peak_memory_stats()
     log = open(os.path.join(out, "log.jsonl"), "a")
@@ -261,6 +281,7 @@ def main() -> int:
         "total_params": total_params,
         "wall_seconds": wall,
         "peak_vram_gb_this_session": torch.cuda.max_memory_allocated() / 1e9,
+        "preflight_worst_batch_peak_vram_gb": preflight_vram,
     }
     with open(os.path.join(out, "summary.json"), "w") as f:
         json.dump(summary, f, indent=2)
