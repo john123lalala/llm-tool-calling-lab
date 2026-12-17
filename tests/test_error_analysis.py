@@ -71,3 +71,14 @@ def test_gold_flags_and_type_at_diff():
     d = ea.classify([c("f", n=2, s="x")], row)["diffs"][0]
     assert d["gold_type"] == "mismatch" and d["pred_type"] == "ok"
     assert ea.gold_flags(dict(ROW, answers=[c("f", n=1)])) == ["gold_omits_required"]
+
+
+def test_in_query_and_placeholder():
+    assert ea.in_query("Paris", "weather in paris today") is True
+    assert ea.in_query(3, "the next 3 days") is True
+    assert ea.in_query(3.0, "the next 3 days") is True
+    assert ea.in_query("London", "weather in Paris") is False
+    assert ea.in_query(True, "anything") is None
+    row = dict(ROW, query="Look up n=5 for <x>", answers=[c("f", n=5, s="<some_id>")])
+    d = ea.classify([c("f", n=5, s="abc")], row)["diffs"][0]
+    assert d["gold_placeholder"] is True and d["gold_in_query"] is False

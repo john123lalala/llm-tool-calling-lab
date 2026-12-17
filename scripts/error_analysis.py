@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import itertools
 import json
+import re
 from collections import Counter
 
 from llmlab.audit import flat_params, is_optional, type_check
@@ -39,6 +40,19 @@ REASON_ORDER = [
     "omitted_optional_or_default",
     "extra_explicit_default",
 ]
+
+
+_PLACEHOLDER = re.compile(r"^\s*<[^<>]+>\s*$")
+
+
+def in_query(v, query: str) -> bool | None:
+    """Whether a scalar gold value appears verbatim (case-insensitive) in the query."""
+    if isinstance(v, bool) or v is None or isinstance(v, (list, dict)):
+        return None
+    text = v.strip() if isinstance(v, str) else repr(v)
+    if isinstance(v, float) and v.is_integer():
+        text = str(int(v))
+    return bool(text) and text.casefold() in query.casefold()
 
 
 def _num(v) -> bool:
@@ -143,6 +157,12 @@ def classify(pred, row: dict) -> dict:
         ps = [c for c in pred if c["name"] == name]
         gs = [c for c in gold if c["name"] == name]
         diffs += align(ps, gs, specs.get(name))
+    for d in diffs:
+        if "gold" in d:
+            d["gold_in_query"] = in_query(d["gold"], row["query"])
+            d["gold_placeholder"] = isinstance(d["gold"], str) and bool(
+                _PLACEHOLDER.match(d["gold"])
+            )
     reasons = sorted({d["reason"] for d in diffs}, key=REASON_ORDER.index)
     return {"primary": reasons[0] if reasons else "unexplained", "reasons": reasons, "diffs": diffs}
 
@@ -186,8 +206,25 @@ def main() -> None:
             "pred": pred,
         })  # fmt: skip
 
+    def value_split(sel: list[dict]) -> dict:
+        """For the primary diff of each example: is the gold value in the query / a placeholder?"""
+        out = Counter()
+        for x in sel:
+            d = next((d for d in x["diffs"] if d["reason"] == x["primary"]), None)
+            if d is None or "gold" not in d:
+                continue
+            if d.get("gold_placeholder"):
+                tag = "gold_placeholder"
+            elif d.get("gold_in_query") is None:
+                tag = "not_scalar"
+            else:
+                tag = "gold_in_query" if d["gold_in_query"] else "gold_not_in_query"
+            out[f"{x['primary']}|{tag}"] += 1
+        return dict(sorted(out.items()))
+
     def summarize(sel: list[dict]) -> dict:
         return {
+            "primary_by_gold_in_query": value_split(sel),
             "n": len(sel),
             "primary": dict(Counter(x["primary"] for x in sel).most_common()),
             "any_reason": dict(Counter(r for x in sel for r in x["reasons"]).most_common()),
