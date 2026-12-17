@@ -57,8 +57,8 @@ def plot_series(ax, xs, ms, labels) -> None:
         markeredgecolor="white", markeredgewidth=2, capsize=0, elinewidth=1.2, zorder=3,
     )  # fmt: skip
     for x, y, lab in zip(xs, ys, labels, strict=True):
-        ax.annotate(lab, xy=(x, y), xytext=(0, 10), textcoords="offset points", ha="center",
-                    fontsize=9, color=TEXT)  # fmt: skip
+        ax.annotate(lab, xy=(x, y), xytext=(8, 0), textcoords="offset points", ha="left",
+                    va="center", fontsize=9, color=TEXT)  # fmt: skip
 
 
 def main() -> None:
