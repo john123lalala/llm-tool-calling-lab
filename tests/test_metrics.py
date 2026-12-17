@@ -197,5 +197,16 @@ def test_posthoc_wrap_brackets():
 
 
 def test_main_metric_unchanged_by_posthoc():
+    """Bare objects stay invalid in the main metrics; repair exists only in the diagnostic."""
+    from llmlab.metrics import parse_output, posthoc_wrap_brackets
+
     one = '{"name": "search", "arguments": {"q": "a"}}'
-    assert not score(parse_json_output(one), [call("search", q="a")])["json_valid"]
+    gold1 = [call("search", q="a")]
+    gold2 = [call("search", q="a"), call("search", q="a")]
+    cases = [(one, gold1), (one + ", " + one, gold2), ("```json\n" + one + "\n```", gold1)]
+    for text, gold in cases:
+        main = score(parse_output(text, "json"), gold)
+        assert not any(main.values()), text  # main metric: invalid
+        repaired, flag = posthoc_wrap_brackets(text)
+        assert flag and all(score(repaired, gold).values()), text  # diagnostic: repaired
+        assert not score(parse_output(text, "json"), gold)["json_valid"]  # still invalid after

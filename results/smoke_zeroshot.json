@@ -1,0 +1,531 @@
+{
+  "name": "smoke_zeroshot",
+  "provenance": {
+    "timestamp_utc": "2026-12-16T23:58:48.584819+00:00",
+    "git_commit": "5c721751d3d229c96475c02eafb560ac6d01099d",
+    "git_dirty": true,
+    "command": "scripts/eval_baseline.py --mode zeroshot --split val --limit 32 --name smoke_zeroshot",
+    "versions": {
+      "python": "3.12.16",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+      "torch": "2.11.0+cu128",
+      "torch_cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "transformers": "5.27.1",
+      "peft": null,
+      "vllm": null,
+      "datasets": "5.2.0",
+      "driver": "| NVIDIA-SMI 620.67.01              KMD Version: 621.01        CUDA UMD Version: 13.5     |"
+    }
+  },
+  "config": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "adapter": null,
+    "mode": "zeroshot",
+    "output_format": "json",
+    "split": "val",
+    "n_examples": 32,
+    "partial": true,
+    "limit": 32,
+    "few_shot_ids": null,
+    "system_instructions": "You are a function-calling assistant. You can use the tools listed below. Given the user's query, respond with ONLY a JSON list of tool calls, where each call is {\"name\": <tool name>, \"arguments\": {<argument name>: <value>}}. Do not write any other text.",
+    "generation": {
+      "do_sample": false,
+      "num_beams": 1,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "repetition_penalty": 1.0,
+      "max_new_tokens": 384
+    },
+    "batch_size": 16,
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "bootstrap": {
+      "n_boot": 10000,
+      "seed": 0,
+      "ci": 0.95
+    },
+    "split_seed": 42
+  },
+  "metrics": {
+    "all": {
+      "json_valid": {
+        "n": 32,
+        "mean": 0.03125,
+        "ci_low": 0.0,
+        "ci_high": 0.09375
+      },
+      "tool_selection": {
+        "n": 32,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "arg_exact": {
+        "n": 32,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "arg_exact_lenient": {
+        "n": 32,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "calls_1": {
+      "json_valid": {
+        "n": 20,
+        "mean": 0.05,
+        "ci_low": 0.0,
+        "ci_high": 0.15
+      },
+      "tool_selection": {
+        "n": 20,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "arg_exact": {
+        "n": 20,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "arg_exact_lenient": {
+        "n": 20,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "calls_2": {
+      "json_valid": {
+        "n": 10,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "tool_selection": {
+        "n": 10,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "arg_exact": {
+        "n": 10,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "arg_exact_lenient": {
+        "n": 10,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "calls_3+": {
+      "json_valid": {
+        "n": 2,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "tool_selection": {
+        "n": 2,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "arg_exact": {
+        "n": 2,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "arg_exact_lenient": {
+        "n": 2,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    }
+  },
+  "posthoc_diagnostic": {
+    "note": "Post-hoc diagnostic, NOT a pre-registered metric: outputs that are not a valid list of calls but start with '{' and parse after wrapping in '[ ]' are repaired before scoring.",
+    "n_repaired": 30,
+    "metrics": {
+      "all": {
+        "json_valid": {
+          "n": 32,
+          "mean": 0.96875,
+          "ci_low": 0.90625,
+          "ci_high": 1.0
+        },
+        "tool_selection": {
+          "n": 32,
+          "mean": 0.65625,
+          "ci_low": 0.5,
+          "ci_high": 0.8125
+        },
+        "arg_exact": {
+          "n": 32,
+          "mean": 0.46875,
+          "ci_low": 0.28125,
+          "ci_high": 0.625
+        },
+        "arg_exact_lenient": {
+          "n": 32,
+          "mean": 0.5,
+          "ci_low": 0.3125,
+          "ci_high": 0.65625
+        }
+      },
+      "calls_1": {
+        "json_valid": {
+          "n": 20,
+          "mean": 0.95,
+          "ci_low": 0.85,
+          "ci_high": 1.0
+        },
+        "tool_selection": {
+          "n": 20,
+          "mean": 0.9,
+          "ci_low": 0.75,
+          "ci_high": 1.0
+        },
+        "arg_exact": {
+          "n": 20,
+          "mean": 0.7,
+          "ci_low": 0.5,
+          "ci_high": 0.9
+        },
+        "arg_exact_lenient": {
+          "n": 20,
+          "mean": 0.75,
+          "ci_low": 0.55,
+          "ci_high": 0.9
+        }
+      },
+      "calls_2": {
+        "json_valid": {
+          "n": 10,
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "tool_selection": {
+          "n": 10,
+          "mean": 0.2,
+          "ci_low": 0.0,
+          "ci_high": 0.5
+        },
+        "arg_exact": {
+          "n": 10,
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "arg_exact_lenient": {
+          "n": 10,
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "calls_3+": {
+        "json_valid": {
+          "n": 2,
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "tool_selection": {
+          "n": 2,
+          "mean": 0.5,
+          "ci_low": 0.0,
+          "ci_high": 1.0
+        },
+        "arg_exact": {
+          "n": 2,
+          "mean": 0.5,
+          "ci_low": 0.0,
+          "ci_high": 1.0
+        },
+        "arg_exact_lenient": {
+          "n": 2,
+          "mean": 0.5,
+          "ci_low": 0.0,
+          "ci_high": 1.0
+        }
+      }
+    }
+  },
+  "truncated": 1,
+  "runtime": {
+    "wall_seconds_this_run": 2.595899968582671e-05,
+    "examples_this_run": 0,
+    "peak_vram_gb": 0.996322304
+  },
+  "per_example": [
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 2228,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 52841,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 36123,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 16156,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 45222,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 24467,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 39556,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 51861,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 57614,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 24631,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 58584,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 45162,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 4752,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 33290,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 8881,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 29947,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 616,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 27226,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 13235,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 51534,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 12150,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 24956,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 46565,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 2734,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 48752,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 34950,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 7142,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 11381,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 1019,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 39830,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 7457,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 55581,
+      "n_gold_calls": 1
+    }
+  ]
+}
