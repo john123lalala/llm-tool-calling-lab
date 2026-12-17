@@ -1,0 +1,36 @@
+{
+ "provenance": {
+  "timestamp_utc": "2026-12-17T04:28:51.814309+00:00",
+  "git_commit": "cfafab40a773d52df4d38806930613aa871d3868",
+  "git_dirty": false,
+  "command": "scripts/gen_teacher.py --run-summary /home/xin/llm-lab-artifacts/runs/r16_n8000_e1/summary.json --out /home/xin/llm-lab-artifacts/teacher/qwen3b_r16_n8000.jsonl",
+  "use_hub_kernels_env": "NO",
+  "versions": {
+   "python": "3.12.16",
+   "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+   "torch": "2.14.0+cu130",
+   "torch_cuda": "13.0",
+   "gpu": "NVIDIA GeForce RTX 5070 Ti",
+   "transformers": "5.25.1",
+   "peft": "0.22.0",
+   "vllm": "0.35.0",
+   "datasets": "5.2.0",
+   "driver": "| NVIDIA-SMI 620.67.01              KMD Version: 621.01        CUDA UMD Version: 13.5     |"
+  }
+ },
+ "config": {
+  "run_summary": "/home/xin/llm-lab-artifacts/runs/r16_n8000_e1/summary.json",
+  "out": "/home/xin/llm-lab-artifacts/teacher/qwen3b_r16_n8000.jsonl",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "tokenizer": "Qwen/Qwen2.5-0.5B-Instruct",
+  "url": "http://127.0.0.1:8000",
+  "max_new_tokens": 384,
+  "concurrency": 32
+ },
+ "n": 7997,
+ "train_ids_sha256": "cd6fbee18022158f435791082ce1738c74fd94ebfb7cbaede41352f88618106b",
+ "parsable": 7883,
+ "truncated": 34,
+ "arg_exact_vs_gold_report_only": 6142,
+ "labels_file": "/home/xin/llm-lab-artifacts/teacher/qwen3b_r16_n8000.jsonl"
+}
