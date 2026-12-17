@@ -1,0 +1,152 @@
+{
+ "provenance": {
+  "timestamp_utc": "2026-12-17T03:40:02.421136+00:00",
+  "git_commit": "9cf83852ec9a4a4774202f1501c8e1356352e687",
+  "git_dirty": false,
+  "command": "scripts/run_agent_eval.py --system agent --split dev --faults 0.2 --tag r3",
+  "use_hub_kernels_env": "NO",
+  "versions": {
+   "python": "3.12.16",
+   "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+   "torch": "2.14.0+cu130",
+   "torch_cuda": "13.0",
+   "gpu": "NVIDIA GeForce RTX 5070 Ti",
+   "transformers": "5.25.1",
+   "peft": "0.22.0",
+   "vllm": "0.35.0",
+   "datasets": "5.2.0",
+   "driver": "| NVIDIA-SMI 620.67.01              KMD Version: 621.01        CUDA UMD Version: 13.5     |"
+  }
+ },
+ "system": "agent",
+ "split": "dev",
+ "condition": "faults",
+ "config": {
+  "system": "agent",
+  "split": "dev",
+  "faults": 0.2,
+  "fault_seed": 0,
+  "tag": "r3",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "url": "http://localhost:8000/v1/chat/completions",
+  "concurrency": 8,
+  "min_score": 0.0,
+  "bm25_k1": 1.5,
+  "bm25_b": 0.75,
+  "max_steps": 10,
+  "retries": 2,
+  "snippet_chars": 200,
+  "system_prompt": "You are a research assistant. Answer the user's question using only the document collection, which you can access through tools. Use search to find documents and read to see a document's full text. Some questions need several steps, for example finding which company makes a product and then looking up that company. Companies are often referred to by a short name or an abbreviation; a company's profile document says which names it goes by. Tools can occasionally fail with an error; if that happens you may try again. Do not repeat a search you have already made; if the results do not help, read the most promising documents or search with different keywords. Call the answer tool with a short answer: only the value or name asked for, no sentence. Name people by their full name (first and last name). If the answer is not in the documents, call answer with answer \"NOT FOUND\" and an empty citations list. Always finish by calling the answer tool; never reply with plain text. Cite the ids of the documents that contain the facts you used."
+ },
+ "metrics": {
+  "completion": {
+   "all": {
+    "n": 30,
+    "mean": 0.36666666666666664,
+    "ci_low": 0.2,
+    "ci_high": 0.5333333333333333
+   },
+   "single_hop": {
+    "n": 9,
+    "mean": 0.6666666666666666,
+    "ci_low": 0.3333333333333333,
+    "ci_high": 1.0
+   },
+   "multi_hop": {
+    "n": 10,
+    "mean": 0.1,
+    "ci_low": 0.0,
+    "ci_high": 0.3
+   },
+   "comparison": {
+    "n": 7,
+    "mean": 0.2857142857142857,
+    "ci_low": 0.0,
+    "ci_high": 0.5714285714285714
+   },
+   "no_answer": {
+    "n": 4,
+    "mean": 0.5,
+    "ci_low": 0.0,
+    "ci_high": 1.0
+   },
+   "comparison_first": {
+    "n": 4,
+    "mean": 0.5,
+    "ci_low": 0.0,
+    "ci_high": 1.0
+   },
+   "comparison_second": {
+    "n": 3,
+    "mean": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0
+   }
+  },
+  "citation_precision": {
+   "n": 26,
+   "mean": 0.36538461538461536,
+   "ci_low": 0.19230769230769232,
+   "ci_high": 0.5576923076923077
+  },
+  "citation_recall": {
+   "n": 26,
+   "mean": 0.3269230769230769,
+   "ci_low": 0.17307692307692307,
+   "ci_high": 0.5
+  },
+  "citation_recall_gold1": {
+   "n": 9,
+   "mean": 0.6666666666666666,
+   "ci_low": 0.3333333333333333,
+   "ci_high": 1.0
+  },
+  "citation_recall_gold2": {
+   "n": 14,
+   "mean": 0.17857142857142858,
+   "ci_low": 0.03571428571428571,
+   "ci_high": 0.35714285714285715
+  },
+  "citation_recall_gold3": {
+   "n": 3,
+   "mean": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  "no_answer_empty_citations": {
+   "n": 4,
+   "mean": 0.75,
+   "ci_low": 0.25,
+   "ci_high": 1.0
+  },
+  "error_recovery": {
+   "n": 9,
+   "mean": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  "tasks_with_injected_failure": 9,
+  "no_answer_call": 6,
+  "tool_call_parse_rate": 0.945054945054945,
+  "parse_errors": 0,
+  "step_distribution": {
+   "2": 24,
+   "4": 1,
+   "6": 2,
+   "8": 1,
+   "9": 1,
+   "10": 1
+  },
+  "end_reasons": {
+   "answer": 24,
+   "no_tool_call": 5,
+   "out_of_steps": 1
+  },
+  "mean_model_turns": 3.033333333333333,
+  "mean_tool_calls": 2.033333333333333,
+  "mean_prompt_tokens": 3231.633333333333,
+  "mean_completion_tokens": 107.2,
+  "mean_seconds": 2.537904268900214
+ },
+ "trajectories": "results/agent/traj/agent_dev_faults_r3.jsonl"
+}
