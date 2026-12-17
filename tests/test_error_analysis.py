@@ -8,6 +8,7 @@ ea = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ea)
 
 ROW = {
+    "query": "Run f with n=5 for Paris",
     "tools": [
         {
             "name": "f",
