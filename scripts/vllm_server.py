@@ -2,6 +2,7 @@
 
 Usage (runs until killed):
   python scripts/vllm_server.py --name base [--lora toolcall=/path/to/adapter] [--port 8000]
+  python scripts/vllm_server.py --name x --parse-log <saved server log>   (parse only)
 
 Writes ~/llm-lab-artifacts/vllm/<name>_startup.json: idle GPU memory before start, seconds until
 /health is ready, and compile / CUDA-graph timings parsed from the server log. These are startup
@@ -24,14 +25,26 @@ from llmlab.provenance import provenance
 
 ART = os.path.expanduser("~/llm-lab-artifacts/vllm")
 PATTERNS = {
-    "torch_compile_s": r"torch\.compile takes ([\d.]+) s",
+    "torch_compile_s": r"torch\.compile and initial profiling/warmup run together took ([\d.]+) s",
+    "dynamo_transform_s": r"Dynamo bytecode transform time: ([\d.]+) s",
     "graph_capture_s": r"Graph capturing finished in ([\d.]+) sec",
     "init_engine_s": r"init engine .*? took ([\d.]+) seconds",
     "model_load_s": r"Model loading took [\d.]+ Gi?B and ([\d.]+) seconds",
     "kv_cache_gib": r"Available KV cache memory: ([\d.]+) GiB",
     "kv_cache_tokens": r"GPU KV cache size: ([\d,]+) tokens",
-    "attention_backend": r"Using (\w+) (?:attention )?backend",
+    "attention_backend": r"attention \|\s+\d+ \| (\w+)",
+    "model_backend": r"Using (Transformers) modeling backend",
 }
+
+
+def parse_log(text: str) -> dict:
+    parsed = {}
+    for k, pat in PATTERNS.items():
+        m = re.findall(pat, text)
+        if m:
+            v = m[-1].replace(",", "")
+            parsed[k] = v if k in ("attention_backend", "model_backend") else float(v)
+    return parsed
 
 
 def server_cmd(args) -> list[str]:
@@ -58,7 +71,20 @@ def main() -> int:
     ap.add_argument("--gpu-memory-utilization", type=float, default=0.65)
     ap.add_argument("--max-model-len", type=int, default=4096)
     ap.add_argument("--timeout", type=int, default=900)
+    ap.add_argument("--parse-log", default=None, help="only parse a saved server log and exit")
     args = ap.parse_args()
+    if args.parse_log:
+        print(
+            json.dumps(
+                {
+                    "log": args.parse_log,
+                    "provenance": provenance(),
+                    "parsed_from_log": parse_log(open(args.parse_log).read()),
+                },
+                indent=2,
+            )
+        )
+        return 0
     os.makedirs(ART, exist_ok=True)
     log_path = os.path.join(ART, f"{args.name}_server.log")
     idle = gpu_mem_used_mb()
@@ -83,13 +109,7 @@ def main() -> int:
         proc.terminate()
         print("server did not become ready in time")
         return 1
-    text = open(log_path).read()
-    parsed = {}
-    for k, pat in PATTERNS.items():
-        m = re.findall(pat, text)
-        if m:
-            v = m[-1].replace(",", "")
-            parsed[k] = v if k == "attention_backend" else float(v)
+    parsed = parse_log(open(log_path).read())
     info = {
         "name": args.name,
         "provenance": provenance(),
