@@ -1,0 +1,39 @@
+{
+  "timestamp_utc": "2026-12-17T02:28:13.387923+00:00",
+  "git_commit": "24b9541818b38d0f8ab7cddb81a598087b73e318",
+  "passed": true,
+  "checks": {
+    "cuda_available": true,
+    "device_name": "NVIDIA GeForce RTX 5070 Ti",
+    "capability": [
+      12,
+      0
+    ],
+    "arch_list": [
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ],
+    "sm_120_in_build": true,
+    "bf16_matmul_ok": true,
+    "bf16_matmul_rel_err_vs_fp32": 0.0028769266791641712,
+    "bf16_matmul_tflops_4096": 95.25135228956636
+  },
+  "versions": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "cudnn": 92400,
+    "transformers": "5.25.1",
+    "peft": "0.22.0",
+    "vllm": "0.35.0",
+    "driver": {
+      "nvidia_smi_query": "NVIDIA GeForce RTX 5070 Ti, 621.01, 16303 MiB",
+      "nvidia_smi_header": "| NVIDIA-SMI 620.67.01              KMD Version: 621.01        CUDA UMD Version: 13.5     |"
+    }
+  }
+}

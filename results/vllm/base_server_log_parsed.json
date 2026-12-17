@@ -1,0 +1,31 @@
+{
+  "log": "/home/xin/llm-lab-artifacts/vllm/base_server.log",
+  "provenance": {
+    "timestamp_utc": "2026-12-17T02:54:44.690035+00:00",
+    "git_commit": "1004ab123e56e55fbbc06ec9f25a274fe3e919ba",
+    "git_dirty": false,
+    "command": "scripts/vllm_server.py --name x --parse-log /home/xin/llm-lab-artifacts/vllm/base_server.log",
+    "use_hub_kernels_env": "NO",
+    "versions": {
+      "python": "3.12.16",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+      "torch": "2.14.0+cu130",
+      "torch_cuda": "13.0",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "transformers": "5.25.1",
+      "peft": "0.22.0",
+      "vllm": "0.35.0",
+      "datasets": "5.2.0",
+      "driver": "| NVIDIA-SMI 620.67.01              KMD Version: 621.01        CUDA UMD Version: 13.5     |"
+    }
+  },
+  "parsed_from_log": {
+    "torch_compile_s": 4.25,
+    "dynamo_transform_s": 3.49,
+    "graph_capture_s": 3.0,
+    "kv_cache_gib": 8.9,
+    "kv_cache_tokens": 745472.0,
+    "attention_backend": "FLASH_ATTN",
+    "model_backend": "Transformers"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "name": "lora",
+  "provenance": {
+    "timestamp_utc": "2026-12-17T02:37:00.821179+00:00",
+    "git_commit": "7bc9f583280bdbdbeeced78781f97ee105ebb4df",
+    "git_dirty": false,
+    "command": "scripts/vllm_server.py --name lora --lora toolcall=/home/xin/llm-lab-artifacts/runs/r16_full_e1/ckpt_step_3647",
+    "use_hub_kernels_env": "NO",
+    "versions": {
+      "python": "3.12.16",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+      "torch": "2.14.0+cu130",
+      "torch_cuda": "13.0",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "transformers": "5.25.1",
+      "peft": "0.22.0",
+      "vllm": "0.35.0",
+      "datasets": "5.2.0",
+      "driver": "| NVIDIA-SMI 620.67.01              KMD Version: 621.01        CUDA UMD Version: 13.5     |"
+    }
+  },
+  "command": [
+    "/home/xin/venvs/vllm/bin/vllm",
+    "serve",
+    "Qwen/Qwen2.5-0.5B-Instruct",
+    "--port",
+    "8000",
+    "--dtype",
+    "bfloat16",
+    "--gpu-memory-utilization",
+    "0.65",
+    "--max-model-len",
+    "4096",
+    "--generation-config",
+    "vllm",
+    "--no-enable-prefix-caching",
+    "--seed",
+    "0",
+    "--enable-lora",
+    "--max-lora-rank",
+    "16",
+    "--lora-modules",
+    "toolcall=/home/xin/llm-lab-artifacts/runs/r16_full_e1/ckpt_step_3647"
+  ],
+  "gpu_mem_used_mb_idle_before_start": 2071,
+  "gpu_mem_used_mb_after_ready": 12504,
+  "seconds_until_ready": 67.02736517599988,
+  "parsed_from_log": {
+    "graph_capture_s": 11.0,
+    "kv_cache_gib": 8.88,
+    "kv_cache_tokens": 716800.0
+  },
+  "server_pid": 58371,
+  "log": "/home/xin/llm-lab-artifacts/vllm/lora_server.log"
+}

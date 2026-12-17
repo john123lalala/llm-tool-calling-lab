@@ -491,3 +491,166 @@ What the classes say:
   gold (all type mismatches), and in 4 the prediction differs exactly where it follows the
   declared type and the gold does not. The rule only catches type problems, not wrong or
   invented values, so this is a lower bound.
+
+## Experiment 3: serving benchmark (December 2026)
+
+### Setup
+
+- **Engines.** vLLM 0.35.0 OpenAI-compatible server, run twice: base model, and base model plus
+  the Experiment 2 LoRA adapter (`--enable-lora --max-lora-rank 16 --lora-modules
+  toolcall=<ckpt_step_3647>`). Baseline: HF Transformers `generate`, base and LoRA (PEFT,
+  unmerged).
+- **Same software for all speed numbers.** Everything in this section ran in `~/venvs/vllm`:
+  Python 3.12.16, torch 2.14.0+cu130, transformers 5.25.1, vllm 0.35.0, peft 0.22.0,
+  flashinfer-python 0.7.6.post1, triton 3.8.0; driver NVIDIA-SMI 620.67.01 / KMD 621.01, CUDA UMD
+  13.5. The sm_120 checks pass in this venv too (`results/vllm/env_check_vllm_venv.json`).
+  Triton needs a C compiler; `build-essential` (gcc 15.2) was installed for it.
+- **vLLM flags** (`scripts/vllm_server.py`): `--dtype bfloat16 --gpu-memory-utilization 0.65
+  --max-model-len 4096 --generation-config vllm --no-enable-prefix-caching --seed 0`.
+  0.65 because the Windows desktop already holds about 2 GB and the default 0.9 would not fit.
+  `--generation-config vllm` stops vLLM from applying Qwen's sampling defaults (temperature 0.7,
+  repetition_penalty 1.05). Prefix caching is off because the benchmark reuses a fixed prompt
+  set and HF has no such cache.
+- **What vLLM actually ran** (parsed from the server logs, `results/vllm/*_log_parsed.json`):
+  `model_impl=auto` picked vLLM's **Transformers modeling backend**, not its native Qwen2 class,
+  with FLASH_ATTN attention and fused qkv / gate-up projections. FlashInfer kernels were
+  disabled (`flashinfer-cubin` not installed, no nvcc), so sampling used the fallback path. The
+  native implementation (`--model-impl vllm`) was not tried.
+
+### Correctness first: vLLM on val (n=499) against HF
+
+Same prompt string as HF (`native_prompt()`, sent to `/v1/completions`), greedy, 384 max tokens,
+same metrics. Only after both rows matched HF were speed runs started.
+
+```bash
+python scripts/vllm_server.py --name base     # in ~/venvs/vllm; then, in another shell:
+python scripts/eval_vllm.py --split val --model-name Qwen/Qwen2.5-0.5B-Instruct \
+    --name vllm_val_base --compare results/val_base_native.json
+python scripts/vllm_server.py --name lora --lora toolcall=<ckpt_step_3647>
+python scripts/eval_vllm.py --split val --model-name toolcall --name vllm_val_lora \
+    --compare results/val_r16_full_e1_step3647_native.json
+```
+
+| system | json_valid | tool_selection | arg_exact | arg_exact_lenient | arg_exact 1 / 2 / 3+ calls |
+|---|---|---|---|---|---|
+| val_base_native | 0.992 [0.984, 0.998] | 0.934 [0.910, 0.956] | 0.669 [0.627, 0.709] | 0.701 [0.661, 0.740] | 0.760 / 0.611 / 0.446 |
+| vllm_val_base | 0.992 [0.984, 0.998] | 0.936 [0.914, 0.956] | 0.667 [0.623, 0.707] | 0.699 [0.657, 0.739] | 0.760 / 0.611 / 0.429 |
+| val_r16_full_e1_step3647_native | 0.994 [0.986, 1.000] | 0.984 [0.972, 0.994] | 0.838 [0.804, 0.870] | 0.858 [0.826, 0.888] | 0.868 / 0.827 / 0.732 |
+| vllm_val_lora | 0.994 [0.986, 1.000] | 0.984 [0.972, 0.994] | 0.844 [0.810, 0.874] | 0.864 [0.832, 0.894] | 0.880 / 0.827 / 0.732 |
+
+| vLLM run | HF reference | outputs byte-identical to HF | arg_exact verdict agrees with HF |
+|---|---|---|---|
+| vllm_val_base | val_base_native | 473 / 499 | 494 / 499 |
+| vllm_val_lora | val_r16_full_e1_step3647_native | 490 / 499 | 494 / 499 |
+
+The small differences come from numerics, not from the prompt or the adapter: vLLM batches
+requests continuously, so bf16 results depend on what else is in the batch, and greedy decoding
+occasionally takes a different token. An earlier run of the base check (discarded because the
+tree was dirty from tracked egg-info, since untracked) gave the same arg_exact, 0.667, with 477
+instead of 473 identical outputs: vLLM's own output also varies slightly run to run.
+
+### Startup cost (not part of TTFT)
+
+`results/vllm/*_startup*.json` and `*_log_parsed.json`.
+
+| server start | seconds until /health ready | torch.compile + warmup (s) | CUDA graph capture (s) | KV cache |
+|---|---|---|---|---|
+| base, first start (cold compile cache) | 107 | 8.4 | 19.0 | 8.9 GiB, 745,472 tokens |
+| LoRA (compile cache from the base run) | 67 | 13.86 | 11.0 | 8.88 GiB, 716,800 tokens |
+| base, second start (warm cache) | 43 | 4.25 | 3.0 | 8.9 GiB, 745,472 tokens |
+
+### Throughput and latency
+
+Load generator: `scripts/bench_serving.py`, asyncio, streaming `/v1/completions`, closed loop
+with c requests in flight. Prompts: `native_prompt()` of the first 256 test examples (prompts
+only, never scored; 196 to 1,281 tokens, median 439). Each concurrency level starts with a
+warmup of max(8, 2c) requests that is not measured. TTFT is time from sending the request to
+the first streamed token; TPOT is (E2E - TTFT) / (output tokens - 1); throughput is total output
+tokens / wall time of the level. GPU memory is the peak of `nvidia-smi` total memory during the
+level (all processes, including about 2 GB used by the Windows desktop); vLLM's figure is
+dominated by its preallocated KV cache (0.65 of the card), not by what the load needs.
+
+HF baseline: `scripts/bench_hf.py`, same prompts, **static batching**: concurrency c means
+batches of c prompts, left padded, all started together; TTFT is the time until the batch's
+first new token (prefill plus one step). Fewer requests per level (max(64, 4c)) because HF is
+slow. This is not the same serving model as vLLM's continuous batching; it is what plain
+`generate` offers.
+
+```bash
+python scripts/bench_serving.py --model-name Qwen/Qwen2.5-0.5B-Instruct --name vllm_base_fixed128 \
+    --startup ~/llm-lab-artifacts/vllm/base_startup_cold.json
+python scripts/bench_serving.py --model-name toolcall --name vllm_lora_fixed128 \
+    --startup ~/llm-lab-artifacts/vllm/lora_startup.json
+python scripts/bench_serving.py --model-name Qwen/Qwen2.5-0.5B-Instruct --name vllm_base_natural \
+    --natural-stop --concurrency 1 16
+python scripts/bench_serving.py --model-name toolcall --name vllm_lora_natural --natural-stop \
+    --concurrency 1 16
+python scripts/bench_hf.py --name hf_base
+python scripts/bench_hf.py --name hf_lora --adapter ~/llm-lab-artifacts/runs/r16_full_e1/ckpt_step_3647
+python scripts/bench_table.py results/bench_*.json
+```
+
+#### Fixed output length (exactly 128 tokens per request, `ignore_eos` / `min_new_tokens`)
+
+Every request in these runs produced exactly 128 tokens, so the systems do identical work.
+
+| system | c | n | TTFT p50 / p95 (ms) | TPOT mean (ms) | E2E p50 / p95 (ms) | output tok/s | req/s | output len p50 / p95 | GPU mem peak (MB, all processes) |
+|---|---|---|---|---|---|---|---|---|---|
+| vllm_base_fixed128 | 1 | 200 | 13 / 22 | 2.09 | 279 / 288 | 457 | 3.57 | 128 / 128 | 12623 |
+| vllm_base_fixed128 | 4 | 200 | 26 / 39 | 2.18 | 302 / 316 | 1686 | 13.17 | 128 / 128 | 12661 |
+| vllm_base_fixed128 | 16 | 200 | 54 / 92 | 2.57 | 383 / 403 | 5234 | 40.89 | 128 / 128 | 12661 |
+| vllm_base_fixed128 | 32 | 320 | 78 / 155 | 3.23 | 497 / 527 | 8300 | 64.85 | 128 / 128 | 12664 |
+| vllm_lora_fixed128 | 1 | 200 | 22 / 71 | 2.83 | 380 / 432 | 331 | 2.59 | 128 / 128 | 12633 |
+| vllm_lora_fixed128 | 4 | 200 | 43 / 94 | 2.84 | 403 / 452 | 1246 | 9.73 | 128 / 128 | 12605 |
+| vllm_lora_fixed128 | 16 | 200 | 88 / 166 | 3.39 | 520 / 595 | 3772 | 29.47 | 128 / 128 | 12605 |
+| vllm_lora_fixed128 | 32 | 320 | 130 / 213 | 4.43 | 693 / 803 | 5860 | 45.78 | 128 / 128 | 12605 |
+| hf_base | 1 | 64 | 14 / 49 | 15.53 | 1953 / 2365 | 64 | 0.50 | 128 / 128 | 3431 |
+| hf_base | 4 | 64 | 42 / 64 | 16.19 | 2106 / 2263 | 244 | 1.90 | 128 / 128 | 3618 |
+| hf_base | 16 | 64 | 170 / 247 | 15.16 | 2114 / 2119 | 968 | 7.56 | 128 / 128 | 4268 |
+| hf_base | 32 | 128 | 474 / 517 | 18.99 | 2803 / 3309 | 1423 | 11.12 | 128 / 128 | 6079 |
+| hf_lora | 1 | 64 | 29 / 59 | 31.24 | 3967 / 4406 | 32 | 0.25 | 128 / 128 | 3614 |
+| hf_lora | 4 | 64 | 87 / 117 | 30.14 | 3894 / 4161 | 131 | 1.02 | 128 / 128 | 3910 |
+| hf_lora | 16 | 64 | 348 / 493 | 27.96 | 3927 / 4066 | 521 | 4.07 | 128 / 128 | 5125 |
+| hf_lora | 32 | 128 | 956 / 1032 | 34.35 | 5328 / 5490 | 774 | 6.05 | 128 / 128 | 7549 |
+
+#### Natural stop (closer to a real tool-calling load)
+
+No `ignore_eos`, `max_tokens=384`, concurrency 1 and 16 only. The model stops at `<|im_end|>`.
+This matches the real workload better: prompts of about 440 tokens (median) and answers of
+about 50 tokens, so prefill is a large share of the work. No request hit the 384 cap.
+
+| system | c | n | TTFT p50 / p95 (ms) | TPOT mean (ms) | E2E p50 / p95 (ms) | output tok/s | req/s | output len p50 / p95 | GPU mem peak (MB, all processes) |
+|---|---|---|---|---|---|---|---|---|---|
+| vllm_base_natural | 1 | 200 | 11 / 20 | 2.10 | 108 / 247 | 439 | 7.99 | 47 / 111 | 12666 |
+| vllm_base_natural | 16 | 200 | 21 / 69 | 3.83 | 194 / 444 | 3585 | 65.31 | 47 / 111 | 12666 |
+| vllm_lora_natural | 1 | 200 | 20 / 63 | 2.81 | 155 / 315 | 309 | 5.89 | 47 / 100 | 12605 |
+| vllm_lora_natural | 16 | 200 | 30 / 103 | 5.69 | 299 / 678 | 2437 | 46.49 | 47 / 100 | 12600 |
+
+| run | c | output tokens min / p50 / p95 / max | mean |
+|---|---|---|---|
+| vllm_base_natural | 1 | 20 / 47 / 111 / 291 | 55.0 |
+| vllm_base_natural | 16 | 20 / 47 / 111 / 291 | 54.9 |
+| vllm_lora_natural | 1 | 20 / 47 / 100 / 194 | 52.5 |
+| vllm_lora_natural | 16 | 20 / 47 / 100 / 163 | 52.4 |
+
+### What the numbers say
+
+- **vLLM against HF, same model and same software stack.** At c=1 vLLM decodes a token in
+  about 2.1 ms against about 15.5 ms for HF `generate` (7x), at similar TTFT. At c=32 vLLM
+  delivers 8,300 output tokens/s against 1,423 for HF (5.8x), with TTFT p95 of 155 ms against
+  517 ms. HF's TTFT grows with batch size because the whole batch is prefilled together and
+  padded to its longest prompt; vLLM schedules prefill and decode continuously.
+- **The cost of serving the adapter unmerged.** In vLLM, LoRA raises TPOT from 2.09 to 2.83 ms
+  at c=1 and from 3.23 to 4.43 ms at c=32, and throughput at c=32 falls from 8,300 to 5,860
+  tokens/s (about 29% lower). In HF, unmerged PEFT doubles TPOT (15.5 to 31.2 ms at c=1). Merging
+  the adapter into the weights would remove this cost for a single-adapter deployment but give
+  up switching adapters per request; this was not measured.
+- **Natural stop.** With answers of about 50 tokens, requests per second rises (c=16: 65 req/s
+  base, 46 req/s LoRA) while output tokens per second falls, because a larger share of each
+  request is prefill. TPOT at c=16 is higher than in the fixed-length run (3.83 against 2.57 ms
+  for base) because decode steps share the GPU with the prefill of newly arriving requests more
+  often. Base and LoRA produce similar lengths (mean 55 against 52 tokens), so their natural-stop
+  rows are comparable.
+- **Peak GPU memory** for vLLM is set by `--gpu-memory-utilization`, not by the load: about
+  12.6 GB total on the card at every level, of which about 2 GB is the desktop. HF's peak is far
+  lower (see `torch_peak_allocated_gb` in the HF result files) but it also serves far less.
