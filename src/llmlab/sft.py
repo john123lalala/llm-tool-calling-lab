@@ -52,3 +52,16 @@ def build_example(tokenizer, row: dict, answers: list[dict] | None = None) -> di
         "n_prompt": len(p_ids),
         "n_target": len(ids) - len(p_ids),
     }
+
+
+def build_example_text(tokenizer, row: dict, text: str) -> dict:
+    """Sequence-level distillation: the target is the teacher's raw generated text (exactly as
+    generated after native_prompt) followed by <|im_end|>. Same masking as build_example."""
+    prompt = native_prompt(tokenizer, row)
+    p_ids = tokenizer(prompt, add_special_tokens=False)["input_ids"]
+    ids = tokenizer(prompt + text + "<|im_end|>", add_special_tokens=False)["input_ids"]
+    if ids[: len(p_ids)] != p_ids:
+        raise ValueError(f"token boundary mismatch for id {row.get('id')}")
+    labels = [IGNORE] * len(p_ids) + ids[len(p_ids) :]
+    return {"input_ids": ids, "labels": labels, "n_prompt": len(p_ids),
+            "n_target": len(ids) - len(p_ids)}  # fmt: skip

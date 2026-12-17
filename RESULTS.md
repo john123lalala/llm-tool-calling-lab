@@ -896,4 +896,8 @@ The paired comparisons use the normal runs. "Only first / only second correct" c
   1 for Agent-A and 11 for Agent-B (0.365 vs 0.380): long multi-turn trajectories amplify the
   small batch-dependent numeric differences of concurrent vLLM serving. Differences of a few
   points between Agent-B runs are within this noise; the reported numbers are the first runs.
-- **Not done:** the optional transfer test with the merged 0.5B LoRA as the agent model.
+- **Limitation: model size.** The weak multi-hop results (at most 0.143) are probably related
+  to model size (a 3B model that rarely reads documents and often ends without a tool call), but
+  this experiment does not test that: no larger model was run.
+- **Not done:** the optional transfer test with the merged 0.5B LoRA as the agent model (skipped:
+  with the 3B model at 0.14 on multi-hop tasks it would carry little information).

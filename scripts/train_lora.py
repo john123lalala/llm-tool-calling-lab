@@ -29,7 +29,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from llmlab.data import load_rows, load_splits
 from llmlab.provenance import provenance
-from llmlab.sft import IGNORE, build_example
+from llmlab.sft import IGNORE, build_example, build_example_text
 
 ART = os.path.expanduser("~/llm-lab-artifacts/runs")
 
@@ -105,6 +105,17 @@ def main() -> int:
     ap.add_argument("--n-train", type=int, default=None)
     ap.add_argument("--epochs", type=float, default=None)
     ap.add_argument("--max-steps", type=int, default=None, help="stop early (pilot runs)")
+    ap.add_argument(
+        "--teacher-labels",
+        default=None,
+        help="jsonl of {id, text, parsable}: train on teacher text instead of gold",
+    )
+    ap.add_argument(
+        "--label-filter",
+        default="all",
+        choices=["all", "parsable"],
+        help="with --teacher-labels: keep all outputs, or only parsable ones",
+    )
     args = ap.parse_args()
     cfg = json.load(open(args.config))
     if args.n_train is not None:
@@ -131,6 +142,27 @@ def main() -> int:
             continue
         examples.append(ex)
     used_ids = [i for i in train_ids if i not in set(dropped)]
+    label_info = {"label_source": "gold"}
+    if args.teacher_labels:
+        # Same prompts as the gold run (ids chosen and length-filtered on gold, as above); only
+        # the target text changes.
+        teacher = {r["id"]: r for r in map(json.loads, open(args.teacher_labels))}
+        missing = [i for i in used_ids if i not in teacher]
+        if missing:
+            raise SystemExit(f"teacher labels missing for {len(missing)} ids")
+        keep = [i for i in used_ids if args.label_filter == "all" or teacher[i]["parsable"]]
+        examples, over = [], []
+        for i in keep:
+            ex = build_example_text(tok, rows[i], teacher[i]["text"])
+            if len(ex["input_ids"]) > cfg["max_len"]:
+                over.append(i)
+                continue
+            examples.append(ex)
+        label_info = {"label_source": "teacher", "teacher_labels": args.teacher_labels,
+                      "label_filter": args.label_filter, "n_prompts_gold_run": len(used_ids),
+                      "n_removed_by_filter": len(used_ids) - len(keep),
+                      "n_dropped_teacher_over_max_len": len(over)}  # fmt: skip
+        used_ids = [i for i in keep if i not in set(over)]
     val_examples = [build_example(tok, rows[i]) for i in splits["val"]]
     lengths = [len(e["input_ids"]) for e in examples]
 
@@ -271,6 +303,7 @@ def main() -> int:
         "n_train_used": len(examples),
         "n_dropped_over_max_len": len(dropped),
         "dropped_ids": dropped,
+        **label_info,
         "train_ids_sha256": hashlib.sha256(json.dumps(used_ids).encode()).hexdigest(),
         "train_tokens_total": sum(lengths),
         "steps_total": total,

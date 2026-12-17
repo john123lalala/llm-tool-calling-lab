@@ -62,6 +62,8 @@ def main() -> int:
 
     rows, splits = load_rows(), load_splits()
     ids = splits[args.split]
+    if args.split == "test" and os.path.exists(os.path.join(args.out_dir, f"{args.name}.json")):
+        sys.exit(f"{args.name}.json exists: test is evaluated once per model")
     tok = AutoTokenizer.from_pretrained(args.tokenizer)
     prompts = {i: native_prompt(tok, rows[i]) for i in ids}
     outs = asyncio.run(run(prompts, args))

@@ -74,3 +74,17 @@ def test_custom_answers_for_distillation(tok):
     ex = build_example(tok, ROW, answers=other)
     text = tok.decode(ex["input_ids"][ex["n_prompt"] :], skip_special_tokens=True)
     assert parse_output(text, "tool_call") == other
+
+
+def test_build_example_text_matches_gold_rendering(tok):
+    """Raw teacher text equal to the template's own rendering gives the same tokens as gold."""
+    from llmlab.prompts import native_prompt
+    from llmlab.sft import build_example, build_example_text, full_text
+
+    row = ROW
+    gold = build_example(tok, row)
+    full = full_text(tok, row)
+    prompt = native_prompt(tok, row)
+    text = full[len(prompt) : full.index("<|im_end|>", len(prompt))]
+    ex = build_example_text(tok, row, text)
+    assert ex["input_ids"] == gold["input_ids"] and ex["labels"] == gold["labels"]
