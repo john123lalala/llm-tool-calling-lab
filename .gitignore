@@ -16,3 +16,6 @@ adapters/
 # private notes and secrets
 NOTES_zh.md
 .env
+
+# packaging metadata
+*.egg-info/
