@@ -1,0 +1,352 @@
+{
+ "dev": {
+  "comparison/cheaper": {
+   "n": 1,
+   "doc1_in_top5": 1,
+   "doc1_rank_median": 1,
+   "doc2_in_top5": 1,
+   "doc2_rank_median": 2,
+   "both_in_top5": 1
+  },
+  "comparison/launched_earlier": {
+   "n": 2,
+   "doc1_in_top5": 2,
+   "doc1_rank_median": 1.0,
+   "doc2_in_top5": 2,
+   "doc2_rank_median": 2.0,
+   "both_in_top5": 2
+  },
+  "comparison/more_employees": {
+   "n": 3,
+   "doc1_in_top5": 3,
+   "doc1_rank_median": 2,
+   "doc2_in_top5": 3,
+   "doc2_rank_median": 2,
+   "both_in_top5": 3
+  },
+  "comparison/more_remote": {
+   "n": 1,
+   "doc1_in_top5": 0,
+   "doc1_rank_median": 14,
+   "doc2_in_top5": 0,
+   "doc2_rank_median": 15,
+   "both_in_top5": 0
+  },
+  "multi_hop/codename_city": {
+   "n": 2,
+   "doc1_in_top5": 2,
+   "doc1_rank_median": 1.0,
+   "doc2_in_top5": 0,
+   "doc2_rank_median": 92.5,
+   "both_in_top5": 0
+  },
+  "multi_hop/codename_founded": {
+   "n": 3,
+   "doc1_in_top5": 3,
+   "doc1_rank_median": 1,
+   "doc2_in_top5": 0,
+   "doc2_rank_median": 96,
+   "both_in_top5": 0
+  },
+  "multi_hop/person_city": {
+   "n": 1,
+   "doc1_in_top5": 1,
+   "doc1_rank_median": 1,
+   "doc2_in_top5": 0,
+   "doc2_rank_median": 102,
+   "both_in_top5": 0
+  },
+  "multi_hop/prev_ceo": {
+   "n": 1,
+   "doc1_in_top5": 1,
+   "doc1_rank_median": 2,
+   "doc2_in_top5": 0,
+   "doc2_rank_median": 102,
+   "both_in_top5": 0
+  },
+  "multi_hop/product_remote": {
+   "n": 3,
+   "doc1_in_top5": 1,
+   "doc1_rank_median": 8,
+   "doc2_in_top5": 0,
+   "doc2_rank_median": 171,
+   "both_in_top5": 0
+  },
+  "no_answer": {
+   "n": 4,
+   "top1_score_median": 14.58
+  },
+  "single_hop/ceo": {
+   "n": 1,
+   "doc1_in_top5": 0,
+   "doc1_rank_median": 6
+  },
+  "single_hop/employees": {
+   "n": 1,
+   "doc1_in_top5": 1,
+   "doc1_rank_median": 2
+  },
+  "single_hop/employer": {
+   "n": 2,
+   "doc1_in_top5": 2,
+   "doc1_rank_median": 1.0
+  },
+  "single_hop/founded": {
+   "n": 1,
+   "doc1_in_top5": 1,
+   "doc1_rank_median": 1
+  },
+  "single_hop/launched": {
+   "n": 1,
+   "doc1_in_top5": 1,
+   "doc1_rank_median": 1
+  },
+  "single_hop/maker": {
+   "n": 2,
+   "doc1_in_top5": 2,
+   "doc1_rank_median": 1.0
+  },
+  "single_hop/price": {
+   "n": 1,
+   "doc1_in_top5": 1,
+   "doc1_rank_median": 1
+  }
+ },
+ "test": {
+  "comparison/cheaper": {
+   "n": 10,
+   "doc1_in_top5": 10,
+   "doc1_rank_median": 1.0,
+   "doc2_in_top5": 10,
+   "doc2_rank_median": 2.0,
+   "both_in_top5": 10
+  },
+  "comparison/founded_earlier": {
+   "n": 10,
+   "doc1_in_top5": 10,
+   "doc1_rank_median": 1.0,
+   "doc2_in_top5": 10,
+   "doc2_rank_median": 2.0,
+   "both_in_top5": 10
+  },
+  "comparison/launched_earlier": {
+   "n": 8,
+   "doc1_in_top5": 8,
+   "doc1_rank_median": 1.0,
+   "doc2_in_top5": 8,
+   "doc2_rank_median": 2.0,
+   "both_in_top5": 8
+  },
+  "comparison/more_employees": {
+   "n": 7,
+   "doc1_in_top5": 7,
+   "doc1_rank_median": 3,
+   "doc2_in_top5": 7,
+   "doc2_rank_median": 2,
+   "both_in_top5": 7
+  },
+  "comparison/more_remote": {
+   "n": 9,
+   "doc1_in_top5": 3,
+   "doc1_rank_median": 8,
+   "doc2_in_top5": 7,
+   "doc2_rank_median": 2,
+   "both_in_top5": 3
+  },
+  "multi_hop/codename_city": {
+   "n": 11,
+   "doc1_in_top5": 11,
+   "doc1_rank_median": 1,
+   "doc2_in_top5": 0,
+   "doc2_rank_median": 93,
+   "both_in_top5": 0
+  },
+  "multi_hop/codename_founded": {
+   "n": 10,
+   "doc1_in_top5": 10,
+   "doc1_rank_median": 1.0,
+   "doc2_in_top5": 0,
+   "doc2_rank_median": 121.0,
+   "both_in_top5": 0
+  },
+  "multi_hop/parent_founded": {
+   "n": 5,
+   "doc1_in_top5": 5,
+   "doc1_rank_median": 2,
+   "doc2_in_top5": 0,
+   "doc2_rank_median": 47,
+   "both_in_top5": 0
+  },
+  "multi_hop/person_city": {
+   "n": 12,
+   "doc1_in_top5": 12,
+   "doc1_rank_median": 1.0,
+   "doc2_in_top5": 0,
+   "doc2_rank_median": 42.0,
+   "both_in_top5": 0
+  },
+  "multi_hop/prev_ceo": {
+   "n": 11,
+   "doc1_in_top5": 9,
+   "doc1_rank_median": 2,
+   "doc2_in_top5": 1,
+   "doc2_rank_median": 88,
+   "both_in_top5": 1
+  },
+  "multi_hop/product_ceo": {
+   "n": 12,
+   "doc1_in_top5": 12,
+   "doc1_rank_median": 1.0,
+   "doc2_in_top5": 0,
+   "doc2_rank_median": 119.5,
+   "both_in_top5": 0
+  },
+  "multi_hop/product_remote": {
+   "n": 9,
+   "doc1_in_top5": 1,
+   "doc1_rank_median": 10,
+   "doc2_in_top5": 1,
+   "doc2_rank_median": 64,
+   "both_in_top5": 0
+  },
+  "no_answer": {
+   "n": 26,
+   "top1_score_median": 12.4
+  },
+  "single_hop/ceo": {
+   "n": 6,
+   "doc1_in_top5": 5,
+   "doc1_rank_median": 1.0
+  },
+  "single_hop/employees": {
+   "n": 6,
+   "doc1_in_top5": 6,
+   "doc1_rank_median": 1.0
+  },
+  "single_hop/employer": {
+   "n": 5,
+   "doc1_in_top5": 5,
+   "doc1_rank_median": 1
+  },
+  "single_hop/founded": {
+   "n": 6,
+   "doc1_in_top5": 6,
+   "doc1_rank_median": 1.0
+  },
+  "single_hop/hq": {
+   "n": 7,
+   "doc1_in_top5": 7,
+   "doc1_rank_median": 1
+  },
+  "single_hop/joined": {
+   "n": 7,
+   "doc1_in_top5": 7,
+   "doc1_rank_median": 1
+  },
+  "single_hop/launched": {
+   "n": 6,
+   "doc1_in_top5": 6,
+   "doc1_rank_median": 1.0
+  },
+  "single_hop/maker": {
+   "n": 5,
+   "doc1_in_top5": 5,
+   "doc1_rank_median": 1
+  },
+  "single_hop/price": {
+   "n": 6,
+   "doc1_in_top5": 6,
+   "doc1_rank_median": 1.0
+  },
+  "single_hop/remote": {
+   "n": 6,
+   "doc1_in_top5": 5,
+   "doc1_rank_median": 1.0
+  }
+ },
+ "snippet": {
+  "snippet_chars": 200,
+  "facts_by_doc_kind": {
+   "appointment/company": {
+    "n": 140,
+    "in_snippet": 94
+   },
+   "appointment/person": {
+    "n": 70,
+    "in_snippet": 70
+   },
+   "appointment/year": {
+    "n": 49,
+    "in_snippet": 7
+   },
+   "policy/company": {
+    "n": 25,
+    "in_snippet": 25
+   },
+   "policy/count": {
+    "n": 50,
+    "in_snippet": 27
+   },
+   "product/company": {
+    "n": 50,
+    "in_snippet": 50
+   },
+   "product/number": {
+    "n": 35,
+    "in_snippet": 9
+   },
+   "product/product": {
+    "n": 50,
+    "in_snippet": 50
+   },
+   "product/year": {
+    "n": 50,
+    "in_snippet": 14
+   },
+   "profile/city": {
+    "n": 40,
+    "in_snippet": 4
+   },
+   "profile/company": {
+    "n": 45,
+    "in_snippet": 40
+   },
+   "profile/number": {
+    "n": 20,
+    "in_snippet": 5
+   },
+   "profile/year": {
+    "n": 40,
+    "in_snippet": 5
+   }
+  },
+  "dev": {
+   "comparison": {
+    "n": 7,
+    "answer_fact_in_snippet": 1
+   },
+   "multi_hop": {
+    "n": 10,
+    "answer_fact_in_snippet": 4
+   },
+   "single_hop": {
+    "n": 9,
+    "answer_fact_in_snippet": 4
+   }
+  },
+  "test": {
+   "comparison": {
+    "n": 44,
+    "answer_fact_in_snippet": 10
+   },
+   "multi_hop": {
+    "n": 70,
+    "answer_fact_in_snippet": 37
+   },
+   "single_hop": {
+    "n": 60,
+    "answer_fact_in_snippet": 21
+   }
+  }
+ }
+}

@@ -1,0 +1,1724 @@
+{
+ "world_seed": 2026,
+ "task_seed": 4,
+ "cities": [
+  "Turknurk Falls",
+  "Rovel Falls",
+  "Viamtoum Bay",
+  "Port Daerkster",
+  "Port Stempoun",
+  "Solvround Bay",
+  "Rimkrax Bay",
+  "New Toulpouth",
+  "Stamhi",
+  "New Vrouthpos",
+  "Giasmaeth",
+  "New Krendboux",
+  "Port Stexcus",
+  "Mouthciam Falls",
+  "Kadrourk"
+ ],
+ "companies": [
+  {
+   "id": "C00",
+   "name": "Rendstund Logistics",
+   "short": "Rendstund",
+   "acr": "RHT",
+   "city": "Rovel Falls",
+   "founded": 2016,
+   "industry": "battery materials",
+   "employees": null,
+   "parent": null
+  },
+  {
+   "id": "C01",
+   "name": "Merpind Dynamics",
+   "short": "Merpind",
+   "acr": "MBD",
+   "city": "New Toulpouth",
+   "founded": 2012,
+   "industry": "industrial robotics",
+   "employees": null,
+   "parent": null
+  },
+  {
+   "id": "C02",
+   "name": "Golvark Systems",
+   "short": "Golvark",
+   "acr": "GMR",
+   "city": "Turknurk Falls",
+   "founded": 1995,
+   "industry": "precision optics",
+   "employees": null,
+   "parent": null
+  },
+  {
+   "id": "C03",
+   "name": "Drondthim Labs",
+   "short": "Drondthim",
+   "acr": "DZN",
+   "city": "Rimkrax Bay",
+   "founded": 2017,
+   "industry": "food packaging",
+   "employees": null,
+   "parent": null
+  },
+  {
+   "id": "C04",
+   "name": "Thurkpian Industries",
+   "short": "Thurkpian",
+   "acr": "TZK",
+   "city": "Turknurk Falls",
+   "founded": 1981,
+   "industry": "payroll services",
+   "employees": null,
+   "parent": null
+  },
+  {
+   "id": "C05",
+   "name": "Braexbark Analytics",
+   "short": "Braexbark",
+   "acr": "BXP",
+   "city": "New Toulpouth",
+   "founded": 1995,
+   "industry": "industrial robotics",
+   "employees": 4890,
+   "parent": null
+  },
+  {
+   "id": "C06",
+   "name": "Thinthoth Materials",
+   "short": "Thinthoth",
+   "acr": "TPV",
+   "city": "Port Daerkster",
+   "founded": 2018,
+   "industry": "industrial robotics",
+   "employees": 460,
+   "parent": null
+  },
+  {
+   "id": "C07",
+   "name": "Givrand Dynamics",
+   "short": "Givrand",
+   "acr": "GKX",
+   "city": "Viamtoum Bay",
+   "founded": 2016,
+   "industry": "medical imaging",
+   "employees": null,
+   "parent": null
+  },
+  {
+   "id": "C08",
+   "name": "Stinzith Instruments",
+   "short": "Stinzith",
+   "acr": "SMT",
+   "city": "Rimkrax Bay",
+   "founded": 1980,
+   "industry": "payroll services",
+   "employees": 3640,
+   "parent": null
+  },
+  {
+   "id": "C09",
+   "name": "Fundsias Robotics",
+   "short": "Fundsias",
+   "acr": "FVH",
+   "city": "Stamhi",
+   "founded": 2005,
+   "industry": "precision optics",
+   "employees": 8270,
+   "parent": null
+  },
+  {
+   "id": "C10",
+   "name": "Stulgo Robotics",
+   "short": "Stulgo",
+   "acr": "SDV",
+   "city": "Rimkrax Bay",
+   "founded": 2009,
+   "industry": "food packaging",
+   "employees": null,
+   "parent": null
+  },
+  {
+   "id": "C11",
+   "name": "Mixtol Materials",
+   "short": "Mixtol",
+   "acr": "MMK",
+   "city": "Port Stempoun",
+   "founded": 2011,
+   "industry": "battery materials",
+   "employees": null,
+   "parent": "C00"
+  },
+  {
+   "id": "C12",
+   "name": "Dresdian Robotics",
+   "short": "Dresdian",
+   "acr": "DFC",
+   "city": "New Krendboux",
+   "founded": 1986,
+   "industry": "industrial robotics",
+   "employees": 2950,
+   "parent": null
+  },
+  {
+   "id": "C13",
+   "name": "Theslis Dynamics",
+   "short": "Theslis",
+   "acr": "TMD",
+   "city": "Rimkrax Bay",
+   "founded": 1991,
+   "industry": "payroll services",
+   "employees": null,
+   "parent": null
+  },
+  {
+   "id": "C14",
+   "name": "Brerbul Robotics",
+   "short": "Brerbul",
+   "acr": "BFR",
+   "city": "Port Stexcus",
+   "founded": 2004,
+   "industry": "logistics software",
+   "employees": null,
+   "parent": null
+  },
+  {
+   "id": "C15",
+   "name": "Lomrial Analytics",
+   "short": "Lomrial",
+   "acr": "LRZ",
+   "city": "Rimkrax Bay",
+   "founded": 1993,
+   "industry": "satellite telemetry",
+   "employees": 7440,
+   "parent": null
+  },
+  {
+   "id": "C16",
+   "name": "Paslul Robotics",
+   "short": "Paslul",
+   "acr": "PNT",
+   "city": "New Vrouthpos",
+   "founded": 1976,
+   "industry": "satellite telemetry",
+   "employees": 690,
+   "parent": null
+  },
+  {
+   "id": "C17",
+   "name": "Dimde Robotics",
+   "short": "Dimde",
+   "acr": "DGZ",
+   "city": "New Vrouthpos",
+   "founded": 2016,
+   "industry": "battery materials",
+   "employees": 6040,
+   "parent": null
+  },
+  {
+   "id": "C18",
+   "name": "Draethniar Systems",
+   "short": "Draethniar",
+   "acr": "DTL",
+   "city": "Viamtoum Bay",
+   "founded": 2009,
+   "industry": "logistics software",
+   "employees": null,
+   "parent": null
+  },
+  {
+   "id": "C19",
+   "name": "Tiasdro Instruments",
+   "short": "Tiasdro",
+   "acr": "TBM",
+   "city": "New Toulpouth",
+   "founded": 2001,
+   "industry": "battery materials",
+   "employees": null,
+   "parent": null
+  },
+  {
+   "id": "C20",
+   "name": "Drentark Instruments",
+   "short": "Drentark",
+   "acr": "DMP",
+   "city": "Port Stexcus",
+   "founded": 1995,
+   "industry": "logistics software",
+   "employees": null,
+   "parent": null
+  },
+  {
+   "id": "C21",
+   "name": "Bondbrork Robotics",
+   "short": "Bondbrork",
+   "acr": "BGS",
+   "city": "Port Stexcus",
+   "founded": 1989,
+   "industry": "battery materials",
+   "employees": 2170,
+   "parent": null
+  },
+  {
+   "id": "C22",
+   "name": "Surfian Robotics",
+   "short": "Surfian",
+   "acr": "SXB",
+   "city": "Mouthciam Falls",
+   "founded": 2008,
+   "industry": "payroll services",
+   "employees": null,
+   "parent": null
+  },
+  {
+   "id": "C23",
+   "name": "Vrilkraerk Labs",
+   "short": "Vrilkraerk",
+   "acr": "VMG",
+   "city": "Kadrourk",
+   "founded": 1976,
+   "industry": "medical imaging",
+   "employees": null,
+   "parent": null
+  },
+  {
+   "id": "C24",
+   "name": "Thumbriath Instruments",
+   "short": "Thumbriath",
+   "acr": "TZH",
+   "city": "Rovel Falls",
+   "founded": 1980,
+   "industry": "food packaging",
+   "employees": null,
+   "parent": null
+  },
+  {
+   "id": "C25",
+   "name": "Lusbron Instruments",
+   "short": "Lusbron",
+   "acr": "LNN",
+   "city": "Port Stempoun",
+   "founded": 1997,
+   "industry": "food packaging",
+   "employees": null,
+   "parent": null
+  },
+  {
+   "id": "C26",
+   "name": "Gamvrouth Instruments",
+   "short": "Gamvrouth",
+   "acr": "GRH",
+   "city": "Turknurk Falls",
+   "founded": 1986,
+   "industry": "satellite telemetry",
+   "employees": 1790,
+   "parent": null
+  },
+  {
+   "id": "C27",
+   "name": "Berkzax Analytics",
+   "short": "Berkzax",
+   "acr": "BDR",
+   "city": "Port Daerkster",
+   "founded": 2009,
+   "industry": "food packaging",
+   "employees": 2660,
+   "parent": "C08"
+  },
+  {
+   "id": "C28",
+   "name": "Drexsel Materials",
+   "short": "Drexsel",
+   "acr": "DSM",
+   "city": "Port Stempoun",
+   "founded": 2016,
+   "industry": "industrial robotics",
+   "employees": 5220,
+   "parent": null
+  },
+  {
+   "id": "C29",
+   "name": "Doxzoum Labs",
+   "short": "Doxzoum",
+   "acr": "DRD",
+   "city": "Port Stexcus",
+   "founded": 1980,
+   "industry": "precision optics",
+   "employees": null,
+   "parent": "C04"
+  },
+  {
+   "id": "C30",
+   "name": "Konliark Logistics",
+   "short": "Konliark",
+   "acr": "KPP",
+   "city": "Rimkrax Bay",
+   "founded": 1995,
+   "industry": "food packaging",
+   "employees": 4860,
+   "parent": null
+  },
+  {
+   "id": "C31",
+   "name": "Haexpiar Materials",
+   "short": "Haexpiar",
+   "acr": "HGV",
+   "city": "Giasmaeth",
+   "founded": 1983,
+   "industry": "payroll services",
+   "employees": 8670,
+   "parent": null
+  },
+  {
+   "id": "C32",
+   "name": "Daesrun Robotics",
+   "short": "Daesrun",
+   "acr": "DML",
+   "city": "Viamtoum Bay",
+   "founded": 2010,
+   "industry": "industrial robotics",
+   "employees": 6000,
+   "parent": null
+  },
+  {
+   "id": "C33",
+   "name": "Riathbaeth Logistics",
+   "short": "Riathbaeth",
+   "acr": "RPF",
+   "city": "Kadrourk",
+   "founded": 2018,
+   "industry": "medical imaging",
+   "employees": 6750,
+   "parent": null
+  },
+  {
+   "id": "C34",
+   "name": "Lathfas Robotics",
+   "short": "Lathfas",
+   "acr": "LMG",
+   "city": "New Vrouthpos",
+   "founded": 2016,
+   "industry": "payroll services",
+   "employees": null,
+   "parent": null
+  },
+  {
+   "id": "C35",
+   "name": "Souxbar Robotics",
+   "short": "Souxbar",
+   "acr": "SFM",
+   "city": "Turknurk Falls",
+   "founded": 1988,
+   "industry": "precision optics",
+   "employees": 6490,
+   "parent": null
+  },
+  {
+   "id": "C36",
+   "name": "Vraeltork Systems",
+   "short": "Vraeltork",
+   "acr": "VBF",
+   "city": "Solvround Bay",
+   "founded": 1989,
+   "industry": "precision optics",
+   "employees": 7010,
+   "parent": null
+  },
+  {
+   "id": "C37",
+   "name": "Fulthiark Dynamics",
+   "short": "Fulthiark",
+   "acr": "FGF",
+   "city": "Port Stempoun",
+   "founded": 2001,
+   "industry": "logistics software",
+   "employees": 7630,
+   "parent": "C03"
+  },
+  {
+   "id": "C38",
+   "name": "Stondzaex Materials",
+   "short": "Stondzaex",
+   "acr": "SRP",
+   "city": "New Toulpouth",
+   "founded": 1991,
+   "industry": "precision optics",
+   "employees": null,
+   "parent": "C08"
+  },
+  {
+   "id": "C39",
+   "name": "Kanddrand Logistics",
+   "short": "Kanddrand",
+   "acr": "KRM",
+   "city": "Port Daerkster",
+   "founded": 1998,
+   "industry": "battery materials",
+   "employees": 7610,
+   "parent": null
+  }
+ ],
+ "people": [
+  {
+   "name": "Stossirk Zaexvriark",
+   "company": "C00",
+   "role": "ceo",
+   "prev": "C09",
+   "prev_years": 11,
+   "joined": null,
+   "id": "P00"
+  },
+  {
+   "name": "Drindra Kundrurk",
+   "company": "C01",
+   "role": "ceo",
+   "prev": "C13",
+   "prev_years": 7,
+   "joined": 2014,
+   "id": "P01"
+  },
+  {
+   "name": "Brinpourk Burstaerk",
+   "company": "C02",
+   "role": "ceo",
+   "prev": "C12",
+   "prev_years": 3,
+   "joined": 2023,
+   "id": "P02"
+  },
+  {
+   "name": "Draenstand Balmux",
+   "company": "C03",
+   "role": "ceo",
+   "prev": "C27",
+   "prev_years": 2,
+   "joined": 2015,
+   "id": "P03"
+  },
+  {
+   "name": "Piarfor Zourmirk",
+   "company": "C04",
+   "role": "ceo",
+   "prev": "C06",
+   "prev_years": 8,
+   "joined": null,
+   "id": "P04"
+  },
+  {
+   "name": "Mosvrourk Voulgol",
+   "company": "C05",
+   "role": "ceo",
+   "prev": "C30",
+   "prev_years": 3,
+   "joined": 2022,
+   "id": "P05"
+  },
+  {
+   "name": "Dirvriar Parkdrus",
+   "company": "C06",
+   "role": "ceo",
+   "prev": "C11",
+   "prev_years": 7,
+   "joined": 2019,
+   "id": "P06"
+  },
+  {
+   "name": "Ruxsil Droxriam",
+   "company": "C07",
+   "role": "ceo",
+   "prev": "C34",
+   "prev_years": 12,
+   "joined": 2023,
+   "id": "P07"
+  },
+  {
+   "name": "Lulroux Teskral",
+   "company": "C08",
+   "role": "ceo",
+   "prev": "C36",
+   "prev_years": 11,
+   "joined": 2020,
+   "id": "P08"
+  },
+  {
+   "name": "Thethvroum Sanli",
+   "company": "C09",
+   "role": "ceo",
+   "prev": "C29",
+   "prev_years": 3,
+   "joined": 2014,
+   "id": "P09"
+  },
+  {
+   "name": "Kacex Drundhaend",
+   "company": "C10",
+   "role": "ceo",
+   "prev": "C35",
+   "prev_years": 5,
+   "joined": 2020,
+   "id": "P10"
+  },
+  {
+   "name": "Pandhind Gemsiand",
+   "company": "C11",
+   "role": "ceo",
+   "prev": "C21",
+   "prev_years": 10,
+   "joined": 2015,
+   "id": "P11"
+  },
+  {
+   "name": "Brounkrork Luththax",
+   "company": "C12",
+   "role": "ceo",
+   "prev": "C25",
+   "prev_years": 11,
+   "joined": null,
+   "id": "P12"
+  },
+  {
+   "name": "Stemmom Cindnel",
+   "company": "C13",
+   "role": "ceo",
+   "prev": "C10",
+   "prev_years": 8,
+   "joined": 2012,
+   "id": "P13"
+  },
+  {
+   "name": "Gasfux Cunbrork",
+   "company": "C14",
+   "role": "ceo",
+   "prev": "C16",
+   "prev_years": 3,
+   "joined": null,
+   "id": "P14"
+  },
+  {
+   "name": "Zaxrar Vroukren",
+   "company": "C15",
+   "role": "ceo",
+   "prev": "C36",
+   "prev_years": 12,
+   "joined": 2015,
+   "id": "P15"
+  },
+  {
+   "name": "Krandkerk Fondbraer",
+   "company": "C16",
+   "role": "ceo",
+   "prev": "C00",
+   "prev_years": 10,
+   "joined": 2013,
+   "id": "P16"
+  },
+  {
+   "name": "Brathnend Zinhirk",
+   "company": "C17",
+   "role": "ceo",
+   "prev": "C15",
+   "prev_years": 5,
+   "joined": 2017,
+   "id": "P17"
+  },
+  {
+   "name": "Kindcax Cimstond",
+   "company": "C18",
+   "role": "ceo",
+   "prev": "C26",
+   "prev_years": 4,
+   "joined": null,
+   "id": "P18"
+  },
+  {
+   "name": "Fourkdi Nendvriam",
+   "company": "C19",
+   "role": "ceo",
+   "prev": "C21",
+   "prev_years": 7,
+   "joined": 2017,
+   "id": "P19"
+  },
+  {
+   "name": "Zasheth Humzis",
+   "company": "C20",
+   "role": "ceo",
+   "prev": "C05",
+   "prev_years": 10,
+   "joined": 2012,
+   "id": "P20"
+  },
+  {
+   "name": "Foumdond Foulci",
+   "company": "C21",
+   "role": "ceo",
+   "prev": "C22",
+   "prev_years": 11,
+   "joined": 2014,
+   "id": "P21"
+  },
+  {
+   "name": "Kandvun Nandthel",
+   "company": "C22",
+   "role": "ceo",
+   "prev": "C27",
+   "prev_years": 5,
+   "joined": null,
+   "id": "P22"
+  },
+  {
+   "name": "Ciasrous Koumpous",
+   "company": "C23",
+   "role": "ceo",
+   "prev": "C29",
+   "prev_years": 7,
+   "joined": null,
+   "id": "P23"
+  },
+  {
+   "name": "Varguth Haendoth",
+   "company": "C24",
+   "role": "ceo",
+   "prev": "C06",
+   "prev_years": 4,
+   "joined": null,
+   "id": "P24"
+  },
+  {
+   "name": "Nomturk Tiasmour",
+   "company": "C25",
+   "role": "ceo",
+   "prev": "C35",
+   "prev_years": 4,
+   "joined": 2012,
+   "id": "P25"
+  },
+  {
+   "name": "Krithzind Nouvu",
+   "company": "C26",
+   "role": "ceo",
+   "prev": "C12",
+   "prev_years": 11,
+   "joined": 2020,
+   "id": "P26"
+  },
+  {
+   "name": "Porkstum Staexno",
+   "company": "C27",
+   "role": "ceo",
+   "prev": "C19",
+   "prev_years": 8,
+   "joined": 2018,
+   "id": "P27"
+  },
+  {
+   "name": "Hiaxber Gindviand",
+   "company": "C28",
+   "role": "ceo",
+   "prev": "C23",
+   "prev_years": 4,
+   "joined": 2015,
+   "id": "P28"
+  },
+  {
+   "name": "Beldoth Doummeth",
+   "company": "C29",
+   "role": "ceo",
+   "prev": "C23",
+   "prev_years": 5,
+   "joined": 2012,
+   "id": "P29"
+  },
+  {
+   "name": "Caenrial Vrertoux",
+   "company": "C30",
+   "role": "ceo",
+   "prev": "C06",
+   "prev_years": 11,
+   "joined": 2013,
+   "id": "P30"
+  },
+  {
+   "name": "Hindrerk Pilbouth",
+   "company": "C31",
+   "role": "ceo",
+   "prev": "C22",
+   "prev_years": 3,
+   "joined": 2012,
+   "id": "P31"
+  },
+  {
+   "name": "Saelbrian Pestoth",
+   "company": "C32",
+   "role": "ceo",
+   "prev": "C28",
+   "prev_years": 3,
+   "joined": 2014,
+   "id": "P32"
+  },
+  {
+   "name": "Drusper Methvrem",
+   "company": "C33",
+   "role": "ceo",
+   "prev": "C00",
+   "prev_years": 11,
+   "joined": 2018,
+   "id": "P33"
+  },
+  {
+   "name": "Kromstirk Puturk",
+   "company": "C34",
+   "role": "ceo",
+   "prev": "C38",
+   "prev_years": 9,
+   "joined": 2023,
+   "id": "P34"
+  },
+  {
+   "name": "Gounmus Kremhar",
+   "company": "C35",
+   "role": "ceo",
+   "prev": "C16",
+   "prev_years": 11,
+   "joined": 2023,
+   "id": "P35"
+  },
+  {
+   "name": "Vrexniam Rialmiand",
+   "company": "C36",
+   "role": "ceo",
+   "prev": "C20",
+   "prev_years": 11,
+   "joined": 2018,
+   "id": "P36"
+  },
+  {
+   "name": "Baethmund Baethram",
+   "company": "C37",
+   "role": "ceo",
+   "prev": "C22",
+   "prev_years": 2,
+   "joined": null,
+   "id": "P37"
+  },
+  {
+   "name": "Tallias Nusbor",
+   "company": "C38",
+   "role": "ceo",
+   "prev": "C18",
+   "prev_years": 2,
+   "joined": 2014,
+   "id": "P38"
+  },
+  {
+   "name": "Moulzas Drethhel",
+   "company": "C39",
+   "role": "ceo",
+   "prev": "C03",
+   "prev_years": 3,
+   "joined": null,
+   "id": "P39"
+  },
+  {
+   "name": "Drourkbuth Mourbrias",
+   "company": "C04",
+   "role": "research",
+   "prev": "C02",
+   "prev_years": 4,
+   "joined": 2020,
+   "id": "P40"
+  },
+  {
+   "name": "Coumpound Vrikren",
+   "company": "C10",
+   "role": "research",
+   "prev": "C03",
+   "prev_years": 8,
+   "joined": 2023,
+   "id": "P41"
+  },
+  {
+   "name": "Lisber Rialmial",
+   "company": "C29",
+   "role": "cfo",
+   "prev": "C13",
+   "prev_years": 2,
+   "joined": 2022,
+   "id": "P42"
+  },
+  {
+   "name": "Hoxkes Terkcond",
+   "company": "C05",
+   "role": "coo",
+   "prev": "C36",
+   "prev_years": 10,
+   "joined": 2024,
+   "id": "P43"
+  },
+  {
+   "name": "Gulnum Vrouxgon",
+   "company": "C08",
+   "role": "cfo",
+   "prev": "C10",
+   "prev_years": 7,
+   "joined": 2022,
+   "id": "P44"
+  },
+  {
+   "name": "Tarkmos Sasdrund",
+   "company": "C38",
+   "role": "cfo",
+   "prev": "C18",
+   "prev_years": 8,
+   "joined": null,
+   "id": "P45"
+  },
+  {
+   "name": "Duthcoux Krunbres",
+   "company": "C06",
+   "role": "cfo",
+   "prev": "C20",
+   "prev_years": 8,
+   "joined": 2015,
+   "id": "P46"
+  },
+  {
+   "name": "Lovrael Kourkpaerk",
+   "company": "C12",
+   "role": "cto",
+   "prev": "C01",
+   "prev_years": 11,
+   "joined": 2017,
+   "id": "P47"
+  },
+  {
+   "name": "Paxmork Kaethte",
+   "company": "C36",
+   "role": "research",
+   "prev": "C31",
+   "prev_years": 8,
+   "joined": 2022,
+   "id": "P48"
+  },
+  {
+   "name": "Drouthdael Kerpor",
+   "company": "C03",
+   "role": "cto",
+   "prev": "C31",
+   "prev_years": 6,
+   "joined": null,
+   "id": "P49"
+  },
+  {
+   "name": "Brouxfian Gunkrias",
+   "company": "C29",
+   "role": "cto",
+   "prev": "C07",
+   "prev_years": 8,
+   "joined": null,
+   "id": "P50"
+  },
+  {
+   "name": "Ciathmom Touslox",
+   "company": "C35",
+   "role": "research",
+   "prev": "C12",
+   "prev_years": 10,
+   "joined": 2015,
+   "id": "P51"
+  },
+  {
+   "name": "Rirhum Poundbrus",
+   "company": "C17",
+   "role": "cfo",
+   "prev": "C05",
+   "prev_years": 3,
+   "joined": null,
+   "id": "P52"
+  },
+  {
+   "name": "Ciarkstiax Pelzul",
+   "company": "C17",
+   "role": "research",
+   "prev": "C22",
+   "prev_years": 2,
+   "joined": 2014,
+   "id": "P53"
+  },
+  {
+   "name": "Losvu Zunthund",
+   "company": "C15",
+   "role": "coo",
+   "prev": "C37",
+   "prev_years": 6,
+   "joined": 2020,
+   "id": "P54"
+  },
+  {
+   "name": "Kiafial Vaethtark",
+   "company": "C04",
+   "role": "cfo",
+   "prev": "C18",
+   "prev_years": 2,
+   "joined": 2012,
+   "id": "P55"
+  },
+  {
+   "name": "Bandbram Dougind",
+   "company": "C02",
+   "role": "coo",
+   "prev": "C09",
+   "prev_years": 5,
+   "joined": null,
+   "id": "P56"
+  },
+  {
+   "name": "Stethnel Kriarmel",
+   "company": "C28",
+   "role": "cto",
+   "prev": "C12",
+   "prev_years": 2,
+   "joined": 2015,
+   "id": "P57"
+  },
+  {
+   "name": "Bruvro Bunnond",
+   "company": "C32",
+   "role": "cfo",
+   "prev": "C02",
+   "prev_years": 3,
+   "joined": null,
+   "id": "P58"
+  },
+  {
+   "name": "Mimhal Driandbren",
+   "company": "C31",
+   "role": "cto",
+   "prev": "C21",
+   "prev_years": 11,
+   "joined": null,
+   "id": "P59"
+  },
+  {
+   "name": "Loumfir Vergou",
+   "company": "C28",
+   "role": "research",
+   "prev": "C01",
+   "prev_years": 4,
+   "joined": null,
+   "id": "P60"
+  },
+  {
+   "name": "Menthes Sathsaex",
+   "company": "C06",
+   "role": "research",
+   "prev": "C08",
+   "prev_years": 6,
+   "joined": 2017,
+   "id": "P61"
+  },
+  {
+   "name": "Haelnouth Stixthour",
+   "company": "C03",
+   "role": "research",
+   "prev": "C26",
+   "prev_years": 6,
+   "joined": 2013,
+   "id": "P62"
+  },
+  {
+   "name": "Rithkoth Nirkfam",
+   "company": "C08",
+   "role": "coo",
+   "prev": "C07",
+   "prev_years": 4,
+   "joined": 2023,
+   "id": "P63"
+  },
+  {
+   "name": "Krithfond Baenal",
+   "company": "C09",
+   "role": "cfo",
+   "prev": "C01",
+   "prev_years": 10,
+   "joined": null,
+   "id": "P64"
+  },
+  {
+   "name": "Krexdourk Brerhix",
+   "company": "C37",
+   "role": "research",
+   "prev": "C00",
+   "prev_years": 4,
+   "joined": 2017,
+   "id": "P65"
+  },
+  {
+   "name": "Stindnark Dremnen",
+   "company": "C27",
+   "role": "cfo",
+   "prev": "C31",
+   "prev_years": 3,
+   "joined": 2017,
+   "id": "P66"
+  },
+  {
+   "name": "Brandrork Niamlos",
+   "company": "C25",
+   "role": "cto",
+   "prev": "C30",
+   "prev_years": 5,
+   "joined": 2016,
+   "id": "P67"
+  },
+  {
+   "name": "Brerme Briarsend",
+   "company": "C25",
+   "role": "coo",
+   "prev": "C20",
+   "prev_years": 3,
+   "joined": null,
+   "id": "P68"
+  },
+  {
+   "name": "Hoxciax Taeviark",
+   "company": "C07",
+   "role": "cfo",
+   "prev": "C18",
+   "prev_years": 2,
+   "joined": null,
+   "id": "P69"
+  }
+ ],
+ "products": [
+  {
+   "id": "R00",
+   "name": "Giarsound Lite",
+   "codename": "Juniper",
+   "maker": "C02",
+   "launched": 2017,
+   "price": null
+  },
+  {
+   "id": "R01",
+   "name": "Munkriark Go",
+   "codename": "Gannet",
+   "maker": "C18",
+   "launched": 2012,
+   "price": 5900
+  },
+  {
+   "id": "R02",
+   "name": "Pulvrim Neo",
+   "codename": "Tern",
+   "maker": "C19",
+   "launched": 2016,
+   "price": null
+  },
+  {
+   "id": "R03",
+   "name": "Riathbrund 300",
+   "codename": "Marten",
+   "maker": "C14",
+   "launched": 2015,
+   "price": 850
+  },
+  {
+   "id": "R04",
+   "name": "Zaexbum Lite",
+   "codename": "Sable",
+   "maker": "C23",
+   "launched": 2022,
+   "price": 5450
+  },
+  {
+   "id": "R05",
+   "name": "Braethkor Pro",
+   "codename": "Jasper",
+   "maker": "C32",
+   "launched": 2022,
+   "price": null
+  },
+  {
+   "id": "R06",
+   "name": "Zithtound 300",
+   "codename": "Curlew",
+   "maker": "C00",
+   "launched": 2020,
+   "price": 3850
+  },
+  {
+   "id": "R07",
+   "name": "Nuhoun X2",
+   "codename": "Lark",
+   "maker": "C20",
+   "launched": 2021,
+   "price": 1800
+  },
+  {
+   "id": "R08",
+   "name": "Piasaeth Z7",
+   "codename": "Fennel",
+   "maker": "C37",
+   "launched": 2020,
+   "price": 5400
+  },
+  {
+   "id": "R09",
+   "name": "Krandti Pro",
+   "codename": "Bramble",
+   "maker": "C36",
+   "launched": 2021,
+   "price": 2500
+  },
+  {
+   "id": "R10",
+   "name": "Voulda Air",
+   "codename": "Plover",
+   "maker": "C33",
+   "launched": 2023,
+   "price": 450
+  },
+  {
+   "id": "R11",
+   "name": "Birkdri Neo",
+   "codename": "Cedar",
+   "maker": "C01",
+   "launched": 2010,
+   "price": null
+  },
+  {
+   "id": "R12",
+   "name": "Pimstus S4",
+   "codename": "Hazel",
+   "maker": "C31",
+   "launched": 2024,
+   "price": 5050
+  },
+  {
+   "id": "R13",
+   "name": "Drusgend Neo",
+   "codename": "Agate",
+   "maker": "C17",
+   "launched": 2021,
+   "price": null
+  },
+  {
+   "id": "R14",
+   "name": "Nurfol Lite",
+   "codename": "Linnet",
+   "maker": "C30",
+   "launched": 2022,
+   "price": 2200
+  },
+  {
+   "id": "R15",
+   "name": "Culmos Max",
+   "codename": "Willow",
+   "maker": "C28",
+   "launched": 2020,
+   "price": 8400
+  },
+  {
+   "id": "R16",
+   "name": "Miltar Pro",
+   "codename": "Shale",
+   "maker": "C10",
+   "launched": 2010,
+   "price": 5700
+  },
+  {
+   "id": "R17",
+   "name": "Niamfind 300",
+   "codename": "Rowan",
+   "maker": "C14",
+   "launched": 2024,
+   "price": 1700
+  },
+  {
+   "id": "R18",
+   "name": "Fundcae S4",
+   "codename": "Sorrel",
+   "maker": "C39",
+   "launched": 2019,
+   "price": 2500
+  },
+  {
+   "id": "R19",
+   "name": "Brousfaeth Go",
+   "codename": "Birch",
+   "maker": "C31",
+   "launched": 2024,
+   "price": 1400
+  },
+  {
+   "id": "R20",
+   "name": "Siarkraen Lite",
+   "codename": "Merlin",
+   "maker": "C02",
+   "launched": 2021,
+   "price": null
+  },
+  {
+   "id": "R21",
+   "name": "Kaeces Go",
+   "codename": "Flint",
+   "maker": "C39",
+   "launched": 2017,
+   "price": 7500
+  },
+  {
+   "id": "R22",
+   "name": "Paerkkrae X2",
+   "codename": "Crane",
+   "maker": "C29",
+   "launched": 2016,
+   "price": null
+  },
+  {
+   "id": "R23",
+   "name": "Leste 300",
+   "codename": "Falcon",
+   "maker": "C13",
+   "launched": 2015,
+   "price": 4950
+  },
+  {
+   "id": "R24",
+   "name": "Paszark Pro",
+   "codename": "Aspen",
+   "maker": "C29",
+   "launched": 2024,
+   "price": null
+  },
+  {
+   "id": "R25",
+   "name": "Caempe 300",
+   "codename": "Marlin",
+   "maker": "C03",
+   "launched": 2011,
+   "price": 4500
+  },
+  {
+   "id": "R26",
+   "name": "Krusnex 300",
+   "codename": "Osprey",
+   "maker": "C22",
+   "launched": 2023,
+   "price": 8750
+  },
+  {
+   "id": "R27",
+   "name": "Hilbrix Max",
+   "codename": "Slate",
+   "maker": "C36",
+   "launched": 2009,
+   "price": null
+  },
+  {
+   "id": "R28",
+   "name": "Viltas Air",
+   "codename": "Quartz",
+   "maker": "C38",
+   "launched": 2018,
+   "price": 1150
+  },
+  {
+   "id": "R29",
+   "name": "Krirsor Lite",
+   "codename": "Egret",
+   "maker": "C36",
+   "launched": 2022,
+   "price": 1400
+  },
+  {
+   "id": "R30",
+   "name": "Paesdrund Max",
+   "codename": "Onyx",
+   "maker": "C16",
+   "launched": 2024,
+   "price": 7650
+  },
+  {
+   "id": "R31",
+   "name": "Kathmaerk Go",
+   "codename": "Alder",
+   "maker": "C27",
+   "launched": 2012,
+   "price": null
+  },
+  {
+   "id": "R32",
+   "name": "Fuxperk Lite",
+   "codename": "Condor",
+   "maker": "C13",
+   "launched": 2016,
+   "price": 4600
+  },
+  {
+   "id": "R33",
+   "name": "Nermoux X2",
+   "codename": "Petrel",
+   "maker": "C26",
+   "launched": 2017,
+   "price": 8500
+  },
+  {
+   "id": "R34",
+   "name": "Neszor 300",
+   "codename": "Opal",
+   "maker": "C29",
+   "launched": 2010,
+   "price": null
+  },
+  {
+   "id": "R35",
+   "name": "Handkound Neo",
+   "codename": "Ibis",
+   "maker": "C24",
+   "launched": 2014,
+   "price": null
+  },
+  {
+   "id": "R36",
+   "name": "Tiamcas Max",
+   "codename": "Kestrel",
+   "maker": "C04",
+   "launched": 2024,
+   "price": 1050
+  },
+  {
+   "id": "R37",
+   "name": "Hupaeth Pro",
+   "codename": "Puffin",
+   "maker": "C06",
+   "launched": 2016,
+   "price": 7650
+  },
+  {
+   "id": "R38",
+   "name": "Zaesnerk X2",
+   "codename": "Wren",
+   "maker": "C28",
+   "launched": 2019,
+   "price": 7000
+  },
+  {
+   "id": "R39",
+   "name": "Dounkiath Max",
+   "codename": "Garnet",
+   "maker": "C04",
+   "launched": 2013,
+   "price": null
+  },
+  {
+   "id": "R40",
+   "name": "Birkkaen Go",
+   "codename": "Basalt",
+   "maker": "C35",
+   "launched": 2008,
+   "price": null
+  },
+  {
+   "id": "R41",
+   "name": "Zaendvourk 300",
+   "codename": "Kite",
+   "maker": "C31",
+   "launched": 2020,
+   "price": 6500
+  },
+  {
+   "id": "R42",
+   "name": "Stumthial Neo",
+   "codename": "Tamarack",
+   "maker": "C38",
+   "launched": 2022,
+   "price": 8450
+  },
+  {
+   "id": "R43",
+   "name": "Maendliath X2",
+   "codename": "Heron",
+   "maker": "C23",
+   "launched": 2019,
+   "price": null
+  },
+  {
+   "id": "R44",
+   "name": "Krothsark Z7",
+   "codename": "Lynx",
+   "maker": "C31",
+   "launched": 2024,
+   "price": 1050
+  },
+  {
+   "id": "R45",
+   "name": "Niskroul Neo",
+   "codename": "Starling",
+   "maker": "C28",
+   "launched": 2016,
+   "price": 2750
+  },
+  {
+   "id": "R46",
+   "name": "Cendfim X2",
+   "codename": "Cobalt",
+   "maker": "C13",
+   "launched": 2018,
+   "price": 600
+  },
+  {
+   "id": "R47",
+   "name": "Landsourk Go",
+   "codename": "Obsidian",
+   "maker": "C19",
+   "launched": 2019,
+   "price": 1300
+  },
+  {
+   "id": "R48",
+   "name": "Beththim Pro",
+   "codename": "Thistle",
+   "maker": "C33",
+   "launched": 2014,
+   "price": 1300
+  },
+  {
+   "id": "R49",
+   "name": "Suxdur Go",
+   "codename": "Larch",
+   "maker": "C07",
+   "launched": 2011,
+   "price": 2850
+  }
+ ],
+ "policies": [
+  {
+   "id": "L00",
+   "company": "C31",
+   "code": "OPS-37",
+   "old_code": "OPS-18",
+   "days": 2,
+   "old_days": 3,
+   "effective": "January 2021"
+  },
+  {
+   "id": "L01",
+   "company": "C32",
+   "code": "OPS-37",
+   "old_code": "OPS-15",
+   "days": 2,
+   "old_days": 1,
+   "effective": "September 2020"
+  },
+  {
+   "id": "L02",
+   "company": "C28",
+   "code": "HR-39",
+   "old_code": "HR-36",
+   "days": 3,
+   "old_days": 1,
+   "effective": "April 2020"
+  },
+  {
+   "id": "L03",
+   "company": "C12",
+   "code": "HR-52",
+   "old_code": "HR-23",
+   "days": 3,
+   "old_days": 4,
+   "effective": "September 2019"
+  },
+  {
+   "id": "L04",
+   "company": "C25",
+   "code": "PEO-50",
+   "old_code": "PEO-28",
+   "days": 3,
+   "old_days": 4,
+   "effective": "May 2019"
+  },
+  {
+   "id": "L05",
+   "company": "C35",
+   "code": "OPS-45",
+   "old_code": "OPS-20",
+   "days": 3,
+   "old_days": 4,
+   "effective": "November 2022"
+  },
+  {
+   "id": "L06",
+   "company": "C30",
+   "code": "PEO-29",
+   "old_code": "PEO-10",
+   "days": 1,
+   "old_days": 4,
+   "effective": "December 2024"
+  },
+  {
+   "id": "L07",
+   "company": "C19",
+   "code": "WP-45",
+   "old_code": "WP-33",
+   "days": 3,
+   "old_days": 4,
+   "effective": "February 2019"
+  },
+  {
+   "id": "L08",
+   "company": "C33",
+   "code": "OPS-59",
+   "old_code": "OPS-31",
+   "days": 4,
+   "old_days": 1,
+   "effective": "September 2020"
+  },
+  {
+   "id": "L09",
+   "company": "C02",
+   "code": "HR-31",
+   "old_code": "HR-25",
+   "days": 3,
+   "old_days": 4,
+   "effective": "February 2019"
+  },
+  {
+   "id": "L10",
+   "company": "C09",
+   "code": "OPS-42",
+   "old_code": "OPS-29",
+   "days": 3,
+   "old_days": 1,
+   "effective": "July 2019"
+  },
+  {
+   "id": "L11",
+   "company": "C14",
+   "code": "HR-52",
+   "old_code": "HR-24",
+   "days": 3,
+   "old_days": 2,
+   "effective": "January 2019"
+  },
+  {
+   "id": "L12",
+   "company": "C06",
+   "code": "HR-39",
+   "old_code": "HR-36",
+   "days": 1,
+   "old_days": 2,
+   "effective": "July 2021"
+  },
+  {
+   "id": "L13",
+   "company": "C04",
+   "code": "OPS-31",
+   "old_code": "OPS-15",
+   "days": 3,
+   "old_days": 2,
+   "effective": "April 2025"
+  },
+  {
+   "id": "L14",
+   "company": "C07",
+   "code": "WP-23",
+   "old_code": "WP-22",
+   "days": 3,
+   "old_days": 4,
+   "effective": "March 2020"
+  },
+  {
+   "id": "L15",
+   "company": "C39",
+   "code": "PEO-36",
+   "old_code": "PEO-29",
+   "days": 4,
+   "old_days": 3,
+   "effective": "January 2023"
+  },
+  {
+   "id": "L16",
+   "company": "C05",
+   "code": "WP-52",
+   "old_code": "WP-27",
+   "days": 2,
+   "old_days": 1,
+   "effective": "April 2019"
+  },
+  {
+   "id": "L17",
+   "company": "C08",
+   "code": "HR-47",
+   "old_code": "HR-17",
+   "days": 3,
+   "old_days": 4,
+   "effective": "October 2020"
+  },
+  {
+   "id": "L18",
+   "company": "C11",
+   "code": "PEO-40",
+   "old_code": "PEO-17",
+   "days": 2,
+   "old_days": 4,
+   "effective": "June 2021"
+  },
+  {
+   "id": "L19",
+   "company": "C26",
+   "code": "PEO-51",
+   "old_code": "PEO-27",
+   "days": 2,
+   "old_days": 4,
+   "effective": "May 2024"
+  },
+  {
+   "id": "L20",
+   "company": "C17",
+   "code": "PEO-43",
+   "old_code": "PEO-22",
+   "days": 3,
+   "old_days": 1,
+   "effective": "December 2023"
+  },
+  {
+   "id": "L21",
+   "company": "C15",
+   "code": "HR-49",
+   "old_code": "HR-12",
+   "days": 2,
+   "old_days": 3,
+   "effective": "December 2020"
+  },
+  {
+   "id": "L22",
+   "company": "C18",
+   "code": "WP-55",
+   "old_code": "WP-38",
+   "days": 4,
+   "old_days": 1,
+   "effective": "April 2019"
+  },
+  {
+   "id": "L23",
+   "company": "C03",
+   "code": "PEO-29",
+   "old_code": "PEO-23",
+   "days": 2,
+   "old_days": 4,
+   "effective": "September 2019"
+  },
+  {
+   "id": "L24",
+   "company": "C34",
+   "code": "OPS-23",
+   "old_code": "OPS-15",
+   "days": 3,
+   "old_days": 2,
+   "effective": "December 2025"
+  }
+ ]
+}
