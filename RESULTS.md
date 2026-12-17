@@ -731,3 +731,169 @@ What it shows:
   was written at commit 24b9541 while `src/llmlab.egg-info/` was (by mistake) tracked by git and
   had just been rewritten by the editable install into `~/venvs/vllm`. No source file differed.
   The egg-info was then untracked (commit 8c877d7) and every later record is clean.
+
+## Experiment 4: ResearchOps agent evaluation (December 2026)
+
+### Setup
+
+- **Corpus and tasks.** A fictional world generated from a seeded fact table
+  (`python scripts/make_world.py`; world seed 2026, task seed 4): 40 companies (each with an
+  official name, a short name and an acronym), 70 people, 50 products, 25 remote-work policies,
+  15 cities. 200 documents of 70-135 words (profiles, appointment notices, product launches,
+  policy memos, industry briefs); every fact is stated in exactly one document, with 3-4 wordings
+  per fact and companies mostly named by an alias outside their profile. Tasks: dev 30, test 200
+  (single_hop 60, multi_hop 70, comparison 44, no_answer 26). Gold answers, gold documents and
+  distractors are computed from the fact table; gold documents are the minimal set needed,
+  including a company profile when two documents name the company differently (so 19 test
+  multi-hop tasks need 3 documents). Frozen at commit ecc0137 before any system ran.
+- **Protocol.** `docs/exp4_protocol.md`, written before the test runs (scoring rules, systems,
+  fault injection, retry policy, timing, dev budget, test runs and repeats). Dev debugging log:
+  `docs/exp4_dev_log.md` (5 of 5 rounds used).
+- **Systems.** All share one BM25 index (k1=1.5, b=0.75) and one tool environment.
+  - Closed book (control): Qwen2.5-3B-Instruct, no retrieval.
+  - Rule-based (no LLM): BM25 on the question, best sentence of the top document, extract a value
+    of the type the question asks for; comparisons look up both entities and compare. NOT FOUND
+    threshold fixed at 0 (protocol point 6).
+  - Single LLM call: top 5 documents in full in the prompt, one `answer` call.
+  - Agent-A (naive) and Agent-B (revised prompt and loop rules, no retry in code), at most 10
+    steps, search / read / answer tools.
+  - LLM systems: Qwen2.5-3B-Instruct via vLLM 0.35.0 (`--tool-call-parser hermes`,
+    `--generation-config vllm`), greedy, concurrency 8.
+- **Scoring** (`src/llmlab/agent_eval.py`, unit-tested). Only the `answer` field is scored:
+  whole-token match of a gold alias after normalization (number words, thousands separators), a
+  same-type distractor from the gold documents makes the answer wrong, no_answer tasks need a
+  `NOT FOUND` prefix. No `answer` call = not completed (the text is never scored). Citation
+  precision and recall on answerable tasks.
+- **Fault injection.** search and read fail with probability 0.2, decided by a hash of (seed 0,
+  system, task, call index). Rule and single-call retry a failed call up to 2 times in code; the
+  agents get the error message and decide themselves.
+- Every run: commit 5eb37df, `git_dirty: false`. Trajectories: `results/agent/traj/*.jsonl`.
+
+```bash
+python scripts/make_world.py              # already frozen; refuses to overwrite
+python scripts/agent_bm25_diag.py
+python scripts/vllm_server.py --name qwen3b --model Qwen/Qwen2.5-3B-Instruct \
+    --gpu-memory-utilization 0.75 --max-model-len 8192 --tool-parser hermes
+python scripts/run_agent_eval.py --system closed --split test
+for s in rule single agent agent_b; do for f in 0.0 0.2; do
+  python scripts/run_agent_eval.py --system $s --split test --faults $f; done; done
+for s in closed single agent agent_b; do
+  python scripts/run_agent_eval.py --system $s --split test --tag rep; done
+python scripts/agent_report.py
+```
+
+### Test results (n=200; 95% bootstrap CI for the overall rate)
+
+| system | condition | completion (all) | single_hop | multi_hop | comparison | no_answer |
+|---|---|---|---|---|---|---|
+| Closed book (control) | normal | 0.145 [0.100, 0.195] | 0.017 (n=60) | 0.014 (n=70) | 0.023 (n=44) | 1.000 (n=26) |
+| Rule-based (no LLM) | normal | 0.495 [0.425, 0.565] | 0.833 (n=60) | 0.029 (n=70) | 0.614 (n=44) | 0.769 (n=26) |
+| Rule-based (no LLM) | faults | 0.485 [0.415, 0.555] | 0.833 (n=60) | 0.029 (n=70) | 0.568 (n=44) | 0.769 (n=26) |
+| Single LLM call | normal | 0.470 [0.400, 0.540] | 0.950 (n=60) | 0.071 (n=70) | 0.386 (n=44) | 0.577 (n=26) |
+| Single LLM call | faults | 0.460 [0.390, 0.530] | 0.917 (n=60) | 0.071 (n=70) | 0.386 (n=44) | 0.577 (n=26) |
+| Agent-A (naive) | normal | 0.270 [0.210, 0.335] | 0.417 (n=60) | 0.114 (n=70) | 0.250 (n=44) | 0.385 (n=26) |
+| Agent-A (naive) | faults | 0.255 [0.195, 0.315] | 0.417 (n=60) | 0.114 (n=70) | 0.159 (n=44) | 0.423 (n=26) |
+| Agent-B (revised) | normal | 0.365 [0.300, 0.430] | 0.700 (n=60) | 0.143 (n=70) | 0.227 (n=44) | 0.423 (n=26) |
+| Agent-B (revised) | faults | 0.370 [0.305, 0.435] | 0.750 (n=60) | 0.143 (n=70) | 0.250 (n=44) | 0.308 (n=26) |
+
+| system | condition | comparison: answer first | answer second | cite P | cite R | R, 1 gold doc | R, 2 gold docs | R, 3 gold docs | no_answer: empty citations |
+|---|---|---|---|---|---|---|---|---|---|
+| Closed book (control) | normal | 0.045 (n=22) | 0.000 (n=22) | 0.000 | 0.000 | 0.000 (n=60) | 0.000 (n=95) | 0.000 (n=19) | 1.000 |
+| Rule-based (no LLM) | normal | 0.591 (n=22) | 0.636 (n=22) | 0.621 | 0.538 | 0.883 (n=60) | 0.400 (n=95) | 0.140 (n=19) | 0.769 |
+| Rule-based (no LLM) | faults | 0.545 (n=22) | 0.591 (n=22) | 0.603 | 0.524 | 0.883 (n=60) | 0.374 (n=95) | 0.140 (n=19) | 0.769 |
+| Single LLM call | normal | 0.500 (n=22) | 0.273 (n=22) | 0.763 | 0.593 | 0.950 (n=60) | 0.447 (n=95) | 0.193 (n=19) | 0.615 |
+| Single LLM call | faults | 0.500 (n=22) | 0.273 (n=22) | 0.752 | 0.585 | 0.917 (n=60) | 0.458 (n=95) | 0.175 (n=19) | 0.615 |
+| Agent-A (naive) | normal | 0.409 (n=22) | 0.091 (n=22) | 0.394 | 0.313 | 0.483 (n=60) | 0.247 (n=95) | 0.105 (n=19) | 0.577 |
+| Agent-A (naive) | faults | 0.273 (n=22) | 0.045 (n=22) | 0.337 | 0.291 | 0.517 (n=60) | 0.179 (n=95) | 0.140 (n=19) | 0.577 |
+| Agent-B (revised) | normal | 0.227 (n=22) | 0.227 (n=22) | 0.477 | 0.386 | 0.733 (n=60) | 0.237 (n=95) | 0.035 (n=19) | 0.231 |
+| Agent-B (revised) | faults | 0.364 (n=22) | 0.136 (n=22) | 0.550 | 0.445 | 0.800 (n=60) | 0.300 (n=95) | 0.053 (n=19) | 0.346 |
+
+| system | completion, normal | completion, faults | tasks with an injected failure | error recovery (completed among those) |
+|---|---|---|---|---|
+| Rule-based (no LLM) | 0.495 | 0.485 | 78 | 0.513 [0.397, 0.628] |
+| Single LLM call | 0.470 | 0.460 | 143 | 0.469 [0.392, 0.552] |
+| Agent-A (naive) | 0.270 | 0.255 | 57 | 0.140 [0.053, 0.228] |
+| Agent-B (revised) | 0.365 | 0.370 | 89 | 0.303 [0.213, 0.404] |
+
+| system | condition | mean model turns | mean tool calls | mean reads | mean prompt tokens | mean completion tokens | mean s/task (concurrency 8) | parse rate | no answer call | end reasons |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Closed book (control) | normal | 1.00 | 0.00 | 0.00 | 291 | 26 | 0.44 | 1.000 | 0 | null: 200 |
+| Rule-based (no LLM) | normal | 0.00 | 2.32 | 1.16 | 0 | 0 | 0.00 | - | 0 | null: 200 |
+| Rule-based (no LLM) | faults | 0.00 | 2.82 | 1.36 | 0 | 0 | 0.00 | - | 0 | null: 200 |
+| Single LLM call | normal | 1.00 | 6.00 | 5.00 | 1017 | 33 | 0.88 | 0.995 | 1 | null: 200 |
+| Single LLM call | faults | 1.00 | 7.44 | 6.20 | 1006 | 33 | 0.86 | 0.995 | 1 | null: 200 |
+| Agent-A (naive) | normal | 2.56 | 1.60 | 0.23 | 2302 | 82 | 2.02 | 0.967 | 20 | answer: 180, no_tool_call: 17, out_of_steps: 3 |
+| Agent-A (naive) | faults | 2.77 | 1.79 | 0.21 | 2399 | 98 | 2.26 | 0.968 | 20 | answer: 180, no_tool_call: 18, out_of_steps: 2 |
+| Agent-B (revised) | normal | 3.88 | 2.98 | 1.28 | 4653 | 132 | 3.83 | 0.946 | 56 | answer: 144, no_tool_call: 42, out_of_steps: 14 |
+| Agent-B (revised) | faults | 4.27 | 3.11 | 1.10 | 4667 | 136 | 3.86 | 0.958 | 41 | answer: 159, no_tool_call: 36, out_of_steps: 5 |
+
+Step distribution (model turns per task):
+
+- agent normal: {'2': 154, '3': 18, '4': 13, '5': 7, '6': 3, '7': 1, '8': 1, '10': 3}
+- agent faults: {'2': 139, '3': 19, '4': 16, '5': 14, '6': 6, '7': 2, '8': 2, '10': 2}
+- agent_b normal: {'2': 53, '3': 49, '4': 53, '5': 21, '6': 5, '7': 4, '9': 1, '10': 14}
+- agent_b faults: {'2': 43, '3': 42, '4': 45, '5': 19, '6': 25, '7': 9, '8': 7, '9': 2, '10': 8}
+
+| comparison (paired bootstrap, normal runs) | difference in completion [95% CI] | only first correct | only second correct |
+|---|---|---|---|
+| agent_b - single (all, n=200) | -0.105 [-0.175, -0.035] | 17 | 38 |
+| agent_b - single (multi_hop, n=70) | +0.071 [+0.000, +0.143] | 6 | 1 |
+| agent_b - agent (all, n=200) | +0.095 [+0.030, +0.165] | 34 | 15 |
+| agent_b - agent (multi_hop, n=70) | +0.029 [-0.043, +0.114] | 5 | 3 |
+| single - agent (all, n=200) | +0.200 [+0.125, +0.275] | 54 | 14 |
+| single - agent (multi_hop, n=70) | -0.043 [-0.114, +0.014] | 1 | 4 |
+| single - rule (all, n=200) | -0.025 [-0.095, +0.050] | 25 | 30 |
+| single - rule (multi_hop, n=70) | +0.043 [-0.029, +0.114] | 5 | 2 |
+| agent_b - rule (all, n=200) | -0.130 [-0.205, -0.055] | 18 | 44 |
+| agent_b - rule (multi_hop, n=70) | +0.114 [+0.029, +0.214] | 10 | 2 |
+
+| repeat of the normal run (non-determinism only) | completion, first run | completion, repeat | tasks whose correctness flipped |
+|---|---|---|---|
+| Closed book (control) | 0.145 | 0.145 | 0 / 200 |
+| Single LLM call | 0.470 | 0.470 | 0 / 200 |
+| Agent-A (naive) | 0.270 | 0.265 | 1 / 200 |
+| Agent-B (revised) | 0.365 | 0.380 | 11 / 200 |
+
+The paired comparisons use the normal runs. "Only first / only second correct" count tasks.
+
+### What the results say
+
+- **The closed-book control works.** 3 of 174 answerable tasks are correct, and all three are
+  guesses on remote-work questions whose answer can only be 1 to 4 days (two answers "3", one
+  comparison). The 3B model cannot answer this world from memory.
+- **No agent beats the simple systems overall.** The rule-based baseline (0.495) and the single
+  LLM call (0.470) are statistically tied, and both beat Agent-B (0.365; Agent-B minus single
+  call -0.105 [-0.175, -0.035]) and Agent-A (0.270). Single-hop and comparison tasks are solved
+  by one BM25 search on the question, because the fictional names are rare tokens (BM25
+  diagnostic: the first gold document is in the top 5 for 58 of 60 single-hop tasks); there an
+  extra model loop only adds ways to fail.
+- **Where the agent helps: multi-hop.** Agent-B is the best system on multi-hop tasks, but at a
+  low level: 0.143 against 0.071 for the single call (+0.071 [0.000, +0.143]) and 0.029 for the
+  rule system (+0.114 [+0.029, +0.214]). Citation recall on 3-document tasks stays near 0 for
+  every system (Agent-B 0.035).
+- **The revision (Agent-B over Agent-A) helps: +0.095 [+0.030, +0.165].** Agent-B reads (1.28
+  reads per task against 0.23) and rarely answers NOT FOUND on answerable tasks (8 times against
+  53). It costs about twice the tokens (4,653 against 2,302 prompt tokens per task) and time.
+- **Error recovery.** With code-level retries, the rule and single-call systems lose almost
+  nothing under 20% faults (0.495 to 0.485, 0.470 to 0.460). The agents must recover on their
+  own: Agent-A completes 14% of the tasks that hit a failure, Agent-B 30%. These are mostly long
+  trajectories (more calls, more chances to fail), which are harder anyway, so the right
+  reference is the same tasks in the normal run: Agent-B 0.270 normal against 0.303 with faults
+  (89 tasks), Agent-A 0.158 against 0.140 (57 tasks), single call 0.483 against 0.469 (143), rule
+  0.538 against 0.513 (78). By that measure Agent-B recovers from injected errors about as well
+  as the code-level retries do; its low recovery rate reflects task difficulty, not giving up.
+  (Computed from the trajectories; this reference was not pre-registered.)
+- **Format failures are a real cost for the 3B model.** Agent-B ended 42 of 200 normal runs with
+  plain text instead of an `answer` call (Agent-A 17); 34 of those 42 texts are `NOT FOUND`, and
+  14 runs used all 10 steps. Post hoc (not a pre-registered metric): scoring those plain texts
+  as answers would have made 5 more Agent-B tasks correct and 4 more for Agent-A, so the rule
+  does not change the ranking.
+- **Comparison tasks show a position effect for the LLM systems.** The single call is right 50%
+  of the time when the correct entity is named first and 27% when it is second (Agent-A 41% vs
+  9%); the rule system, which compares extracted values, shows none (59% vs 64%). n=22 per
+  position, so this is indicative only.
+- **Non-determinism.** Repeating the normal run flipped 0 tasks for closed book and single call,
+  1 for Agent-A and 11 for Agent-B (0.365 vs 0.380): long multi-turn trajectories amplify the
+  small batch-dependent numeric differences of concurrent vLLM serving. Differences of a few
+  points between Agent-B runs are within this noise; the reported numbers are the first runs.
+- **Not done:** the optional transfer test with the merged 0.5B LoRA as the agent model.

@@ -1,0 +1,147 @@
+{
+ "provenance": {
+  "timestamp_utc": "2026-12-17T03:49:10.085865+00:00",
+  "git_commit": "5eb37df6ca0f6f5f35a5cddb7da7ac3d93409539",
+  "git_dirty": false,
+  "command": "scripts/run_agent_eval.py --system single --split test --faults 0.0",
+  "use_hub_kernels_env": "NO",
+  "versions": {
+   "python": "3.12.16",
+   "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+   "torch": "2.14.0+cu130",
+   "torch_cuda": "13.0",
+   "gpu": "NVIDIA GeForce RTX 5070 Ti",
+   "transformers": "5.25.1",
+   "peft": "0.22.0",
+   "vllm": "0.35.0",
+   "datasets": "5.2.0",
+   "driver": "| NVIDIA-SMI 620.67.01              KMD Version: 621.01        CUDA UMD Version: 13.5     |"
+  }
+ },
+ "system": "single",
+ "split": "test",
+ "condition": "normal",
+ "config": {
+  "system": "single",
+  "split": "test",
+  "faults": 0.0,
+  "fault_seed": 0,
+  "tag": "",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "url": "http://localhost:8000/v1/chat/completions",
+  "concurrency": 8,
+  "min_score": 0.0,
+  "bm25_k1": 1.5,
+  "bm25_b": 0.75,
+  "max_steps": 10,
+  "retries": 2,
+  "snippet_chars": 200,
+  "system_prompt": "You are a research assistant. Answer the user's question using only the documents given in the message. Call the answer tool with a short answer: only the value or name asked for, no sentence. Name people by their full name (first and last name). If the answer is not in the documents, call answer with answer \"NOT FOUND\" and an empty citations list. Always finish by calling the answer tool; never reply with plain text. Cite the ids of the documents that contain the facts you used."
+ },
+ "metrics": {
+  "completion": {
+   "all": {
+    "n": 200,
+    "mean": 0.47,
+    "ci_low": 0.4,
+    "ci_high": 0.54
+   },
+   "single_hop": {
+    "n": 60,
+    "mean": 0.95,
+    "ci_low": 0.8833333333333333,
+    "ci_high": 1.0
+   },
+   "multi_hop": {
+    "n": 70,
+    "mean": 0.07142857142857142,
+    "ci_low": 0.014285714285714285,
+    "ci_high": 0.14285714285714285
+   },
+   "comparison": {
+    "n": 44,
+    "mean": 0.38636363636363635,
+    "ci_low": 0.25,
+    "ci_high": 0.5227272727272727
+   },
+   "no_answer": {
+    "n": 26,
+    "mean": 0.5769230769230769,
+    "ci_low": 0.38461538461538464,
+    "ci_high": 0.7692307692307693
+   },
+   "comparison_first": {
+    "n": 22,
+    "mean": 0.5,
+    "ci_low": 0.3181818181818182,
+    "ci_high": 0.7272727272727273
+   },
+   "comparison_second": {
+    "n": 22,
+    "mean": 0.2727272727272727,
+    "ci_low": 0.09090909090909091,
+    "ci_high": 0.45454545454545453
+   }
+  },
+  "citation_precision": {
+   "n": 174,
+   "mean": 0.7634099616858238,
+   "ci_low": 0.7021072796934865,
+   "ci_high": 0.8237547892720305
+  },
+  "citation_recall": {
+   "n": 174,
+   "mean": 0.592911877394636,
+   "ci_low": 0.5344827586206896,
+   "ci_high": 0.650383141762452
+  },
+  "citation_recall_gold1": {
+   "n": 60,
+   "mean": 0.95,
+   "ci_low": 0.8833333333333333,
+   "ci_high": 1.0
+  },
+  "citation_recall_gold2": {
+   "n": 95,
+   "mean": 0.4473684210526316,
+   "ci_low": 0.38421052631578945,
+   "ci_high": 0.5157894736842106
+  },
+  "citation_recall_gold3": {
+   "n": 19,
+   "mean": 0.19298245614035087,
+   "ci_low": 0.12280701754385963,
+   "ci_high": 0.26315789473684204
+  },
+  "no_answer_empty_citations": {
+   "n": 26,
+   "mean": 0.6153846153846154,
+   "ci_low": 0.4230769230769231,
+   "ci_high": 0.8076923076923077
+  },
+  "error_recovery": {
+   "n": 0,
+   "mean": NaN,
+   "ci_low": NaN,
+   "ci_high": NaN
+  },
+  "tasks_with_injected_failure": 0,
+  "no_answer_call": 1,
+  "tool_call_parse_rate": 0.995,
+  "guard_blocks": 0,
+  "mean_reads": 5.0,
+  "parse_errors": 0,
+  "step_distribution": {
+   "1": 200
+  },
+  "end_reasons": {
+   "null": 200
+  },
+  "mean_model_turns": 1.0,
+  "mean_tool_calls": 6.0,
+  "mean_prompt_tokens": 1016.54,
+  "mean_completion_tokens": 32.79,
+  "mean_seconds": 0.8762053499551076
+ },
+ "trajectories": "results/agent/traj/single_test_normal.jsonl"
+}

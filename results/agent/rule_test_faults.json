@@ -1,0 +1,147 @@
+{
+ "provenance": {
+  "timestamp_utc": "2026-12-17T03:48:46.729510+00:00",
+  "git_commit": "5eb37df6ca0f6f5f35a5cddb7da7ac3d93409539",
+  "git_dirty": false,
+  "command": "scripts/run_agent_eval.py --system rule --split test --faults 0.2",
+  "use_hub_kernels_env": "NO",
+  "versions": {
+   "python": "3.12.16",
+   "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+   "torch": "2.14.0+cu130",
+   "torch_cuda": "13.0",
+   "gpu": "NVIDIA GeForce RTX 5070 Ti",
+   "transformers": "5.25.1",
+   "peft": "0.22.0",
+   "vllm": "0.35.0",
+   "datasets": "5.2.0",
+   "driver": "| NVIDIA-SMI 620.67.01              KMD Version: 621.01        CUDA UMD Version: 13.5     |"
+  }
+ },
+ "system": "rule",
+ "split": "test",
+ "condition": "faults",
+ "config": {
+  "system": "rule",
+  "split": "test",
+  "faults": 0.2,
+  "fault_seed": 0,
+  "tag": "",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "url": "http://localhost:8000/v1/chat/completions",
+  "concurrency": 8,
+  "min_score": 0.0,
+  "bm25_k1": 1.5,
+  "bm25_b": 0.75,
+  "max_steps": 10,
+  "retries": 2,
+  "snippet_chars": 200,
+  "system_prompt": null
+ },
+ "metrics": {
+  "completion": {
+   "all": {
+    "n": 200,
+    "mean": 0.485,
+    "ci_low": 0.415,
+    "ci_high": 0.555
+   },
+   "single_hop": {
+    "n": 60,
+    "mean": 0.8333333333333334,
+    "ci_low": 0.7333333333333333,
+    "ci_high": 0.9166666666666666
+   },
+   "multi_hop": {
+    "n": 70,
+    "mean": 0.02857142857142857,
+    "ci_low": 0.0,
+    "ci_high": 0.07142857142857142
+   },
+   "comparison": {
+    "n": 44,
+    "mean": 0.5681818181818182,
+    "ci_low": 0.4318181818181818,
+    "ci_high": 0.7045454545454546
+   },
+   "no_answer": {
+    "n": 26,
+    "mean": 0.7692307692307693,
+    "ci_low": 0.6153846153846154,
+    "ci_high": 0.9230769230769231
+   },
+   "comparison_first": {
+    "n": 22,
+    "mean": 0.5454545454545454,
+    "ci_low": 0.3181818181818182,
+    "ci_high": 0.7272727272727273
+   },
+   "comparison_second": {
+    "n": 22,
+    "mean": 0.5909090909090909,
+    "ci_low": 0.36363636363636365,
+    "ci_high": 0.7727272727272727
+   }
+  },
+  "citation_precision": {
+   "n": 174,
+   "mean": 0.603448275862069,
+   "ci_low": 0.5316091954022989,
+   "ci_high": 0.6752873563218391
+  },
+  "citation_recall": {
+   "n": 174,
+   "mean": 0.5239463601532567,
+   "ci_low": 0.45593869731800774,
+   "ci_high": 0.5919540229885057
+  },
+  "citation_recall_gold1": {
+   "n": 60,
+   "mean": 0.8833333333333333,
+   "ci_low": 0.8,
+   "ci_high": 0.95
+  },
+  "citation_recall_gold2": {
+   "n": 95,
+   "mean": 0.3736842105263158,
+   "ci_low": 0.2894736842105263,
+   "ci_high": 0.4580263157894717
+  },
+  "citation_recall_gold3": {
+   "n": 19,
+   "mean": 0.14035087719298245,
+   "ci_low": 0.07017543859649122,
+   "ci_high": 0.21052631578947367
+  },
+  "no_answer_empty_citations": {
+   "n": 26,
+   "mean": 0.7692307692307693,
+   "ci_low": 0.6153846153846154,
+   "ci_high": 0.9230769230769231
+  },
+  "error_recovery": {
+   "n": 78,
+   "mean": 0.5128205128205128,
+   "ci_low": 0.3974358974358974,
+   "ci_high": 0.6282051282051282
+  },
+  "tasks_with_injected_failure": 78,
+  "no_answer_call": 0,
+  "tool_call_parse_rate": null,
+  "guard_blocks": 0,
+  "mean_reads": 1.365,
+  "parse_errors": 0,
+  "step_distribution": {
+   "0": 200
+  },
+  "end_reasons": {
+   "null": 200
+  },
+  "mean_model_turns": 0.0,
+  "mean_tool_calls": 2.82,
+  "mean_prompt_tokens": 0.0,
+  "mean_completion_tokens": 0.0,
+  "mean_seconds": 0.0003256501049872895
+ },
+ "trajectories": "results/agent/traj/rule_test_faults.jsonl"
+}

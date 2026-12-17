@@ -1,0 +1,157 @@
+{
+ "provenance": {
+  "timestamp_utc": "2026-12-17T03:57:51.035648+00:00",
+  "git_commit": "5eb37df6ca0f6f5f35a5cddb7da7ac3d93409539",
+  "git_dirty": false,
+  "command": "scripts/run_agent_eval.py --system agent_b --split test --tag rep",
+  "use_hub_kernels_env": "NO",
+  "versions": {
+   "python": "3.12.16",
+   "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+   "torch": "2.14.0+cu130",
+   "torch_cuda": "13.0",
+   "gpu": "NVIDIA GeForce RTX 5070 Ti",
+   "transformers": "5.25.1",
+   "peft": "0.22.0",
+   "vllm": "0.35.0",
+   "datasets": "5.2.0",
+   "driver": "| NVIDIA-SMI 620.67.01              KMD Version: 621.01        CUDA UMD Version: 13.5     |"
+  }
+ },
+ "system": "agent_b",
+ "split": "test",
+ "condition": "normal",
+ "config": {
+  "system": "agent_b",
+  "split": "test",
+  "faults": 0.0,
+  "fault_seed": 0,
+  "tag": "rep",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "url": "http://localhost:8000/v1/chat/completions",
+  "concurrency": 8,
+  "min_score": 0.0,
+  "bm25_k1": 1.5,
+  "bm25_b": 0.75,
+  "max_steps": 10,
+  "retries": 2,
+  "snippet_chars": 200,
+  "system_prompt": "You are a research assistant. Answer the user's question using only the document collection, which you can access through tools.\nHow to work:\n- search shows only the first 200 characters of each document, and the fact you need is often further down. Before answering, read the documents that look relevant.\n- Some questions need several steps, for example finding which company makes a product and then looking up that company. Companies are often referred to by a short name or an abbreviation; a company's profile document says which names it goes by.\n- If a tool returns an ERROR, call it again or try different keywords. An error does not mean that the information is missing.\n- Do not repeat a search that succeeded; use different keywords or read documents instead.\n- Answer NOT FOUND only after you have successfully searched and read documents and the answer is not in them.\n- Cite only documents you have read and that contain the facts you used.\nA typical sequence: search, then read the one or two most relevant results, then (if the question needs another step) search for the next entity and read again, then answer.\nCall the answer tool with a short answer: only the value or name asked for, no sentence. Name people by their full name (first and last name). If the answer is not in the documents, call answer with answer \"NOT FOUND\" and an empty citations list. Always finish by calling the answer tool; never reply with plain text."
+ },
+ "metrics": {
+  "completion": {
+   "all": {
+    "n": 200,
+    "mean": 0.38,
+    "ci_low": 0.315,
+    "ci_high": 0.445
+   },
+   "single_hop": {
+    "n": 60,
+    "mean": 0.7166666666666667,
+    "ci_low": 0.6,
+    "ci_high": 0.8333333333333334
+   },
+   "multi_hop": {
+    "n": 70,
+    "mean": 0.15714285714285714,
+    "ci_low": 0.07142857142857142,
+    "ci_high": 0.24285714285714285
+   },
+   "comparison": {
+    "n": 44,
+    "mean": 0.2727272727272727,
+    "ci_low": 0.13636363636363635,
+    "ci_high": 0.4090909090909091
+   },
+   "no_answer": {
+    "n": 26,
+    "mean": 0.38461538461538464,
+    "ci_low": 0.19230769230769232,
+    "ci_high": 0.5769230769230769
+   },
+   "comparison_first": {
+    "n": 22,
+    "mean": 0.36363636363636365,
+    "ci_low": 0.18181818181818182,
+    "ci_high": 0.5454545454545454
+   },
+   "comparison_second": {
+    "n": 22,
+    "mean": 0.18181818181818182,
+    "ci_low": 0.045454545454545456,
+    "ci_high": 0.36363636363636365
+   }
+  },
+  "citation_precision": {
+   "n": 174,
+   "mean": 0.514367816091954,
+   "ci_low": 0.4396551724137931,
+   "ci_high": 0.5862787356321828
+  },
+  "citation_recall": {
+   "n": 174,
+   "mean": 0.4204980842911877,
+   "ci_low": 0.3562978927203065,
+   "ci_high": 0.4865900383141762
+  },
+  "citation_recall_gold1": {
+   "n": 60,
+   "mean": 0.7666666666666667,
+   "ci_low": 0.65,
+   "ci_high": 0.8666666666666667
+  },
+  "citation_recall_gold2": {
+   "n": 95,
+   "mean": 0.2789473684210526,
+   "ci_low": 0.21578947368421053,
+   "ci_high": 0.3473684210526316
+  },
+  "citation_recall_gold3": {
+   "n": 19,
+   "mean": 0.03508771929824561,
+   "ci_low": 0.0,
+   "ci_high": 0.08771929824561403
+  },
+  "no_answer_empty_citations": {
+   "n": 26,
+   "mean": 0.23076923076923078,
+   "ci_low": 0.07692307692307693,
+   "ci_high": 0.38461538461538464
+  },
+  "error_recovery": {
+   "n": 0,
+   "mean": NaN,
+   "ci_low": NaN,
+   "ci_high": NaN
+  },
+  "tasks_with_injected_failure": 0,
+  "no_answer_call": 51,
+  "tool_call_parse_rate": 0.9443708609271523,
+  "guard_blocks": 34,
+  "mean_reads": 1.215,
+  "parse_errors": 0,
+  "step_distribution": {
+   "2": 56,
+   "3": 49,
+   "4": 54,
+   "5": 18,
+   "6": 4,
+   "7": 6,
+   "8": 2,
+   "9": 2,
+   "10": 9
+  },
+  "end_reasons": {
+   "answer": 149,
+   "no_tool_call": 42,
+   "out_of_steps": 9
+  },
+  "mean_model_turns": 3.775,
+  "mean_tool_calls": 2.85,
+  "mean_prompt_tokens": 4381.95,
+  "mean_completion_tokens": 126.195,
+  "mean_seconds": 3.613845267599863
+ },
+ "trajectories": "results/agent/traj/agent_b_test_normal_rep.jsonl"
+}
