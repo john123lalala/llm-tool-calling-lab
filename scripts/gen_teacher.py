@@ -6,7 +6,8 @@ Usage (vLLM server with the teacher running, in ~/venvs/vllm):
 The ids are recomputed exactly as train_lora.py chose them and checked against the run's
 train_ids_sha256. Same prompt (native_prompt with the student tokenizer; the 3B and 0.5B chat
 templates are identical) and greedy settings as eval_vllm.py. `parsable` uses only the output
-(parse + shape check), never gold. Writes stats to results/teacher_labels_<name>.json.
+(parse_output "tool_call" + shape check), never gold.
+Writes stats to results/teacher_labels_<name>.json.
 """
 
 import argparse
@@ -75,7 +76,7 @@ def main() -> None:
     with open(os.path.expanduser(args.out), "w") as f:
         for i in ids:
             text, fin = gen[i]
-            parsed = parse_output(text, "native")
+            parsed = parse_output(text, "tool_call")
             ok = is_valid_shape(parsed)
             # reported only, never used for filtering
             correct = score_example(parsed, rows[i]["answers"], rows[i]["tools"])["arg_exact"]
