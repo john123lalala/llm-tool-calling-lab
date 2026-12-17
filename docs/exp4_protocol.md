@@ -41,3 +41,22 @@ and decides itself.
 - Error recovery: among tasks with at least one injected failure, share completed.
 - Per task: steps (with the step-count distribution), tool calls, prompt/completion tokens, time.
 - Every trajectory saved as jsonl.
+
+## Added before any test run (December 2026)
+1. **No `answer` call = failure.** If the model replies with plain text instead of calling
+   `answer` (single call, closed book), or the agent ends a step without any tool call, the task
+   is scored as not completed with no citations; the raw text is kept in the trajectory and the
+   count is reported. Text is never scored as an answer. A tool call with unparsable arguments
+   gets an error message as the tool result (the agent may try again). The tool-call parse
+   success rate (model turns that yielded at least one well-formed tool call / all model turns)
+   is reported on dev and test.
+2. **Same prompts in both conditions.** Each system uses the same system prompt in the normal
+   and the fault-injection run. The agent prompt says tools can occasionally fail, in both runs.
+3. **Timing.** Tasks run with a fixed concurrency of 8 requests to one vLLM server (all
+   systems, all runs); per-task wall time therefore includes queueing behind other tasks. Token
+   counts come from the server's usage fields.
+4. **Dev debugging budget.** At most 5 rounds on dev. Each round is logged in
+   `docs/exp4_dev_log.md` (what changed, dev scores). Dev is used to catch bugs (parse failures,
+   loops, running out of steps), not to tune scores.
+5. **Closed-book control first.** Run on dev before the other systems; answerable tasks should
+   score near 0. If not, find out why before going on.

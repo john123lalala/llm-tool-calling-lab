@@ -56,6 +56,8 @@ def server_cmd(args) -> list[str]:
         "--generation-config", "vllm", "--no-enable-prefix-caching", "--seed", "0",
         "--model-impl", args.model_impl,
     ]  # fmt: skip
+    if args.tool_parser:
+        cmd += ["--enable-auto-tool-choice", "--tool-call-parser", args.tool_parser]
     if args.served_model_name:
         cmd += ["--served-model-name", args.served_model_name]
     if args.lora:
@@ -72,6 +74,7 @@ def main() -> int:
     ap.add_argument("--max-lora-rank", type=int, default=16)
     ap.add_argument("--model-impl", default="auto", choices=["auto", "vllm", "transformers"])
     ap.add_argument("--served-model-name", default=None)
+    ap.add_argument("--tool-parser", default=None, help="e.g. hermes")
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--gpu-memory-utilization", type=float, default=0.65)
     ap.add_argument("--max-model-len", type=int, default=4096)
