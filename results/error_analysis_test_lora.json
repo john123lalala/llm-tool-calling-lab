@@ -1,0 +1,3744 @@
+{
+  "provenance": {
+    "timestamp_utc": "2026-12-17T02:07:40.567195+00:00",
+    "git_commit": "51aefdaa1a7de682b30d5f2b0f602ee9e5b50305",
+    "git_dirty": false,
+    "command": "scripts/error_analysis.py results/test_Qwen2.5-0.5B-Instruct_native.json results/test_r16_full_e1_step3647_native.json --out results/error_analysis_test_lora.json",
+    "use_hub_kernels_env": "NO",
+    "versions": {
+      "python": "3.12.16",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+      "torch": "2.11.0+cu128",
+      "torch_cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "transformers": "5.27.1",
+      "peft": "0.22.0",
+      "vllm": null,
+      "datasets": "5.2.0",
+      "driver": "| NVIDIA-SMI 620.67.01              KMD Version: 621.01        CUDA UMD Version: 13.5     |"
+    }
+  },
+  "a": "test_Qwen2.5-0.5B-Instruct_native",
+  "b": "test_r16_full_e1_step3647_native",
+  "rules": "deterministic; primary reason = first of REASON_ORDER present",
+  "reason_order": [
+    "invalid_output",
+    "wrong_call_count",
+    "wrong_tool",
+    "number_value_wrong",
+    "string_value_wrong",
+    "other_value_wrong",
+    "type_str_vs_number",
+    "null_vs_value",
+    "type_other",
+    "omitted_required",
+    "extra_undeclared_arg",
+    "extra_arg_nondefault",
+    "list_order",
+    "string_case",
+    "omitted_optional_or_default",
+    "extra_explicit_default"
+  ],
+  "summary": {
+    "all_failures": {
+      "primary_by_gold_in_query": {
+        "number_value_wrong|gold_in_query": 7,
+        "number_value_wrong|gold_not_in_query": 20,
+        "omitted_optional_or_default|gold_in_query": 8,
+        "omitted_optional_or_default|gold_not_in_query": 15,
+        "omitted_optional_or_default|not_scalar": 6,
+        "other_value_wrong|not_scalar": 3,
+        "string_case|gold_in_query": 3,
+        "string_case|gold_not_in_query": 1,
+        "string_value_wrong|gold_in_query": 14,
+        "string_value_wrong|gold_not_in_query": 46,
+        "string_value_wrong|gold_placeholder": 2,
+        "type_other|gold_in_query": 1,
+        "type_str_vs_number|gold_in_query": 2
+      },
+      "n": 171,
+      "primary": {
+        "string_value_wrong": 62,
+        "omitted_optional_or_default": 29,
+        "number_value_wrong": 27,
+        "extra_arg_nondefault": 12,
+        "wrong_call_count": 12,
+        "extra_explicit_default": 10,
+        "wrong_tool": 6,
+        "string_case": 4,
+        "other_value_wrong": 3,
+        "invalid_output": 2,
+        "type_str_vs_number": 2,
+        "type_other": 1,
+        "extra_undeclared_arg": 1
+      },
+      "any_reason": {
+        "string_value_wrong": 64,
+        "omitted_optional_or_default": 35,
+        "number_value_wrong": 27,
+        "extra_arg_nondefault": 16,
+        "wrong_call_count": 12,
+        "extra_explicit_default": 11,
+        "wrong_tool": 6,
+        "string_case": 6,
+        "other_value_wrong": 3,
+        "type_str_vs_number": 3,
+        "invalid_output": 2,
+        "type_other": 1,
+        "extra_undeclared_arg": 1
+      },
+      "lenient_correct": 19,
+      "with_gold_flag": 10,
+      "gold_flags": {
+        "gold_type_mismatch": 10
+      },
+      "diff_at_gold_type_mismatch": 4,
+      "by_n_gold_calls": {
+        "1": 65,
+        "2": 89,
+        "3+": 17
+      }
+    },
+    "regressions": {
+      "primary_by_gold_in_query": {
+        "number_value_wrong|gold_in_query": 1,
+        "omitted_optional_or_default|gold_not_in_query": 8,
+        "omitted_optional_or_default|not_scalar": 3,
+        "string_value_wrong|gold_in_query": 4,
+        "string_value_wrong|gold_not_in_query": 4
+      },
+      "n": 24,
+      "primary": {
+        "omitted_optional_or_default": 11,
+        "string_value_wrong": 8,
+        "wrong_tool": 1,
+        "extra_arg_nondefault": 1,
+        "number_value_wrong": 1,
+        "extra_explicit_default": 1,
+        "extra_undeclared_arg": 1
+      },
+      "any_reason": {
+        "omitted_optional_or_default": 12,
+        "string_value_wrong": 8,
+        "wrong_tool": 1,
+        "extra_arg_nondefault": 1,
+        "number_value_wrong": 1,
+        "extra_explicit_default": 1,
+        "extra_undeclared_arg": 1
+      },
+      "lenient_correct": 5,
+      "with_gold_flag": 0,
+      "gold_flags": {},
+      "diff_at_gold_type_mismatch": 0,
+      "by_n_gold_calls": {
+        "1": 15,
+        "2": 8,
+        "3+": 1
+      }
+    },
+    "both_wrong": {
+      "primary_by_gold_in_query": {
+        "number_value_wrong|gold_in_query": 6,
+        "number_value_wrong|gold_not_in_query": 20,
+        "omitted_optional_or_default|gold_in_query": 8,
+        "omitted_optional_or_default|gold_not_in_query": 7,
+        "omitted_optional_or_default|not_scalar": 3,
+        "other_value_wrong|not_scalar": 3,
+        "string_case|gold_in_query": 3,
+        "string_case|gold_not_in_query": 1,
+        "string_value_wrong|gold_in_query": 10,
+        "string_value_wrong|gold_not_in_query": 42,
+        "string_value_wrong|gold_placeholder": 2,
+        "type_other|gold_in_query": 1,
+        "type_str_vs_number|gold_in_query": 2
+      },
+      "n": 147,
+      "primary": {
+        "string_value_wrong": 54,
+        "number_value_wrong": 26,
+        "omitted_optional_or_default": 18,
+        "wrong_call_count": 12,
+        "extra_arg_nondefault": 11,
+        "extra_explicit_default": 9,
+        "wrong_tool": 5,
+        "string_case": 4,
+        "other_value_wrong": 3,
+        "invalid_output": 2,
+        "type_str_vs_number": 2,
+        "type_other": 1
+      },
+      "any_reason": {
+        "string_value_wrong": 56,
+        "number_value_wrong": 26,
+        "omitted_optional_or_default": 23,
+        "extra_arg_nondefault": 15,
+        "wrong_call_count": 12,
+        "extra_explicit_default": 10,
+        "string_case": 6,
+        "wrong_tool": 5,
+        "other_value_wrong": 3,
+        "type_str_vs_number": 3,
+        "invalid_output": 2,
+        "type_other": 1
+      },
+      "lenient_correct": 14,
+      "with_gold_flag": 10,
+      "gold_flags": {
+        "gold_type_mismatch": 10
+      },
+      "diff_at_gold_type_mismatch": 4,
+      "by_n_gold_calls": {
+        "2": 81,
+        "1": 50,
+        "3+": 16
+      }
+    }
+  },
+  "examples": {
+    "invalid_output": [
+      {
+        "id": 51376,
+        "group": "both_wrong",
+        "query": "A product description on an e-commerce website seems too detailed and well-written to be genuine. The description provides a comprehensive overview of the product's features and benefits, but you suspect it might be AI-generated. Investigate the product description to see if it was written by an AI model.",
+        "gold": [
+          {
+            "name": "chat_gpt_detector",
+            "arguments": {
+              "text": "The product is perfect for anyone looking for..."
+            }
+          }
+        ],
+        "pred": null,
+        "diffs": [],
+        "gold_flags": []
+      },
+      {
+        "id": 58372,
+        "group": "both_wrong",
+        "query": "Get the details of the concept with ID stored in the variable `concept_id_1` and the concept with ID stored in the variable `concept_id_2`.",
+        "gold": [
+          {
+            "name": "memre_api_v1_concepts_id",
+            "arguments": {
+              "is_id": "concept_id_1"
+            }
+          },
+          {
+            "name": "memre_api_v1_concepts_id",
+            "arguments": {
+              "is_id": "concept_id_2"
+            }
+          }
+        ],
+        "pred": null,
+        "diffs": [],
+        "gold_flags": [
+          "gold_type_mismatch"
+        ]
+      }
+    ],
+    "wrong_call_count": [
+      {
+        "id": 6018,
+        "group": "both_wrong",
+        "query": "Calculate the distance and directions between 'New York, USA' and 'Los Angeles, USA' using their approximate latitudes and longitudes.",
+        "gold": [
+          {
+            "name": "directions_between_2_locations",
+            "arguments": {
+              "end_lat": 34.0522,
+              "end_lon": -118.2437,
+              "start_lat": 40.7128,
+              "start_lon": -74.006
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "directions_between_2_locations",
+            "arguments": {
+              "end_lat": 34.0522,
+              "end_lon": -118.2437,
+              "start_lat": 40.7128,
+              "start_lon": -74.006
+            }
+          },
+          {
+            "name": "directions_between_2_locations",
+            "arguments": {
+              "end_lat": 34.0522,
+              "end_lon": -118.2437,
+              "start_lat": 34.0522,
+              "start_lon": -118.2437
+            }
+          }
+        ],
+        "diffs": [],
+        "gold_flags": [
+          "gold_type_mismatch"
+        ]
+      },
+      {
+        "id": 6420,
+        "group": "both_wrong",
+        "query": "Retrieve pit stop data for all rounds of the Formula 1 season in 2023.",
+        "gold": [
+          {
+            "name": "pitstopdataforarace",
+            "arguments": {
+              "year": "2023",
+              "round": "1"
+            }
+          },
+          {
+            "name": "pitstopdataforarace",
+            "arguments": {
+              "year": "2023",
+              "round": "2"
+            }
+          },
+          {
+            "name": "pitstopdataforarace",
+            "arguments": {
+              "year": "2023",
+              "round": "3"
+            }
+          },
+          {
+            "name": "pitstopdataforarace",
+            "arguments": {
+              "year": "2023",
+              "round": "4"
+            }
+          },
+          {
+            "name": "pitstopdataforarace",
+            "arguments": {
+              "year": "2023",
+              "round": "5"
+            }
+          },
+          {
+            "name": "pitstopdataforarace",
+            "arguments": {
+              "year": "2023",
+              "round": "6"
+            }
+          },
+          {
+            "name": "pitstopdataforarace",
+            "arguments": {
+              "year": "2023",
+              "round": "7"
+            }
+          },
+          {
+            "name": "pitstopdataforarace",
+            "arguments": {
+              "year": "2023",
+              "round": "8"
+            }
+          },
+          {
+            "name": "pitstopdataforarace",
+            "arguments": {
+              "year": "2023",
+              "round": "9"
+            }
+          },
+          {
+            "name": "pitstopdataforarace",
+            "arguments": {
+              "year": "2023",
+              "round": "10"
+            }
+          },
+          {
+            "name": "pitstopdataforarace",
+            "arguments": {
+              "year": "2023",
+              "round": "11"
+            }
+          },
+          {
+            "name": "pitstopdataforarace",
+            "arguments": {
+              "year": "2023",
+              "round": "12"
+            }
+          },
+          {
+            "name": "pitstopdataforarace",
+            "arguments": {
+              "year": "2023",
+              "round": "13"
+            }
+          },
+          {
+            "name": "pitstopdataforarace",
+            "arguments": {
+              "year": "2023",
+              "round": "14"
+            }
+          },
+          {
+            "name": "pitstopdataforarace",
+            "arguments": {
+              "year": "2023",
+              "round": "15"
+            }
+          },
+          {
+            "name": "pitstopdataforarace",
+            "arguments": {
+              "year": "2023",
+              "round": "16"
+            }
+          },
+          {
+            "name": "pitstopdataforarace",
+            "arguments": {
+              "year": "2023",
+              "round": "17"
+            }
+          },
+          {
+            "name": "pitstopdataforarace",
+            "arguments": {
+              "year": "2023",
+              "round": "18"
+            }
+          },
+          {
+            "name": "pitstopdataforarace",
+            "arguments": {
+              "year": "2023",
+              "round": "19"
+            }
+          },
+          {
+            "name": "pitstopdataforarace",
+            "arguments": {
+              "year": "2023",
+              "round": "20"
+            }
+          },
+          {
+            "name": "pitstopdataforarace",
+            "arguments": {
+              "year": "2023",
+              "round": "21"
+            }
+          },
+          {
+            "name": "pitstopdataforarace",
+            "arguments": {
+              "year": "2023",
+              "round": "22"
+            }
+          },
+          {
+            "name": "pitstopdataforarace",
+            "arguments": {
+              "year": "2023",
+              "round": "23"
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "pitstopdataforarace",
+            "arguments": {
+              "year": "2023",
+              "round": "all"
+            }
+          }
+        ],
+        "diffs": [],
+        "gold_flags": []
+      },
+      {
+        "id": 12734,
+        "group": "both_wrong",
+        "query": "What are the locations of the IP addresses that commonly appear in spam emails?",
+        "gold": [
+          {
+            "name": "get_geo_location_of_ip_address",
+            "arguments": {
+              "ip": "103.76.104.100"
+            }
+          },
+          {
+            "name": "get_geo_location_of_ip_address",
+            "arguments": {
+              "ip": "104.28.29.100"
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "get_geo_location_of_ip_address",
+            "arguments": {
+              "ip": "203.96.16.1"
+            }
+          },
+          {
+            "name": "get_geo_location_of_ip_address",
+            "arguments": {
+              "ip": "203.96.16.2"
+            }
+          },
+          {
+            "name": "get_geo_location_of_ip_address",
+            "arguments": {
+              "ip": "203.96.16.3"
+            }
+          },
+          {
+            "name": "get_geo_location_of_ip_address",
+            "arguments": {
+              "ip": "203.96.16.4"
+            }
+          },
+          {
+            "name": "get_geo_location_of_ip_address",
+            "arguments": {
+              "ip": "203.96.16.5"
+            }
+          },
+          {
+            "name": "get_geo_location_of_ip_address",
+            "arguments": {
+              "ip": "203.96.16.6"
+            }
+          },
+          {
+            "name": "get_geo_location_of_ip_address",
+            "arguments": {
+              "ip": "203.96.16.7"
+            }
+          },
+          {
+            "name": "get_geo_location_of_ip_address",
+            "arguments": {
+              "ip": "203.96.16.8"
+            }
+          },
+          {
+            "name": "get_geo_location_of_ip_address",
+            "arguments": {
+              "ip": "203.96.16.9"
+            }
+          }
+        ],
+        "diffs": [],
+        "gold_flags": []
+      }
+    ],
+    "wrong_tool": [
+      {
+        "id": 2429,
+        "group": "both_wrong",
+        "query": "How many records can I get from CrossRef if I request 15 entries? Also, what's the CO2e from using 1000 KWH of hydroelectric power in Europe?",
+        "gold": [
+          {
+            "name": "recordcount",
+            "arguments": {
+              "rows": 15
+            }
+          },
+          {
+            "name": "traditionalhydrotocarbonfootprint",
+            "arguments": {
+              "consumption": "1000",
+              "location": "Europe"
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "recordcount",
+            "arguments": {
+              "rows": 15
+            }
+          },
+          {
+            "name": "carbonfootprintfromcartravel",
+            "arguments": {
+              "distance": "1000",
+              "vehicle": "SmallDieselCar"
+            }
+          }
+        ],
+        "diffs": [],
+        "gold_flags": []
+      },
+      {
+        "id": 8196,
+        "group": "both_wrong",
+        "query": "I need the ISO 2-letter code for 'Germany' and the geolocation of IP 3.3.3.3.",
+        "gold": [
+          {
+            "name": "countries",
+            "arguments": {
+              "name": "Germany",
+              "fields": "iso_a2"
+            }
+          },
+          {
+            "name": "ip_geolocation_lookup",
+            "arguments": {
+              "ip": "3.3.3.3"
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "continents",
+            "arguments": {
+              "name": "Germany"
+            }
+          },
+          {
+            "name": "ip_geolocation_lookup",
+            "arguments": {
+              "ip": "3.3.3.3"
+            }
+          }
+        ],
+        "diffs": [],
+        "gold_flags": []
+      },
+      {
+        "id": 26294,
+        "group": "regression",
+        "query": "Generate a QR code for a website 'https://www.example.com' without any color customization.",
+        "gold": [
+          {
+            "name": "generate_qr_code",
+            "arguments": {
+              "url": "https://www.example.com"
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "simple_qr_code",
+            "arguments": {
+              "link": "https://www.example.com"
+            }
+          }
+        ],
+        "diffs": [],
+        "gold_flags": []
+      }
+    ],
+    "number_value_wrong": [
+      {
+        "id": 1022,
+        "group": "both_wrong",
+        "query": "What timezone is in use in Beijing, China at 2:00 PM on May 1, 2022?",
+        "gold": [
+          {
+            "name": "timezone",
+            "arguments": {
+              "lng": 116.3975,
+              "timestamp": 1651393200,
+              "lat": 39.9075
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "timezone",
+            "arguments": {
+              "lng": 116.4074,
+              "timestamp": 1650400000,
+              "lat": 39.9042
+            }
+          }
+        ],
+        "diffs": [
+          {
+            "reason": "number_value_wrong",
+            "arg": "lng",
+            "gold": 116.3975,
+            "pred": 116.4074,
+            "gold_type": "mismatch",
+            "pred_type": "mismatch",
+            "gold_in_query": false,
+            "gold_placeholder": false
+          },
+          {
+            "reason": "number_value_wrong",
+            "arg": "timestamp",
+            "gold": 1651393200,
+            "pred": 1650400000,
+            "gold_type": "ok",
+            "pred_type": "ok",
+            "gold_in_query": false,
+            "gold_placeholder": false
+          },
+          {
+            "reason": "number_value_wrong",
+            "arg": "lat",
+            "gold": 39.9075,
+            "pred": 39.9042,
+            "gold_type": "mismatch",
+            "pred_type": "mismatch",
+            "gold_in_query": false,
+            "gold_placeholder": false
+          }
+        ],
+        "gold_flags": [
+          "gold_type_mismatch"
+        ]
+      },
+      {
+        "id": 1638,
+        "group": "both_wrong",
+        "query": "I'm looking for the handball leagues in Russian and the tennis leagues in Dutch. Could you find those for me?",
+        "gold": [
+          {
+            "name": "leagues",
+            "arguments": {
+              "lang": "ru",
+              "sp": 10
+            }
+          },
+          {
+            "name": "leagues",
+            "arguments": {
+              "lang": "nl",
+              "sp": 14
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "leagues",
+            "arguments": {
+              "lang": "ru",
+              "sp": 1
+            }
+          },
+          {
+            "name": "leagues",
+            "arguments": {
+              "lang": "nl",
+              "sp": 1
+            }
+          }
+        ],
+        "diffs": [
+          {
+            "reason": "number_value_wrong",
+            "arg": "sp",
+            "gold": 10,
+            "pred": 1,
+            "gold_type": "ok",
+            "pred_type": "ok",
+            "gold_in_query": false,
+            "gold_placeholder": false
+          },
+          {
+            "reason": "number_value_wrong",
+            "arg": "sp",
+            "gold": 14,
+            "pred": 1,
+            "gold_type": "ok",
+            "pred_type": "ok",
+            "gold_in_query": false,
+            "gold_placeholder": false
+          }
+        ],
+        "gold_flags": []
+      },
+      {
+        "id": 3182,
+        "group": "both_wrong",
+        "query": "Could you retrieve the meta data for cryptocurrency markets in Japanese (Japan) with UTC+9 offset?",
+        "gold": [
+          {
+            "name": "get_meta_data",
+            "arguments": {
+              "locale_info": "ja-JP",
+              "time_utc_offset": 32400
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "get_meta_data",
+            "arguments": {
+              "locale_info": "ja_JP",
+              "time_utc_offset": 18000
+            }
+          }
+        ],
+        "diffs": [
+          {
+            "reason": "string_value_wrong",
+            "arg": "locale_info",
+            "gold": "ja-JP",
+            "pred": "ja_JP",
+            "gold_type": "ok",
+            "pred_type": "ok",
+            "gold_in_query": false,
+            "gold_placeholder": false
+          },
+          {
+            "reason": "number_value_wrong",
+            "arg": "time_utc_offset",
+            "gold": 32400,
+            "pred": 18000,
+            "gold_type": "ok",
+            "pred_type": "ok",
+            "gold_in_query": false,
+            "gold_placeholder": false
+          }
+        ],
+        "gold_flags": []
+      }
+    ],
+    "string_value_wrong": [
+      {
+        "id": 1443,
+        "group": "both_wrong",
+        "query": "Get information about cities in Japan.",
+        "gold": [
+          {
+            "name": "get_countrywise_city_data",
+            "arguments": {
+              "country": "Japan",
+              "iso2": "JP"
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "get_countrywise_city_data",
+            "arguments": {
+              "country": "JP"
+            }
+          }
+        ],
+        "diffs": [
+          {
+            "reason": "omitted_optional_or_default",
+            "arg": "iso2",
+            "gold": "JP",
+            "gold_in_query": false,
+            "gold_placeholder": false
+          },
+          {
+            "reason": "string_value_wrong",
+            "arg": "country",
+            "gold": "Japan",
+            "pred": "JP",
+            "gold_type": "ok",
+            "pred_type": "ok",
+            "gold_in_query": true,
+            "gold_placeholder": false
+          }
+        ],
+        "gold_flags": []
+      },
+      {
+        "id": 2318,
+        "group": "regression",
+        "query": "What is the 5-day weather forecast for Aspen Ski Resort in metric units at the top elevation level?",
+        "gold": [
+          {
+            "name": "get_5_day_forecast",
+            "arguments": {
+              "resort": "Aspen Ski Resort",
+              "units": "m",
+              "el": "top"
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "get_5_day_forecast",
+            "arguments": {
+              "resort": "Aspen",
+              "units": "m",
+              "el": "top"
+            }
+          }
+        ],
+        "diffs": [
+          {
+            "reason": "string_value_wrong",
+            "arg": "resort",
+            "gold": "Aspen Ski Resort",
+            "pred": "Aspen",
+            "gold_type": "ok",
+            "pred_type": "ok",
+            "gold_in_query": true,
+            "gold_placeholder": false
+          }
+        ],
+        "gold_flags": []
+      },
+      {
+        "id": 3741,
+        "group": "both_wrong",
+        "query": "Fetch episodes for season IDs '44455, 66677' in French with a limit of 25.",
+        "gold": [
+          {
+            "name": "season_episodes",
+            "arguments": {
+              "ids": "44455, 66677",
+              "lang": "fr",
+              "limit": 25
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "season_episodes",
+            "arguments": {
+              "ids": "44455,66677",
+              "lang": "fr",
+              "limit": 25
+            }
+          }
+        ],
+        "diffs": [
+          {
+            "reason": "string_value_wrong",
+            "arg": "ids",
+            "gold": "44455, 66677",
+            "pred": "44455,66677",
+            "gold_type": "ok",
+            "pred_type": "ok",
+            "gold_in_query": true,
+            "gold_placeholder": false
+          }
+        ],
+        "gold_flags": []
+      }
+    ],
+    "other_value_wrong": [
+      {
+        "id": 19789,
+        "group": "both_wrong",
+        "query": "In a list of integers from 0 to 5 excluding 3, find the missing number. Reverse the string 'hello world' and remove duplicates from the list [1, 2, 2, 3, 4, 4, 5].",
+        "gold": [
+          {
+            "name": "find_missing_number",
+            "arguments": {
+              "nums": [
+                0,
+                1,
+                2,
+                4,
+                5
+              ]
+            }
+          },
+          {
+            "name": "reverse_string",
+            "arguments": {
+              "text": "hello world"
+            }
+          },
+          {
+            "name": "remove_duplicates",
+            "arguments": {
+              "lst": [
+                1,
+                2,
+                2,
+                3,
+                4,
+                4,
+                5
+              ]
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "find_missing_number",
+            "arguments": {
+              "nums": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          {
+            "name": "reverse_string",
+            "arguments": {
+              "text": "hello world"
+            }
+          },
+          {
+            "name": "remove_duplicates",
+            "arguments": {
+              "lst": [
+                1,
+                2,
+                2,
+                3,
+                4,
+                4,
+                5
+              ]
+            }
+          }
+        ],
+        "diffs": [
+          {
+            "reason": "other_value_wrong",
+            "arg": "nums",
+            "gold": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "pred": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "gold_type": "ok",
+            "pred_type": "ok",
+            "gold_in_query": null,
+            "gold_placeholder": false
+          }
+        ],
+        "gold_flags": []
+      },
+      {
+        "id": 33499,
+        "group": "both_wrong",
+        "query": "Query the 'inventory' table in a database for items with less than 10 units in stock.",
+        "gold": [
+          {
+            "name": "simulate_query_database",
+            "arguments": {
+              "table": "inventory",
+              "conditions": [
+                {
+                  "stock": {
+                    "$lt": 10
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "simulate_query_database",
+            "arguments": {
+              "table": "inventory",
+              "conditions": [
+                {
+                  "stock": "<10"
+                }
+              ]
+            }
+          }
+        ],
+        "diffs": [
+          {
+            "reason": "other_value_wrong",
+            "arg": "conditions",
+            "gold": [
+              {
+                "stock": {
+                  "$lt": 10
+                }
+              }
+            ],
+            "pred": [
+              {
+                "stock": "<10"
+              }
+            ],
+            "gold_type": "ok",
+            "pred_type": "ok",
+            "gold_in_query": null,
+            "gold_placeholder": false
+          }
+        ],
+        "gold_flags": []
+      },
+      {
+        "id": 56087,
+        "group": "both_wrong",
+        "query": "Order 3 apples and 2 bananas from the Safeway in Palo Alto, CA.",
+        "gold": [
+          {
+            "name": "place_safeway_order",
+            "arguments": {
+              "location": "Palo Alto, CA",
+              "items": [
+                "apple",
+                "banana"
+              ],
+              "quantity": [
+                3,
+                2
+              ]
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "place_safeway_order",
+            "arguments": {
+              "location": "Palo Alto, CA",
+              "items": [
+                "apples",
+                "bananas"
+              ],
+              "quantity": [
+                3,
+                2
+              ]
+            }
+          }
+        ],
+        "diffs": [
+          {
+            "reason": "other_value_wrong",
+            "arg": "items",
+            "gold": [
+              "apple",
+              "banana"
+            ],
+            "pred": [
+              "apples",
+              "bananas"
+            ],
+            "gold_type": "ok",
+            "pred_type": "ok",
+            "gold_in_query": null,
+            "gold_placeholder": false
+          }
+        ],
+        "gold_flags": []
+      }
+    ],
+    "type_str_vs_number": [
+      {
+        "id": 13748,
+        "group": "both_wrong",
+        "query": "Get Covid-19 statistics for Trinidad & Tobago in the year 2021.",
+        "gold": [
+          {
+            "name": "getstatsbyyear",
+            "arguments": {
+              "is_id": "2021"
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "getstatsbyyear",
+            "arguments": {
+              "is_id": 2021
+            }
+          }
+        ],
+        "diffs": [
+          {
+            "reason": "type_str_vs_number",
+            "arg": "is_id",
+            "gold": "2021",
+            "pred": 2021,
+            "gold_type": "ok",
+            "pred_type": "mismatch",
+            "gold_in_query": true,
+            "gold_placeholder": false
+          }
+        ],
+        "gold_flags": []
+      },
+      {
+        "id": 44572,
+        "group": "both_wrong",
+        "query": "I need to know the details of a vehicle trim with ID 24680 and also want to get a list of cities in the province of British Columbia from the Canadian Gas Prices API.",
+        "gold": [
+          {
+            "name": "trim_view",
+            "arguments": {
+              "is_id": "24680"
+            }
+          },
+          {
+            "name": "city_list",
+            "arguments": {
+              "province": "British Columbia"
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "trim_view",
+            "arguments": {
+              "is_id": 24680
+            }
+          },
+          {
+            "name": "city_list",
+            "arguments": {
+              "province": "British Columbia"
+            }
+          }
+        ],
+        "diffs": [
+          {
+            "reason": "type_str_vs_number",
+            "arg": "is_id",
+            "gold": "24680",
+            "pred": 24680,
+            "gold_type": "mismatch",
+            "pred_type": "ok",
+            "gold_in_query": true,
+            "gold_placeholder": false
+          }
+        ],
+        "gold_flags": [
+          "gold_type_mismatch"
+        ]
+      }
+    ],
+    "type_other": [
+      {
+        "id": 17183,
+        "group": "both_wrong",
+        "query": "Compute the area of a circle with a radius equal to the square root of 25.",
+        "gold": [
+          {
+            "name": "circle_area",
+            "arguments": {
+              "radius": 5
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "circle_area",
+            "arguments": {
+              "radius": "math.sqrt(25)"
+            }
+          }
+        ],
+        "diffs": [
+          {
+            "reason": "type_other",
+            "arg": "radius",
+            "gold": 5,
+            "pred": "math.sqrt(25)",
+            "gold_type": "int_for_float",
+            "pred_type": "mismatch",
+            "gold_in_query": true,
+            "gold_placeholder": false
+          }
+        ],
+        "gold_flags": []
+      }
+    ],
+    "extra_undeclared_arg": [
+      {
+        "id": 27550,
+        "group": "regression",
+        "query": "Can you fetch details about the cryptocurrency with ID 12345? Also, what's the vehicle info for plate 'XX-999-YY' in France?",
+        "gold": [
+          {
+            "name": "random_crypto_by_id",
+            "arguments": {
+              "is_id": 12345
+            }
+          },
+          {
+            "name": "get_vehicule_info2",
+            "arguments": {
+              "immatriculation": "XX-999-YY",
+              "token": "TokenDemoRapidapi",
+              "host_name": "https://apiplaqueimmatriculation.com"
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "random_crypto_by_id",
+            "arguments": {
+              "is_id": 12345
+            }
+          },
+          {
+            "name": "get_vehicule_info2",
+            "arguments": {
+              "immatriculation": "XX-999-YY",
+              "host_name": "https://apiplaqueimmatriculation.com",
+              "country": "fr"
+            }
+          }
+        ],
+        "diffs": [
+          {
+            "reason": "omitted_optional_or_default",
+            "arg": "token",
+            "gold": "TokenDemoRapidapi",
+            "gold_in_query": false,
+            "gold_placeholder": false
+          },
+          {
+            "reason": "extra_undeclared_arg",
+            "arg": "country",
+            "pred": "fr"
+          }
+        ],
+        "gold_flags": []
+      }
+    ],
+    "extra_arg_nondefault": [
+      {
+        "id": 2824,
+        "group": "both_wrong",
+        "query": "Retrieve all advisories without additional information and limit the result to 3.",
+        "gold": [
+          {
+            "name": "get_all_advisories",
+            "arguments": {
+              "limit": 3
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "get_all_advisories",
+            "arguments": {
+              "info": false,
+              "limit": 3
+            }
+          }
+        ],
+        "diffs": [
+          {
+            "reason": "extra_arg_nondefault",
+            "arg": "info",
+            "pred": false
+          }
+        ],
+        "gold_flags": []
+      },
+      {
+        "id": 6517,
+        "group": "both_wrong",
+        "query": "What is the probability of rolling a 5 on a 6-sided die three times consecutively?",
+        "gold": [
+          {
+            "name": "probability_of_consecutive_rolls",
+            "arguments": {
+              "target_value": 5,
+              "num_rolls": 3
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "probability_of_consecutive_rolls",
+            "arguments": {
+              "target_value": 5,
+              "num_rolls": 3,
+              "num_sides": 6
+            }
+          }
+        ],
+        "diffs": [
+          {
+            "reason": "extra_arg_nondefault",
+            "arg": "num_sides",
+            "pred": 6
+          }
+        ],
+        "gold_flags": []
+      },
+      {
+        "id": 17478,
+        "group": "both_wrong",
+        "query": "I'm looking to buy a watch with EAN 1234567890123 in Paris and Berlin. Can you provide the price details for these cities?",
+        "gold": [
+          {
+            "name": "details",
+            "arguments": {
+              "is_id": "1234567890123",
+              "country": "FR"
+            }
+          },
+          {
+            "name": "details",
+            "arguments": {
+              "is_id": "1234567890123",
+              "country": "DE"
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "details",
+            "arguments": {
+              "is_id": "1234567890123",
+              "country": "FR",
+              "longitude": "2.352222",
+              "latitude": "48.856614"
+            }
+          },
+          {
+            "name": "details",
+            "arguments": {
+              "is_id": "1234567890123",
+              "country": "DE",
+              "longitude": "13.405295",
+              "latitude": "48.856614"
+            }
+          }
+        ],
+        "diffs": [
+          {
+            "reason": "extra_arg_nondefault",
+            "arg": "latitude",
+            "pred": "48.856614"
+          },
+          {
+            "reason": "extra_arg_nondefault",
+            "arg": "longitude",
+            "pred": "2.352222"
+          },
+          {
+            "reason": "extra_arg_nondefault",
+            "arg": "latitude",
+            "pred": "48.856614"
+          },
+          {
+            "reason": "extra_arg_nondefault",
+            "arg": "longitude",
+            "pred": "13.405295"
+          }
+        ],
+        "gold_flags": []
+      }
+    ],
+    "string_case": [
+      {
+        "id": 5699,
+        "group": "both_wrong",
+        "query": "What are the movers for the stock market and the five-year average dividend yield for Netflix in the US?",
+        "gold": [
+          {
+            "name": "market_get_movers",
+            "arguments": {
+              "is_id": "STOCK",
+              "template": "STOCK"
+            }
+          },
+          {
+            "name": "stock_get_five_yr_avg_div_yield",
+            "arguments": {
+              "symbol": "NFLX",
+              "region": "US"
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "market_get_movers",
+            "arguments": {
+              "is_id": "stock",
+              "template": "STOCK"
+            }
+          },
+          {
+            "name": "stock_get_five_yr_avg_div_yield",
+            "arguments": {
+              "symbol": "NFLX",
+              "region": "US"
+            }
+          }
+        ],
+        "diffs": [
+          {
+            "reason": "string_case",
+            "arg": "is_id",
+            "gold": "STOCK",
+            "pred": "stock",
+            "gold_type": "ok",
+            "pred_type": "ok",
+            "gold_in_query": true,
+            "gold_placeholder": false
+          }
+        ],
+        "gold_flags": []
+      },
+      {
+        "id": 40162,
+        "group": "both_wrong",
+        "query": "Please provide the current weather data for the area around the airport with the IATA code DXB.",
+        "gold": [
+          {
+            "name": "realtime_weather_api",
+            "arguments": {
+              "q": "iata:DXB"
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "realtime_weather_api",
+            "arguments": {
+              "q": "IATA:DXB"
+            }
+          }
+        ],
+        "diffs": [
+          {
+            "reason": "string_case",
+            "arg": "q",
+            "gold": "iata:DXB",
+            "pred": "IATA:DXB",
+            "gold_type": "ok",
+            "pred_type": "ok",
+            "gold_in_query": false,
+            "gold_placeholder": false
+          }
+        ],
+        "gold_flags": []
+      },
+      {
+        "id": 45044,
+        "group": "both_wrong",
+        "query": "Retrieve the next set of media posts from NASA's Instagram account using the cursor 'xyz789' and check if the Soundcloud username 'nasa' is available.",
+        "gold": [
+          {
+            "name": "medias",
+            "arguments": {
+              "user_id": "NASA",
+              "next_cursor": "xyz789"
+            }
+          },
+          {
+            "name": "soundcloud",
+            "arguments": {
+              "username": "nasa"
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "medias",
+            "arguments": {
+              "user_id": "nasa",
+              "next_cursor": "xyz789"
+            }
+          },
+          {
+            "name": "soundcloud",
+            "arguments": {
+              "username": "nasa"
+            }
+          }
+        ],
+        "diffs": [
+          {
+            "reason": "string_case",
+            "arg": "user_id",
+            "gold": "NASA",
+            "pred": "nasa",
+            "gold_type": "ok",
+            "pred_type": "ok",
+            "gold_in_query": true,
+            "gold_placeholder": false
+          }
+        ],
+        "gold_flags": []
+      }
+    ],
+    "omitted_optional_or_default": [
+      {
+        "id": 3453,
+        "group": "both_wrong",
+        "query": "Please provide the weather forecast for the next 3 days in Paris, and also in the UK postcode SW1 using the desired language 'fr'.",
+        "gold": [
+          {
+            "name": "forecast_weather_api",
+            "arguments": {
+              "q": "Paris",
+              "days": 3
+            }
+          },
+          {
+            "name": "forecast_weather_api",
+            "arguments": {
+              "q": "SW1",
+              "days": 3,
+              "lang": "fr"
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "forecast_weather_api",
+            "arguments": {
+              "q": "Paris",
+              "days": 3
+            }
+          },
+          {
+            "name": "forecast_weather_api",
+            "arguments": {
+              "q": "SW1",
+              "lang": "fr"
+            }
+          }
+        ],
+        "diffs": [
+          {
+            "reason": "omitted_optional_or_default",
+            "arg": "days",
+            "gold": 3,
+            "gold_in_query": true,
+            "gold_placeholder": false
+          }
+        ],
+        "gold_flags": []
+      },
+      {
+        "id": 9437,
+        "group": "regression",
+        "query": "Generate a mini chart for the LTCUSDT symbol on Binance with a 1-year interval and a dark theme.",
+        "gold": [
+          {
+            "name": "mini_chart",
+            "arguments": {
+              "width": 800,
+              "format": "png",
+              "symbol": "BINANCE:LTCUSDT",
+              "interval": "1Y",
+              "theme": "dark",
+              "height": 400
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "mini_chart",
+            "arguments": {
+              "symbol": "BINANCE:LTCUSDT",
+              "interval": "1Y",
+              "theme": "dark"
+            }
+          }
+        ],
+        "diffs": [
+          {
+            "reason": "omitted_optional_or_default",
+            "arg": "width",
+            "gold": 800,
+            "gold_in_query": false,
+            "gold_placeholder": false
+          },
+          {
+            "reason": "omitted_optional_or_default",
+            "arg": "format",
+            "gold": "png",
+            "gold_in_query": false,
+            "gold_placeholder": false
+          },
+          {
+            "reason": "omitted_optional_or_default",
+            "arg": "height",
+            "gold": 400,
+            "gold_in_query": false,
+            "gold_placeholder": false
+          }
+        ],
+        "gold_flags": []
+      },
+      {
+        "id": 11881,
+        "group": "both_wrong",
+        "query": "What is the generic name for 'Aspirin' and could you also get the COVID-19 death data for California on January 1, 2022, including county-level details for Los Angeles?",
+        "gold": [
+          {
+            "name": "genericname",
+            "arguments": {
+              "drug": "Aspirin"
+            }
+          },
+          {
+            "name": "v1_covid19",
+            "arguments": {
+              "type": "deaths",
+              "country": "United States",
+              "date": "2022-01-01",
+              "county": "Los Angeles",
+              "region": "California"
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "genericname",
+            "arguments": {
+              "drug": "Aspirin"
+            }
+          },
+          {
+            "name": "v1_covid19",
+            "arguments": {
+              "type": "deaths",
+              "country": "United States",
+              "date": "2022-01-01",
+              "county": "Los Angeles"
+            }
+          }
+        ],
+        "diffs": [
+          {
+            "reason": "omitted_optional_or_default",
+            "arg": "region",
+            "gold": "California",
+            "gold_in_query": true,
+            "gold_placeholder": false
+          }
+        ],
+        "gold_flags": []
+      }
+    ],
+    "extra_explicit_default": [
+      {
+        "id": 7081,
+        "group": "regression",
+        "query": "Retrieve metadata in tsv format for the 'HealthData' dataset",
+        "gold": [
+          {
+            "name": "tsv1",
+            "arguments": {
+              "dataset": "HealthData"
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "tsv1",
+            "arguments": {
+              "dataset": "HealthData",
+              "format": "tsv"
+            }
+          }
+        ],
+        "diffs": [
+          {
+            "reason": "extra_explicit_default",
+            "arg": "format",
+            "pred": "tsv"
+          }
+        ],
+        "gold_flags": []
+      },
+      {
+        "id": 8417,
+        "group": "both_wrong",
+        "query": "Can you find me some funny cat memes with a minimum rating of 4 and only show me 5 results?",
+        "gold": [
+          {
+            "name": "search_memes",
+            "arguments": {
+              "keywords": "cat",
+              "min_rating": 4,
+              "number": 5
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "search_memes",
+            "arguments": {
+              "media_type": "image",
+              "keywords": "cat",
+              "min_rating": 4,
+              "number": 5
+            }
+          }
+        ],
+        "diffs": [
+          {
+            "reason": "extra_explicit_default",
+            "arg": "media_type",
+            "pred": "image"
+          }
+        ],
+        "gold_flags": []
+      },
+      {
+        "id": 15143,
+        "group": "both_wrong",
+        "query": "Exclude webcams with IDs 9876 and 4321 from the list in New York.",
+        "gold": [
+          {
+            "name": "webcams_list_exclude_webcamid_webcamid",
+            "arguments": {
+              "webcamid": "9876,4321",
+              "lang": "en"
+            }
+          }
+        ],
+        "pred": [
+          {
+            "name": "webcams_list_exclude_webcamid_webcamid",
+            "arguments": {
+              "webcamid": "9876,4321",
+              "lang": "en",
+              "show": "webcams:image,location"
+            }
+          }
+        ],
+        "diffs": [
+          {
+            "reason": "extra_explicit_default",
+            "arg": "show",
+            "pred": "webcams:image,location"
+          }
+        ],
+        "gold_flags": []
+      }
+    ]
+  },
+  "per_example": [
+    {
+      "id": 9437,
+      "group": "regression",
+      "primary": "omitted_optional_or_default",
+      "reasons": [
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 17478,
+      "group": "both_wrong",
+      "primary": "extra_arg_nondefault",
+      "reasons": [
+        "extra_arg_nondefault"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 43901,
+      "group": "both_wrong",
+      "primary": "extra_arg_nondefault",
+      "reasons": [
+        "extra_arg_nondefault"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 26294,
+      "group": "regression",
+      "primary": "wrong_tool",
+      "reasons": [
+        "wrong_tool"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 35421,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 11881,
+      "group": "both_wrong",
+      "primary": "omitted_optional_or_default",
+      "reasons": [
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 54137,
+      "group": "both_wrong",
+      "primary": "extra_explicit_default",
+      "reasons": [
+        "extra_explicit_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": true
+    },
+    {
+      "id": 3453,
+      "group": "both_wrong",
+      "primary": "omitted_optional_or_default",
+      "reasons": [
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 22658,
+      "group": "regression",
+      "primary": "omitted_optional_or_default",
+      "reasons": [
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 20491,
+      "group": "regression",
+      "primary": "omitted_optional_or_default",
+      "reasons": [
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 59537,
+      "group": "both_wrong",
+      "primary": "omitted_optional_or_default",
+      "reasons": [
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 6420,
+      "group": "both_wrong",
+      "primary": "wrong_call_count",
+      "reasons": [
+        "wrong_call_count"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 27250,
+      "group": "both_wrong",
+      "primary": "number_value_wrong",
+      "reasons": [
+        "number_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 52930,
+      "group": "regression",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 8188,
+      "group": "both_wrong",
+      "primary": "number_value_wrong",
+      "reasons": [
+        "number_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 56801,
+      "group": "both_wrong",
+      "primary": "wrong_call_count",
+      "reasons": [
+        "wrong_call_count"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 42017,
+      "group": "regression",
+      "primary": "omitted_optional_or_default",
+      "reasons": [
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 23903,
+      "group": "both_wrong",
+      "primary": "number_value_wrong",
+      "reasons": [
+        "number_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 21426,
+      "group": "both_wrong",
+      "primary": "extra_arg_nondefault",
+      "reasons": [
+        "extra_arg_nondefault"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 56087,
+      "group": "both_wrong",
+      "primary": "other_value_wrong",
+      "reasons": [
+        "other_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 54509,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 51711,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 47303,
+      "group": "both_wrong",
+      "primary": "omitted_optional_or_default",
+      "reasons": [
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 37247,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 17032,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 18844,
+      "group": "both_wrong",
+      "primary": "wrong_call_count",
+      "reasons": [
+        "wrong_call_count"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 48062,
+      "group": "both_wrong",
+      "primary": "wrong_call_count",
+      "reasons": [
+        "wrong_call_count"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 45829,
+      "group": "regression",
+      "primary": "extra_arg_nondefault",
+      "reasons": [
+        "extra_arg_nondefault"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 53890,
+      "group": "both_wrong",
+      "primary": "wrong_tool",
+      "reasons": [
+        "wrong_tool"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 23497,
+      "group": "regression",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 59382,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong",
+        "type_str_vs_number"
+      ],
+      "gold_flags": [
+        "gold_type_mismatch"
+      ],
+      "diff_at_gold_type_mismatch": true,
+      "lenient_correct": false
+    },
+    {
+      "id": 23326,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 39771,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 45462,
+      "group": "both_wrong",
+      "primary": "omitted_optional_or_default",
+      "reasons": [
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 52550,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 28250,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 48943,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 59955,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 16527,
+      "group": "both_wrong",
+      "primary": "extra_explicit_default",
+      "reasons": [
+        "extra_explicit_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": true
+    },
+    {
+      "id": 5791,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 20816,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 2318,
+      "group": "regression",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 19947,
+      "group": "both_wrong",
+      "primary": "wrong_call_count",
+      "reasons": [
+        "wrong_call_count"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 40413,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 51376,
+      "group": "both_wrong",
+      "primary": "invalid_output",
+      "reasons": [
+        "invalid_output"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 33084,
+      "group": "regression",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 57640,
+      "group": "both_wrong",
+      "primary": "string_case",
+      "reasons": [
+        "string_case"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 14704,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 40917,
+      "group": "both_wrong",
+      "primary": "extra_arg_nondefault",
+      "reasons": [
+        "extra_arg_nondefault"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 22744,
+      "group": "both_wrong",
+      "primary": "number_value_wrong",
+      "reasons": [
+        "number_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 32670,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 16689,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 46472,
+      "group": "both_wrong",
+      "primary": "number_value_wrong",
+      "reasons": [
+        "number_value_wrong",
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 20778,
+      "group": "regression",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 12734,
+      "group": "both_wrong",
+      "primary": "wrong_call_count",
+      "reasons": [
+        "wrong_call_count"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 35447,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 24180,
+      "group": "both_wrong",
+      "primary": "number_value_wrong",
+      "reasons": [
+        "number_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 10041,
+      "group": "regression",
+      "primary": "number_value_wrong",
+      "reasons": [
+        "number_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 48726,
+      "group": "both_wrong",
+      "primary": "extra_arg_nondefault",
+      "reasons": [
+        "extra_arg_nondefault"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 29040,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 23322,
+      "group": "both_wrong",
+      "primary": "wrong_call_count",
+      "reasons": [
+        "wrong_call_count"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 38539,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 54375,
+      "group": "both_wrong",
+      "primary": "omitted_optional_or_default",
+      "reasons": [
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": true
+    },
+    {
+      "id": 12717,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 38932,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong",
+        "string_case"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 30334,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 16788,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 44895,
+      "group": "both_wrong",
+      "primary": "number_value_wrong",
+      "reasons": [
+        "number_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 30115,
+      "group": "both_wrong",
+      "primary": "extra_arg_nondefault",
+      "reasons": [
+        "extra_arg_nondefault"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 10203,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 32321,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 25376,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 39078,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 34103,
+      "group": "regression",
+      "primary": "omitted_optional_or_default",
+      "reasons": [
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 14796,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong",
+        "extra_arg_nondefault",
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [
+        "gold_type_mismatch"
+      ],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 6510,
+      "group": "both_wrong",
+      "primary": "number_value_wrong",
+      "reasons": [
+        "number_value_wrong"
+      ],
+      "gold_flags": [
+        "gold_type_mismatch"
+      ],
+      "diff_at_gold_type_mismatch": true,
+      "lenient_correct": false
+    },
+    {
+      "id": 51127,
+      "group": "both_wrong",
+      "primary": "number_value_wrong",
+      "reasons": [
+        "number_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 1638,
+      "group": "both_wrong",
+      "primary": "number_value_wrong",
+      "reasons": [
+        "number_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 17326,
+      "group": "regression",
+      "primary": "omitted_optional_or_default",
+      "reasons": [
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": true
+    },
+    {
+      "id": 36227,
+      "group": "both_wrong",
+      "primary": "omitted_optional_or_default",
+      "reasons": [
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": true
+    },
+    {
+      "id": 51985,
+      "group": "both_wrong",
+      "primary": "omitted_optional_or_default",
+      "reasons": [
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 28928,
+      "group": "both_wrong",
+      "primary": "omitted_optional_or_default",
+      "reasons": [
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": true
+    },
+    {
+      "id": 44928,
+      "group": "both_wrong",
+      "primary": "number_value_wrong",
+      "reasons": [
+        "number_value_wrong"
+      ],
+      "gold_flags": [
+        "gold_type_mismatch"
+      ],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 8196,
+      "group": "both_wrong",
+      "primary": "wrong_tool",
+      "reasons": [
+        "wrong_tool"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 35467,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 34233,
+      "group": "both_wrong",
+      "primary": "omitted_optional_or_default",
+      "reasons": [
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 17898,
+      "group": "both_wrong",
+      "primary": "number_value_wrong",
+      "reasons": [
+        "number_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 40379,
+      "group": "both_wrong",
+      "primary": "number_value_wrong",
+      "reasons": [
+        "number_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 23486,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong",
+        "extra_arg_nondefault"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 19519,
+      "group": "both_wrong",
+      "primary": "omitted_optional_or_default",
+      "reasons": [
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 26962,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 1022,
+      "group": "both_wrong",
+      "primary": "number_value_wrong",
+      "reasons": [
+        "number_value_wrong"
+      ],
+      "gold_flags": [
+        "gold_type_mismatch"
+      ],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 18482,
+      "group": "regression",
+      "primary": "omitted_optional_or_default",
+      "reasons": [
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 16659,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 15980,
+      "group": "both_wrong",
+      "primary": "extra_explicit_default",
+      "reasons": [
+        "extra_explicit_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": true
+    },
+    {
+      "id": 39458,
+      "group": "both_wrong",
+      "primary": "extra_explicit_default",
+      "reasons": [
+        "extra_explicit_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": true
+    },
+    {
+      "id": 50151,
+      "group": "regression",
+      "primary": "omitted_optional_or_default",
+      "reasons": [
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": true
+    },
+    {
+      "id": 28465,
+      "group": "both_wrong",
+      "primary": "wrong_call_count",
+      "reasons": [
+        "wrong_call_count"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 4355,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 15143,
+      "group": "both_wrong",
+      "primary": "extra_explicit_default",
+      "reasons": [
+        "extra_explicit_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": true
+    },
+    {
+      "id": 39805,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 30604,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 7802,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 28495,
+      "group": "both_wrong",
+      "primary": "number_value_wrong",
+      "reasons": [
+        "number_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 33499,
+      "group": "both_wrong",
+      "primary": "other_value_wrong",
+      "reasons": [
+        "other_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 32952,
+      "group": "both_wrong",
+      "primary": "omitted_optional_or_default",
+      "reasons": [
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 37162,
+      "group": "both_wrong",
+      "primary": "omitted_optional_or_default",
+      "reasons": [
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 34435,
+      "group": "regression",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 58414,
+      "group": "both_wrong",
+      "primary": "extra_arg_nondefault",
+      "reasons": [
+        "extra_arg_nondefault"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 44572,
+      "group": "both_wrong",
+      "primary": "type_str_vs_number",
+      "reasons": [
+        "type_str_vs_number"
+      ],
+      "gold_flags": [
+        "gold_type_mismatch"
+      ],
+      "diff_at_gold_type_mismatch": true,
+      "lenient_correct": false
+    },
+    {
+      "id": 26730,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 44316,
+      "group": "both_wrong",
+      "primary": "number_value_wrong",
+      "reasons": [
+        "number_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 40162,
+      "group": "both_wrong",
+      "primary": "string_case",
+      "reasons": [
+        "string_case"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 9799,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong",
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 13748,
+      "group": "both_wrong",
+      "primary": "type_str_vs_number",
+      "reasons": [
+        "type_str_vs_number"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 7081,
+      "group": "regression",
+      "primary": "extra_explicit_default",
+      "reasons": [
+        "extra_explicit_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": true
+    },
+    {
+      "id": 22409,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong",
+        "extra_arg_nondefault",
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 8263,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 46770,
+      "group": "both_wrong",
+      "primary": "omitted_optional_or_default",
+      "reasons": [
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 55973,
+      "group": "both_wrong",
+      "primary": "number_value_wrong",
+      "reasons": [
+        "number_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 19986,
+      "group": "both_wrong",
+      "primary": "wrong_call_count",
+      "reasons": [
+        "wrong_call_count"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 6614,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 48486,
+      "group": "both_wrong",
+      "primary": "wrong_call_count",
+      "reasons": [
+        "wrong_call_count"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 57536,
+      "group": "both_wrong",
+      "primary": "extra_explicit_default",
+      "reasons": [
+        "extra_explicit_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": true
+    },
+    {
+      "id": 37854,
+      "group": "both_wrong",
+      "primary": "number_value_wrong",
+      "reasons": [
+        "number_value_wrong",
+        "string_value_wrong"
+      ],
+      "gold_flags": [
+        "gold_type_mismatch"
+      ],
+      "diff_at_gold_type_mismatch": true,
+      "lenient_correct": false
+    },
+    {
+      "id": 56547,
+      "group": "both_wrong",
+      "primary": "omitted_optional_or_default",
+      "reasons": [
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [
+        "gold_type_mismatch"
+      ],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 8417,
+      "group": "both_wrong",
+      "primary": "extra_explicit_default",
+      "reasons": [
+        "extra_explicit_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": true
+    },
+    {
+      "id": 15175,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 48377,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 38227,
+      "group": "both_wrong",
+      "primary": "omitted_optional_or_default",
+      "reasons": [
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": true
+    },
+    {
+      "id": 50960,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 57791,
+      "group": "both_wrong",
+      "primary": "omitted_optional_or_default",
+      "reasons": [
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 17183,
+      "group": "both_wrong",
+      "primary": "type_other",
+      "reasons": [
+        "type_other"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 1443,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong",
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 47337,
+      "group": "both_wrong",
+      "primary": "extra_arg_nondefault",
+      "reasons": [
+        "extra_arg_nondefault",
+        "string_case"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 54256,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 12651,
+      "group": "both_wrong",
+      "primary": "number_value_wrong",
+      "reasons": [
+        "number_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 33612,
+      "group": "regression",
+      "primary": "omitted_optional_or_default",
+      "reasons": [
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": true
+    },
+    {
+      "id": 55052,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 27156,
+      "group": "both_wrong",
+      "primary": "wrong_call_count",
+      "reasons": [
+        "wrong_call_count"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 31545,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 43545,
+      "group": "both_wrong",
+      "primary": "wrong_tool",
+      "reasons": [
+        "wrong_tool"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 46597,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 47210,
+      "group": "both_wrong",
+      "primary": "number_value_wrong",
+      "reasons": [
+        "number_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 2824,
+      "group": "both_wrong",
+      "primary": "extra_arg_nondefault",
+      "reasons": [
+        "extra_arg_nondefault"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 19789,
+      "group": "both_wrong",
+      "primary": "other_value_wrong",
+      "reasons": [
+        "other_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 14570,
+      "group": "both_wrong",
+      "primary": "number_value_wrong",
+      "reasons": [
+        "number_value_wrong",
+        "extra_arg_nondefault",
+        "extra_explicit_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 26679,
+      "group": "both_wrong",
+      "primary": "number_value_wrong",
+      "reasons": [
+        "number_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 47665,
+      "group": "both_wrong",
+      "primary": "extra_explicit_default",
+      "reasons": [
+        "extra_explicit_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": true
+    },
+    {
+      "id": 58372,
+      "group": "both_wrong",
+      "primary": "invalid_output",
+      "reasons": [
+        "invalid_output"
+      ],
+      "gold_flags": [
+        "gold_type_mismatch"
+      ],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 3741,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 34622,
+      "group": "both_wrong",
+      "primary": "wrong_tool",
+      "reasons": [
+        "wrong_tool"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 4738,
+      "group": "both_wrong",
+      "primary": "number_value_wrong",
+      "reasons": [
+        "number_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 36879,
+      "group": "both_wrong",
+      "primary": "extra_explicit_default",
+      "reasons": [
+        "extra_explicit_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": true
+    },
+    {
+      "id": 3182,
+      "group": "both_wrong",
+      "primary": "number_value_wrong",
+      "reasons": [
+        "number_value_wrong",
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 12494,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 5699,
+      "group": "both_wrong",
+      "primary": "string_case",
+      "reasons": [
+        "string_case"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 30153,
+      "group": "regression",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 27550,
+      "group": "regression",
+      "primary": "extra_undeclared_arg",
+      "reasons": [
+        "extra_undeclared_arg",
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 6018,
+      "group": "both_wrong",
+      "primary": "wrong_call_count",
+      "reasons": [
+        "wrong_call_count"
+      ],
+      "gold_flags": [
+        "gold_type_mismatch"
+      ],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 44448,
+      "group": "regression",
+      "primary": "omitted_optional_or_default",
+      "reasons": [
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": true
+    },
+    {
+      "id": 20566,
+      "group": "both_wrong",
+      "primary": "extra_arg_nondefault",
+      "reasons": [
+        "extra_arg_nondefault"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 45044,
+      "group": "both_wrong",
+      "primary": "string_case",
+      "reasons": [
+        "string_case"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 55410,
+      "group": "both_wrong",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 47161,
+      "group": "both_wrong",
+      "primary": "number_value_wrong",
+      "reasons": [
+        "number_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 18614,
+      "group": "regression",
+      "primary": "omitted_optional_or_default",
+      "reasons": [
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 2429,
+      "group": "both_wrong",
+      "primary": "wrong_tool",
+      "reasons": [
+        "wrong_tool"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 6517,
+      "group": "both_wrong",
+      "primary": "extra_arg_nondefault",
+      "reasons": [
+        "extra_arg_nondefault"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 55746,
+      "group": "regression",
+      "primary": "string_value_wrong",
+      "reasons": [
+        "string_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    },
+    {
+      "id": 22790,
+      "group": "both_wrong",
+      "primary": "omitted_optional_or_default",
+      "reasons": [
+        "omitted_optional_or_default"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": true
+    },
+    {
+      "id": 30589,
+      "group": "both_wrong",
+      "primary": "number_value_wrong",
+      "reasons": [
+        "number_value_wrong"
+      ],
+      "gold_flags": [],
+      "diff_at_gold_type_mismatch": false,
+      "lenient_correct": false
+    }
+  ]
+}
