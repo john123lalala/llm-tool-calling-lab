@@ -1,0 +1,60 @@
+{
+ "n": 1000,
+ "files": {
+  "base (no fine-tuning)": "test_Qwen2.5-0.5B-Instruct_native",
+  "gold-8k student": "test_r16_n8000_e1_step500_native",
+  "distilled student (teacher labels, 8k)": "test_kd3b_all_n8000_e1_step500_native",
+  "gold-full student (58k)": "test_r16_full_e1_step3647_native",
+  "teacher Qwen2.5-3B": "teacher3b_test_native"
+ },
+ "arg_exact_strict": {
+  "base (no fine-tuning)": 0.651,
+  "gold-8k student": 0.765,
+  "distilled student (teacher labels, 8k)": 0.726,
+  "gold-full student (58k)": 0.829,
+  "teacher Qwen2.5-3B": 0.758
+ },
+ "paired": {
+  "distilled - gold-8k": {
+   "diff": -0.039,
+   "ci_low": -0.058,
+   "ci_high": -0.021,
+   "only_first": 26,
+   "only_second": 65
+  },
+  "distilled - base": {
+   "diff": 0.075,
+   "ci_low": 0.053,
+   "ci_high": 0.097,
+   "only_first": 103,
+   "only_second": 28
+  },
+  "teacher - gold-full": {
+   "diff": -0.071,
+   "ci_low": -0.096,
+   "ci_high": -0.046,
+   "only_first": 48,
+   "only_second": 119
+  },
+  "distilled - teacher": {
+   "diff": -0.032,
+   "ci_low": -0.055,
+   "ci_high": -0.009,
+   "only_first": 53,
+   "only_second": 85
+  }
+ },
+ "inheritance": {
+  "teacher_wrong": 242,
+  "distilled_wrong": 274,
+  "gold8k_wrong": 235,
+  "share_of_teacher_errors_also_wrong_distilled": 0.78099173553719,
+  "share_of_teacher_errors_also_wrong_gold8k": 0.6570247933884298,
+  "share_of_distilled_errors_where_teacher_wrong": 0.6897810218978102,
+  "share_of_gold8k_errors_where_teacher_wrong": 0.676595744680851,
+  "identical_wrong_calls_distilled_vs_teacher": "61/189",
+  "identical_wrong_calls_gold8k_vs_teacher": "42/159",
+  "distilled_correct_where_teacher_wrong": 53,
+  "gold8k_correct_where_teacher_wrong": 83
+ }
+}

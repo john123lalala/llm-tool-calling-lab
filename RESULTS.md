@@ -901,3 +901,120 @@ The paired comparisons use the normal runs. "Only first / only second correct" c
   this experiment does not test that: no larger model was run.
 - **Not done:** the optional transfer test with the merged 0.5B LoRA as the agent model (skipped:
   with the 3B model at 0.14 on multi-hop tasks it would carry little information).
+
+## Experiment 5: sequence-level distillation (December 2026)
+
+**This is a new experiment, run in December 2026 on Qwen2.5 models and the xLAM data. It is not
+related to Xin's Summer 2025 distillation project (Llama-8B DPO distilled into TinyLlama), and
+none of these numbers belong to that project.**
+
+### Setup
+
+Protocol: `docs/exp5_protocol.md`, committed (705230c) before the teacher generated any label.
+
+- **Teacher:** Qwen2.5-3B-Instruct (bf16) through vLLM 0.35.0, `/v1/completions` with the exact
+  `native_prompt()` string the student sees (the two models' chat templates and vocabularies
+  are identical), greedy, 384 max new tokens, `--generation-config vllm`.
+- **Labels:** the teacher answered exactly the 7,997 training prompts of the gold-8k run
+  `r16_n8000_e1` (ids recomputed and checked against that run's `train_ids_sha256`). Target =
+  the teacher's raw text plus `<|im_end|>`; loss on assistant tokens only.
+- **Students:** Qwen2.5-0.5B-Instruct, LoRA r16, `configs/lora_r16.json` unchanged, 1 epoch.
+  - D-all: all 7,997 teacher outputs, 500 steps, the same as gold-8k; its `train_ids_sha256`
+    equals the gold-8k run's, so the only difference is the label source.
+  - D-parsable: only the 7,883 teacher outputs that parse into well-formed tool calls (decided
+    without gold), 493 steps.
+- Students are evaluated with HF (`eval_baseline.py --mode native`), the teacher with vLLM;
+  Experiment 3 measured the two engines to agree on this task.
+
+```bash
+python scripts/vllm_server.py --name teacher3b --model Qwen/Qwen2.5-3B-Instruct \
+    --gpu-memory-utilization 0.75 --max-model-len 4096          # in ~/venvs/vllm
+python scripts/eval_vllm.py --split val  --model-name Qwen/Qwen2.5-3B-Instruct --name teacher3b_val_native
+python scripts/eval_vllm.py --split test --model-name Qwen/Qwen2.5-3B-Instruct --name teacher3b_test_native
+python scripts/gen_teacher.py --run-summary ~/llm-lab-artifacts/runs/r16_n8000_e1/summary.json \
+    --out ~/llm-lab-artifacts/teacher/qwen3b_r16_n8000.jsonl
+python scripts/train_lora.py --config configs/lora_r16.json --run-name kd3b_all_n8000_e1 --n-train 8000 \
+    --teacher-labels ~/llm-lab-artifacts/teacher/qwen3b_r16_n8000.jsonl --label-filter all
+python scripts/train_lora.py --config configs/lora_r16.json --run-name kd3b_parsable_n8000_e1 --n-train 8000 \
+    --teacher-labels ~/llm-lab-artifacts/teacher/qwen3b_r16_n8000.jsonl --label-filter parsable
+python scripts/eval_baseline.py --mode native --split val \
+    --adapter ~/llm-lab-artifacts/runs/kd3b_<variant>_n8000_e1/ckpt_step_<N> --name val_kd3b_<variant>_n8000_e1_step<N>_native
+python scripts/eval_baseline.py --mode native --split test \
+    --adapter ~/llm-lab-artifacts/runs/kd3b_all_n8000_e1/ckpt_step_500 --name test_kd3b_all_n8000_e1_step500_native
+python scripts/eval_baseline.py --mode native --split test \
+    --adapter ~/llm-lab-artifacts/runs/r16_n8000_e1/ckpt_step_500 --name test_r16_n8000_e1_step500_native
+python scripts/kd_analysis.py --kd-name test_kd3b_all_n8000_e1_step500_native
+```
+
+### Teacher
+
+| | n | json_valid (parse success) | arg_exact strict | arg_exact lenient |
+|---|---|---|---|---|
+| teacher on val | 499 | 0.974 | 0.741 | 0.782 |
+| teacher on test | 1000 | 0.981 | 0.758 [0.731, 0.784] | 0.783 |
+| teacher labels for the 7,997 training prompts | 7997 | 7,883 parsable (98.6%) | 6,142 agree with gold (76.8%), reported only, never used | - |
+
+34 of the 7,997 teacher answers hit the 384-token limit (kept in D-all, as the protocol says).
+
+### Selection on val (final checkpoints)
+
+| student | training examples | steps | val arg_exact strict | val lenient |
+|---|---|---|---|---|
+| gold-8k (Experiment 2 data curve) | 7,997 | 500 | 0.778 | - |
+| D-all (teacher labels, all) | 7,997 | 500 | **0.747** (selected) | 0.780 |
+| D-parsable (teacher labels, parsable only) | 7,883 | 493 | 0.733 | 0.762 |
+
+### Test (each model once, n=1000)
+
+| model | test arg_exact (strict), recomputed from preds | result file |
+|---|---|---|
+| base (no fine-tuning) | 0.651 | `results/test_Qwen2.5-0.5B-Instruct_native.json` |
+| gold-8k student | 0.765 | `results/test_r16_n8000_e1_step500_native.json` |
+| distilled student (teacher labels, 8k) | 0.726 | `results/test_kd3b_all_n8000_e1_step500_native.json` |
+| gold-full student (58k) | 0.829 | `results/test_r16_full_e1_step3647_native.json` |
+| teacher Qwen2.5-3B | 0.758 | `results/teacher3b_test_native.json` |
+
+| paired comparison (test, n=1000) | difference [95% CI] | only first correct | only second correct |
+|---|---|---|---|
+| distilled - gold-8k | -0.039 [-0.058, -0.021] | 26 | 65 |
+| distilled - base | +0.075 [+0.053, +0.097] | 103 | 28 |
+| teacher - gold-full | -0.071 [-0.096, -0.046] | 48 | 119 |
+| distilled - teacher | -0.032 [-0.055, -0.009] | 53 | 85 |
+
+| error inheritance (test) | distilled student | gold-8k student (reference) |
+|---|---|---|
+| wrong tasks | 274 | 235 |
+| of the teacher's 242 wrong tasks, also wrong | 189 (78.1%) | 159 (65.7%) |
+| of the student's wrong tasks, teacher also wrong | 69.0% | 67.7% |
+| both wrong with identical calls to the teacher | 61/189 | 42/159 |
+
+Test numbers by gold call count (strict): teacher 0.826 / 0.716 / 0.642 for 1 / 2 / 3+ calls,
+distilled student 0.791 / 0.661 / 0.717, gold-8k student 0.819 / 0.718 / 0.726.
+
+### What the results say
+
+- **Distillation from this teacher is worse than training on gold labels.** With the same
+  prompts, steps and hyperparameters, the distilled student scores 0.726 against 0.765 for the
+  gold-8k student (paired difference -0.039 [-0.058, -0.021]). It still clearly improves on the
+  base model (+0.075 [+0.053, +0.097]).
+- **The reason is the teacher's quality on this task.** The 3B teacher (0.758 on test) is no
+  better than a 0.5B student fine-tuned on 8k gold examples (0.765), and 6.6x more gold data
+  makes the 0.5B student better than the teacher (gold-full 0.829; teacher minus gold-full
+  -0.071 [-0.096, -0.046]). Only 76.8% of the teacher's training labels agree with gold, so the
+  student learns from noisier targets, and ends below its teacher (-0.032 [-0.055, -0.009]).
+- **The student inherits the teacher's errors.** Of the 242 test tasks the teacher gets wrong,
+  the distilled student also gets 78.1% wrong, against 65.7% for the gold-8k student, which
+  never saw teacher output (the reference for "tasks that are hard anyway"). Where both are
+  wrong, the distilled student produces exactly the teacher's calls in 61 of 189 cases, against
+  42 of 159 for the gold-8k student.
+- **Filtering to parsable teacher outputs did not help on val** (0.733 vs 0.747): only 114 of
+  7,997 outputs were unparsable, and removing them does not remove the teacher's wrong but
+  well-formed answers.
+- When distillation makes sense here: a teacher that is clearly better than the student trained
+  on the available gold labels, or no gold labels at all. Neither holds in this setup.
+
+### Failed run
+- The first `gen_teacher.py` run generated all 7,997 answers and then crashed before writing
+  them (`parse_output` was called with a format name that does not exist). Fixed in cfafab4 and
+  rerun; the labels used come from the second run. The teacher val/test evaluations ran before
+  that, at 705230c, and are unaffected.
