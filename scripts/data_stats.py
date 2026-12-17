@@ -7,33 +7,10 @@ import argparse
 import json
 from collections import Counter
 
+from llmlab.audit import base_type, type_check
 from llmlab.data import load_rows, load_splits
 from llmlab.metrics import canonical_call, normalize_value, tool_defaults
 from llmlab.provenance import provenance
-
-
-def base_type(type_str: str) -> str:
-    return type_str.split(",")[0].strip()
-
-
-def type_check(declared: str, v) -> str:
-    """'ok', 'mismatch', 'int_for_float' or 'unchecked'."""
-    b = base_type(declared)
-    if b == "str":
-        return "ok" if isinstance(v, str) else "mismatch"
-    if b == "int":
-        return "ok" if isinstance(v, int) and not isinstance(v, bool) else "mismatch"
-    if b == "float":
-        if isinstance(v, float):
-            return "ok"
-        return "int_for_float" if isinstance(v, int) and not isinstance(v, bool) else "mismatch"
-    if b == "bool":
-        return "ok" if isinstance(v, bool) else "mismatch"
-    if b.startswith(("List", "Tuple")) or b in ("list", "set"):
-        return "ok" if isinstance(v, list) else "mismatch"
-    if b in ("Dict", "dict"):
-        return "ok" if isinstance(v, dict) else "mismatch"
-    return "unchecked"
 
 
 def audit(rows: list[dict]) -> dict:
