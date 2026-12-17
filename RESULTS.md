@@ -8,6 +8,17 @@ Environment (from `results/env_check.json`): Python 3.12.16, torch 2.11.0+cu128,
 5.27.1, RTX 5070 Ti (sm_120), NVIDIA-SMI 620.67.01 / KMD 621.01, CUDA UMD 13.5. peft and vllm are
 not installed yet.
 
+## Format decision (December 2026)
+
+Experiment 1 has three baseline formats: zero-shot JSON, few-shot JSON and Qwen's native
+`<tool_call>` template. The JSON formats were defined first; on the base model they score near
+zero because it omits the outer `[ ]` (see Experiment 1). From Experiment 2 on, the **main
+comparison uses the native format**: LoRA SFT trains on it and is compared with the native
+baseline, so the two differ only in the adapter weights; vLLM serves it with the `hermes` tool
+parser. All formats are parsed into the same list of calls and scored by the same metrics.
+This decision was made after seeing the Experiment 1 test results, and is recorded here for that
+reason. CLAUDE.md was updated to match.
+
 ## Experiment 1: eval set, scorer and baselines (December 2026)
 
 ### Data split
