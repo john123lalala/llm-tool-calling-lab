@@ -1,0 +1,67 @@
+{
+  "provenance": {
+    "timestamp_utc": "2026-12-17T01:39:57.210686+00:00",
+    "git_commit": "52fdaa0203171e6eb0fe555e7a377a3cb878004c",
+    "git_dirty": false,
+    "command": "scripts/paired_compare.py results/test_Qwen2.5-0.5B-Instruct_native.json results/test_r16_full_e1_step3647_native.json --out results/compare_test_lora_vs_native.json",
+    "use_hub_kernels_env": "NO",
+    "versions": {
+      "python": "3.12.16",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+      "torch": "2.11.0+cu128",
+      "torch_cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "transformers": "5.27.1",
+      "peft": "0.22.0",
+      "vllm": null,
+      "datasets": "5.2.0",
+      "driver": "| NVIDIA-SMI 620.67.01              KMD Version: 621.01        CUDA UMD Version: 13.5     |"
+    }
+  },
+  "a": "test_Qwen2.5-0.5B-Instruct_native",
+  "b": "test_r16_full_e1_step3647_native",
+  "n": 1000,
+  "bootstrap": {
+    "n_boot": 10000,
+    "seed": 0,
+    "paired": true
+  },
+  "metrics": {
+    "json_valid": {
+      "a_mean": 0.987,
+      "b_mean": 0.998,
+      "diff_b_minus_a": 0.011,
+      "ci_low": 0.004,
+      "ci_high": 0.018,
+      "only_b_correct": 12,
+      "only_a_correct": 1
+    },
+    "tool_selection": {
+      "a_mean": 0.922,
+      "b_mean": 0.98,
+      "diff_b_minus_a": 0.058,
+      "ci_low": 0.042,
+      "ci_high": 0.074,
+      "only_b_correct": 64,
+      "only_a_correct": 6
+    },
+    "arg_exact": {
+      "a_mean": 0.651,
+      "b_mean": 0.829,
+      "diff_b_minus_a": 0.178,
+      "ci_low": 0.15,
+      "ci_high": 0.205,
+      "only_b_correct": 202,
+      "only_a_correct": 24
+    },
+    "arg_exact_lenient": {
+      "a_mean": 0.682,
+      "b_mean": 0.848,
+      "diff_b_minus_a": 0.166,
+      "ci_low": 0.139,
+      "ci_high": 0.193,
+      "only_b_correct": 189,
+      "only_a_correct": 23
+    }
+  }
+}

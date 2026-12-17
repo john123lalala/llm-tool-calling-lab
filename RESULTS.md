@@ -190,3 +190,138 @@ one call), so tool selection on 2-call examples is about 0.2.
 `results/smoke_{zeroshot,fewshot,native}.json`. Bracket repairs counted: zero-shot 30/32,
 few-shot 29/32 (matches an independent manual count). Not used for any decision other than
 adding the post-hoc diagnostic.
+
+## Experiment 2: LoRA SFT in the native tool-call format (December 2026)
+
+### Setup
+
+- Base: Qwen2.5-0.5B-Instruct, bf16 weights, fp32 LoRA adapters, bf16 autocast, SDPA.
+- LoRA r=16, alpha=32, dropout 0.05 on q/k/v/o/gate/up/down projections:
+  **8,798,208 trainable parameters** (1.75% of 502,830,976).
+- Data: native-format examples (`src/llmlab/sft.py`). The prompt is token-for-token the native
+  baseline prompt (unit-tested); loss only on the assistant tokens up to and including
+  `<|im_end|>`. Gold labels used as-is (no cleaning).
+- **Training data used: 58,339 of 58,365 train examples** (26 dropped for being longer than
+  2,048 tokens), 1 epoch, 32.7M tokens, of which 3.2M are loss tokens.
+- AdamW, lr 2e-4, 3% linear warmup then cosine to 0, no weight decay, grad clip 1.0, batch 16
+  sequences (length-grouped, seed 42), gradient checkpointing, VRAM capped at 75% of the card.
+- Checkpoints at fixed fractions 25/50/75/100% of training (steps 912/1824/2735/3647), chosen
+  before training. Selection rule, fixed before evaluating: highest val `arg_exact` (strict);
+  ties go to the later step.
+- Hub kernels are disabled (`USE_HUB_KERNELS=NO`, see "Failed and pilot runs").
+
+Reproduce:
+
+```bash
+python scripts/train_lora.py --config configs/lora_r16.json --run-name r16_full_e1
+python scripts/eval_baseline.py --mode native --split val --name val_base_native
+python scripts/eval_baseline.py --mode native --split val \
+    --adapter ~/llm-lab-artifacts/runs/r16_full_e1/ckpt_step_<N> --name val_r16_full_e1_step<N>_native
+python scripts/eval_baseline.py --mode native --split test \
+    --adapter ~/llm-lab-artifacts/runs/r16_full_e1/ckpt_step_3647 --name test_r16_full_e1_step3647_native
+python scripts/paired_compare.py results/test_Qwen2.5-0.5B-Instruct_native.json \
+    results/test_r16_full_e1_step3647_native.json --out results/compare_test_lora_vs_native.json
+```
+
+Evaluation settings are identical to the native baseline (same script, batch 16, bf16, SDPA,
+greedy, `repetition_penalty=1.0`, `max_new_tokens=384`); the only difference is `--adapter`.
+
+### Training run
+
+`results/train/r16_full_e1/` (summary.json, log.jsonl with the loss curve). Commit d90d560,
+`git_dirty: false`.
+
+| wall time | peak VRAM (training) | worst-batch preflight peak | tokens/s (median, non-pad) |
+|---|---|---|---|
+| 51.9 min | 6.96 GB | 6.91 GB (16 x 2016 tokens) | ~11,000 |
+
+| step | 912 | 1824 | 2735 | 3647 |
+|---|---|---|---|---|
+| val loss (assistant tokens) | 0.0371 | 0.0321 | 0.0278 | 0.0264 |
+
+### Checkpoint selection on val (n=499; 5 val runs in total)
+
+`python scripts/results_table.py --compact results/val_base_native.json results/val_r16_full_e1_step{912,1824,2735,3647}_native.json`
+
+The base-model row is a reference only and took no part in selection.
+
+| system | json_valid | tool_selection | arg_exact | arg_exact_lenient | arg_exact 1 / 2 / 3+ calls |
+|---|---|---|---|---|---|
+| val_base_native | 0.992 [0.984, 0.998] | 0.934 [0.910, 0.956] | 0.669 [0.627, 0.709] | 0.701 [0.661, 0.740] | 0.760 / 0.611 / 0.446 |
+| val_r16_full_e1_step912_native | 0.992 [0.984, 0.998] | 0.966 [0.950, 0.980] | 0.778 [0.741, 0.814] | 0.802 [0.766, 0.836] | 0.837 / 0.741 / 0.625 |
+| val_r16_full_e1_step1824_native | 0.994 [0.986, 1.000] | 0.974 [0.960, 0.986] | 0.814 [0.780, 0.848] | 0.830 [0.796, 0.862] | 0.864 / 0.768 / 0.732 |
+| val_r16_full_e1_step2735_native | 0.992 [0.984, 0.998] | 0.984 [0.972, 0.994] | 0.828 [0.794, 0.862] | 0.852 [0.820, 0.884] | 0.868 / 0.805 / 0.714 |
+| val_r16_full_e1_step3647_native | 0.994 [0.986, 1.000] | 0.984 [0.972, 0.994] | 0.838 [0.804, 0.870] | 0.858 [0.826, 0.888] | 0.868 / 0.827 / 0.732 |
+
+
+Selected: **step 3647** (strict 0.838). Step 2735 (0.828) is within noise of it on 499 examples;
+the pre-set rule decided.
+
+### Test (n=1000, evaluated once)
+
+#### Main metrics (pre-registered)
+
+**all** (n=1000)
+
+| system | json_valid | tool_selection | arg_exact | arg_exact_lenient |
+|---|---|---|---|---|
+| test_Qwen2.5-0.5B-Instruct_native | 0.987 [0.980, 0.993] | 0.922 [0.905, 0.938] | 0.651 [0.621, 0.680] | 0.682 [0.652, 0.711] |
+| test_r16_full_e1_step3647_native | 0.998 [0.995, 1.000] | 0.980 [0.971, 0.988] | 0.829 [0.805, 0.853] | 0.848 [0.825, 0.871] |
+
+**calls_1** (n=454)
+
+| system | json_valid | tool_selection | arg_exact | arg_exact_lenient |
+|---|---|---|---|---|
+| test_Qwen2.5-0.5B-Instruct_native | 0.989 [0.978, 0.998] | 0.980 [0.967, 0.991] | 0.751 [0.711, 0.789] | 0.782 [0.744, 0.819] |
+| test_r16_full_e1_step3647_native | 0.998 [0.993, 1.000] | 0.989 [0.978, 0.998] | 0.857 [0.824, 0.888] | 0.874 [0.841, 0.905] |
+
+**calls_2** (n=440)
+
+| system | json_valid | tool_selection | arg_exact | arg_exact_lenient |
+|---|---|---|---|---|
+| test_Qwen2.5-0.5B-Instruct_native | 0.991 [0.982, 0.998] | 0.905 [0.877, 0.930] | 0.582 [0.536, 0.627] | 0.618 [0.573, 0.664] |
+| test_r16_full_e1_step3647_native | 0.998 [0.993, 1.000] | 0.982 [0.968, 0.993] | 0.798 [0.759, 0.834] | 0.820 [0.784, 0.857] |
+
+**calls_3+** (n=106)
+
+| system | json_valid | tool_selection | arg_exact | arg_exact_lenient |
+|---|---|---|---|---|
+| test_Qwen2.5-0.5B-Instruct_native | 0.962 [0.925, 0.991] | 0.745 [0.660, 0.821] | 0.509 [0.415, 0.604] | 0.519 [0.425, 0.613] |
+| test_r16_full_e1_step3647_native | 1.000 [1.000, 1.000] | 0.934 [0.887, 0.981] | 0.840 [0.764, 0.906] | 0.849 [0.774, 0.915] |
+
+#### Run info
+
+| system | truncated | peak VRAM (GB) | wall (s) | commit |
+|---|---|---|---|---|
+| test_Qwen2.5-0.5B-Instruct_native | 0 | 2.42 | 143 | 88eeb9a |
+| test_r16_full_e1_step3647_native | 1 | 3.36 | 233 | d90d560 |
+
+#### Paired comparison on the same 1,000 test examples (LoRA minus native baseline)
+
+`results/compare_test_lora_vs_native.json`; paired bootstrap, 10,000 resamples, seed 0.
+
+| metric | native | LoRA | diff [95% CI] | only LoRA correct | only baseline correct |
+|---|---|---|---|---|---|
+| json_valid | 0.987 | 0.998 | +0.011 [+0.004, +0.018] | 12 | 1 |
+| tool_selection | 0.922 | 0.980 | +0.058 [+0.042, +0.074] | 64 | 6 |
+| arg_exact | 0.651 | 0.829 | +0.178 [+0.150, +0.205] | 202 | 24 |
+| arg_exact_lenient | 0.682 | 0.848 | +0.166 [+0.139, +0.193] | 189 | 23 |
+
+LoRA does not fix everything: 24 test examples that the base model got exactly right are wrong
+after fine-tuning (strict).
+
+### Failed and pilot runs
+
+1. **Pilot 1 (crashed at step 1).** transformers 5 enables Hugging Face Hub kernels by default;
+   in training mode it downloaded `kernels-community/liger-kernels` (Triton RMSNorm), which
+   needs a C compiler that this machine does not have. Fix: `USE_HUB_KERNELS=NO` set in
+   `src/llmlab/__init__.py` plus `use_kernels=False`. Check that Experiment 1 was not affected:
+   the kernels were downloaded at 19:18, after all Experiment 1 test runs had finished (19:02 to
+   19:08); eval-mode `generate` loads no Hub kernel module; and with kernels off, native-baseline
+   outputs on 32 val examples are byte-identical to the earlier smoke run.
+2. **Pilot 2 (OOM before step 10).** No gradient checkpointing: a 16 x 2016-token batch needs
+   tens of GB of activations, and WSL spilled into shared system memory before failing. Fix:
+   gradient checkpointing, a 75% VRAM cap, and a worst-batch preflight.
+3. **Pilot 3 (300 steps, completed, partial by design).** `results/train/pilot_300/`. Used only
+   to measure throughput (~11,000 tokens/s) and memory (6.55 GB) and to size the full run; not
+   evaluated.
