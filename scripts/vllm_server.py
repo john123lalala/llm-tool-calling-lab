@@ -54,7 +54,10 @@ def server_cmd(args) -> list[str]:
         "--gpu-memory-utilization", str(args.gpu_memory_utilization),
         "--max-model-len", str(args.max_model_len),
         "--generation-config", "vllm", "--no-enable-prefix-caching", "--seed", "0",
+        "--model-impl", args.model_impl,
     ]  # fmt: skip
+    if args.served_model_name:
+        cmd += ["--served-model-name", args.served_model_name]
     if args.lora:
         cmd += ["--enable-lora", "--max-lora-rank", str(args.max_lora_rank),
                 "--lora-modules", args.lora]  # fmt: skip
@@ -67,6 +70,8 @@ def main() -> int:
     ap.add_argument("--model", default="Qwen/Qwen2.5-0.5B-Instruct")
     ap.add_argument("--lora", default=None, help="name=path")
     ap.add_argument("--max-lora-rank", type=int, default=16)
+    ap.add_argument("--model-impl", default="auto", choices=["auto", "vllm", "transformers"])
+    ap.add_argument("--served-model-name", default=None)
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--gpu-memory-utilization", type=float, default=0.65)
     ap.add_argument("--max-model-len", type=int, default=4096)
