@@ -51,15 +51,20 @@ closed-loop streaming load, warmup excluded, same software stack for both engine
 
 | system | TPOT at c=1 | output tok/s at c=32 | TTFT p95 at c=32 |
 |---|---|---|---|
-| vLLM, base | 2.09 ms | 8,300 | 155 ms |
-| vLLM, LoRA unmerged | 2.83 ms | 5,860 | 213 ms |
+| vLLM, base | 2.10 ms | 8,399 | 144 ms |
+| vLLM, LoRA unmerged (two runs) | 2.81 / 2.86 ms | 6,224 / 6,256 | 253 / 199 ms |
 | vLLM, LoRA merged into weights | 2.10 ms | 8,315 | 148 ms |
 | HF `generate`, base (static batching) | 15.53 ms | 1,423 | 517 ms |
 
-Merging the adapter removes the LoRA overhead with no accuracy change (val 0.844) but serves a
-single adapter; unmerged LoRA lets one base model serve many adapters, at 25-48% lower
-throughput in these runs. Latency figures are measurements, not intervals; run-to-run variation is reported in
-RESULTS.md.
+vLLM rows: the protocol-matched runs in `results/vllm_opt/` (one server start per variant, c=1
+and c=32, then a natural-stop run). HF row: `results/bench_hf_base.json`. The first vLLM
+benchmark runs (all concurrency levels 1-32, natural-stop runs) are reported in RESULTS.md.
+
+Merging the adapter into the weights raises throughput at c=32 by about 33% over unmerged LoRA
+(8,315 against about 6,240 tokens/s) and brings TPOT back to the base model's, with no accuracy
+change (val 0.844). The trade-off: a merged model serves exactly one fine-tune, while unmerged
+LoRA lets one base model serve many adapters chosen per request. Latency figures are
+measurements, not intervals; run-to-run variation is reported in RESULTS.md.
 
 ### 4. Tool-using research agent
 
@@ -176,7 +181,7 @@ RESULTS.md       full results, commands, failed runs, caveats
 - Code in this repository: MIT License (see [LICENSE](LICENSE)).
 - Data: [Salesforce/xlam-function-calling-60k](https://huggingface.co/datasets/Salesforce/xlam-function-calling-60k),
   CC-BY-4.0 (Liu et al., "APIGen: Automated Pipeline for Generating Verifiable and Diverse
-  Function-Calling Datasets", 2024). The repository stores split ids, model outputs and a few
+  Function-Calling Datasets", NeurIPS 2024 Datasets and Benchmarks Track, arXiv:2406.18518). The repository stores split ids, model outputs and a few
   short quoted examples, not the dataset. Third-party RapidAPI keys that appear in the dataset,
   and that models copied into their outputs, have been replaced by `REDACTED_RAPIDAPI_KEY`.
 - Models: [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) (Apache-2.0)
