@@ -21,7 +21,12 @@ from llmlab.bm25 import BM25, K1, B
 from llmlab.metrics import bootstrap_ci
 from llmlab.provenance import provenance
 
-PROMPTS = {"agent": S.AGENT_PROMPT, "single": S.SINGLE_PROMPT, "closed": S.CLOSED_PROMPT}
+PROMPTS = {
+    "agent": S.AGENT_PROMPT,
+    "agent_b": S.AGENT_B_PROMPT,
+    "single": S.SINGLE_PROMPT,
+    "closed": S.CLOSED_PROMPT,
+}
 
 
 def summarize(rows: list[dict], system: str) -> dict:
@@ -50,6 +55,8 @@ def summarize(rows: list[dict], system: str) -> dict:
     out["tool_call_parse_rate"] = (
         sum(r.get("turns_with_tool_call", 0) for r in rows) / turns if turns else None
     )
+    out["guard_blocks"] = sum(r.get("guard_blocks", 0) for r in rows)
+    out["mean_reads"] = sum(c["tool"] == "read" for r in rows for c in r["env_calls"]) / len(rows)
     out["parse_errors"] = sum(len(r.get("parse_errors", [])) for r in rows)
     out["step_distribution"] = dict(sorted(Counter(r["model_turns"] for r in rows).items()))
     out["end_reasons"] = dict(Counter(r.get("end") for r in rows))
@@ -60,7 +67,9 @@ def summarize(rows: list[dict], system: str) -> dict:
 
 async def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--system", required=True, choices=["rule", "single", "agent", "closed"])
+    ap.add_argument(
+        "--system", required=True, choices=["rule", "single", "agent", "agent_b", "closed"]
+    )
     ap.add_argument("--split", required=True, choices=["dev", "test"])
     ap.add_argument("--faults", type=float, default=0.0)
     ap.add_argument("--fault-seed", type=int, default=0)

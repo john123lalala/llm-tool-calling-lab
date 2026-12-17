@@ -73,3 +73,43 @@ error recovery on dev is 0 of 9. The single-call system's retries hide almost ev
 Debugging stopped after round 3: no remaining failure is a code bug. What is left is model
 behaviour (answering from snippets, giving up after an error, plain-text `NOT FOUND`), which is
 what Experiment 4 measures. Rounds used: 3 of 5.
+
+## Agent-A frozen; Agent-B (rounds 4 and 5)
+After round 3 Xin reviewed the trajectories: Agent-A rarely reads documents and gives up after
+an error, while the non-agent systems retry in code. Agent-A (`agent`) is frozen as the naive
+agent. Agent-B (`agent_b`) changes only the prompt and the loop, on principle, with no automatic
+retry in code: snippets are truncated, read before answering; cite only documents read; on
+ERROR retry or change keywords; NOT FOUND only after a successful search and a successful read
+(enforced in the loop before the last step: an early NOT FOUND gets an error message as its tool
+result).
+
+## Round 4 (Agent-B, first version)
+| system | condition | completion | single | multi | comparison | no_answer | parse | no answer call | steps (count) | reads/task | guard blocks |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| agent_b | normal | 0.233 | 0.56 | 0.10 | 0.14 | 0.00 | 0.93 | 8 | 2: 22, 10: 6 | 0.03 | 24 |
+| agent_b | faults | 0.233 | 0.33 | 0.10 | 0.14 | 0.50 | 0.97 | 5 | 2: 16, 10: 12 | 0.03 | 50 |
+
+Worse than Agent-A. Trajectories: the model still almost never calls read (1 read in 30 tasks).
+When the guard rejects NOT FOUND, it searches again with similar keywords and answers NOT FOUND
+again, until step 10. Plain-text endings remain (8).
+
+Rerun of the round-4 code (logged by mistake under the tag r5 because the round-5 edit had
+failed to apply; files renamed `*_r4rerun`): normal 0.233, faults 0.267, again 0.03 reads/task.
+Kept only as a measure of run-to-run variation.
+
+## Round 5 changes (last round)
+- Agent-B prompt adds a typical sequence: search, read the one or two most relevant results,
+  search for the next entity and read again if needed, then answer.
+- The guard message names a document to read from the last successful search, e.g.
+  `read("D061")`.
+
+## Round 5 results (final; Agent-B frozen here, 5 of 5 rounds used)
+| system | condition | completion | single | multi | comparison | no_answer | parse | no answer call | reads/task | guard blocks | mean s/task |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| agent_b | normal | 0.333 | 0.78 | 0.20 | 0.14 | 0.00 | 0.92 | 11 (9 plain text, 2 out of steps) | 0.97 | 1 | 3.78 |
+| agent_b | faults | 0.500 | 0.89 | 0.20 | 0.29 | 0.75 | 0.93 | 9 (plain text) | 0.83 | 10 | 3.26 |
+
+Step distribution, normal: 1: 1, 2: 7, 3: 8, 4: 6, 5: 4, 6: 1, 8: 1, 10: 2. The model now reads
+(about one read per task, against 0.03 before). Plain-text endings rose to 9 per run. The faults
+run scoring higher than the normal run shows how noisy n=30 is; dev numbers are not compared.
+Error recovery on dev: 5 of 11.

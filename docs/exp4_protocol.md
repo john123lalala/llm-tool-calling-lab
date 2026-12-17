@@ -60,3 +60,21 @@ and decides itself.
    loops, running out of steps), not to tune scores.
 5. **Closed-book control first.** Run on dev before the other systems; answerable tasks should
    score near 0. If not, find out why before going on.
+
+## Added after dev debugging, before any test run
+6. **Rule-system threshold fixed at 0.** The protocol said a NOT FOUND threshold on the top-1
+   BM25 score would be tuned on dev. It is instead fixed at 0 (no threshold): dev has only 4
+   no_answer tasks, so a tuned threshold would be fit to 4 examples, and the rule system already
+   answers NOT FOUND when no value of the asked type can be extracted.
+7. **Two agents.** Agent-A (`agent`) is the naive agent after dev rounds 1-3. Agent-B
+   (`agent_b`) is the principled revision of dev rounds 4-5 (prompt: snippets are truncated,
+   read before answering, cite only documents read, retry or rephrase on ERROR, typical
+   search-read-answer sequence; loop: before the last step, NOT FOUND is rejected until there has
+   been a successful search and a successful read, with a message naming a document to read).
+   Neither agent retries in code. Both are frozen; see `docs/exp4_dev_log.md`.
+8. **Test runs.** Each of rule, single, agent (A), agent_b runs on test once without faults and
+   once with 20% fault injection (fault seed 0); closed book runs once without faults. In
+   addition, the normal run of every LLM system (single, agent, agent_b, closed) is repeated once
+   (tag `rep`). The repeat is used only to count tasks whose correctness flips between the two
+   runs, as a measure of non-determinism under concurrent batching; reported results always come
+   from the first run.
