@@ -1,0 +1,4159 @@
+{
+  "name": "val_r16_n2000_e1_step125_native",
+  "provenance": {
+    "timestamp_utc": "2026-12-17T01:55:55.711042+00:00",
+    "git_commit": "7a4252c3ae2956b0fdec74a99bf31262122d2aca",
+    "git_dirty": false,
+    "command": "scripts/eval_baseline.py --mode native --split val --adapter /home/xin/llm-lab-artifacts/runs/r16_n2000_e1/ckpt_step_125 --name val_r16_n2000_e1_step125_native --out-dir /home/xin/llm-lab-artifacts/eval",
+    "use_hub_kernels_env": "NO",
+    "versions": {
+      "python": "3.12.16",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+      "torch": "2.11.0+cu128",
+      "torch_cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "transformers": "5.27.1",
+      "peft": "0.22.0",
+      "vllm": null,
+      "datasets": "5.2.0",
+      "driver": "| NVIDIA-SMI 620.67.01              KMD Version: 621.01        CUDA UMD Version: 13.5     |"
+    }
+  },
+  "config": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "adapter": "/home/xin/llm-lab-artifacts/runs/r16_n2000_e1/ckpt_step_125",
+    "mode": "native",
+    "output_format": "tool_call",
+    "split": "val",
+    "n_examples": 499,
+    "partial": false,
+    "limit": null,
+    "few_shot_ids": null,
+    "system_instructions": null,
+    "generation": {
+      "do_sample": false,
+      "num_beams": 1,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "repetition_penalty": 1.0,
+      "max_new_tokens": 384
+    },
+    "batch_size": 16,
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "bootstrap": {
+      "n_boot": 10000,
+      "seed": 0,
+      "ci": 0.95
+    },
+    "split_seed": 42
+  },
+  "metrics": {
+    "all": {
+      "json_valid": {
+        "n": 499,
+        "mean": 0.9939879759519038,
+        "ci_low": 0.9859719438877755,
+        "ci_high": 1.0
+      },
+      "tool_selection": {
+        "n": 499,
+        "mean": 0.9619238476953907,
+        "ci_low": 0.9438877755511023,
+        "ci_high": 0.9779559118236473
+      },
+      "arg_exact": {
+        "n": 499,
+        "mean": 0.7334669338677354,
+        "ci_low": 0.6933867735470942,
+        "ci_high": 0.7715430861723447
+      },
+      "arg_exact_lenient": {
+        "n": 499,
+        "mean": 0.7575150300601202,
+        "ci_low": 0.7194388777555111,
+        "ci_high": 0.7955911823647295
+      }
+    },
+    "calls_1": {
+      "json_valid": {
+        "n": 258,
+        "mean": 0.9922480620155039,
+        "ci_low": 0.9806201550387597,
+        "ci_high": 1.0
+      },
+      "tool_selection": {
+        "n": 258,
+        "mean": 0.9844961240310077,
+        "ci_low": 0.9689922480620154,
+        "ci_high": 0.9961240310077519
+      },
+      "arg_exact": {
+        "n": 258,
+        "mean": 0.7984496124031008,
+        "ci_low": 0.748062015503876,
+        "ci_high": 0.8449612403100775
+      },
+      "arg_exact_lenient": {
+        "n": 258,
+        "mean": 0.813953488372093,
+        "ci_low": 0.7635658914728682,
+        "ci_high": 0.8604651162790697
+      }
+    },
+    "calls_2": {
+      "json_valid": {
+        "n": 185,
+        "mean": 0.9945945945945946,
+        "ci_low": 0.9837837837837838,
+        "ci_high": 1.0
+      },
+      "tool_selection": {
+        "n": 185,
+        "mean": 0.9459459459459459,
+        "ci_low": 0.9135135135135135,
+        "ci_high": 0.9783783783783784
+      },
+      "arg_exact": {
+        "n": 185,
+        "mean": 0.6756756756756757,
+        "ci_low": 0.6054054054054054,
+        "ci_high": 0.745945945945946
+      },
+      "arg_exact_lenient": {
+        "n": 185,
+        "mean": 0.7027027027027027,
+        "ci_low": 0.6378378378378379,
+        "ci_high": 0.7675675675675676
+      }
+    },
+    "calls_3+": {
+      "json_valid": {
+        "n": 56,
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "tool_selection": {
+        "n": 56,
+        "mean": 0.9107142857142857,
+        "ci_low": 0.8392857142857143,
+        "ci_high": 0.9821428571428571
+      },
+      "arg_exact": {
+        "n": 56,
+        "mean": 0.625,
+        "ci_low": 0.48214285714285715,
+        "ci_high": 0.75
+      },
+      "arg_exact_lenient": {
+        "n": 56,
+        "mean": 0.6785714285714286,
+        "ci_low": 0.5535714285714286,
+        "ci_high": 0.8035714285714286
+      }
+    }
+  },
+  "posthoc_diagnostic": null,
+  "truncated": 2,
+  "runtime": {
+    "wall_seconds_this_run": 128.2599100970001,
+    "examples_this_run": 499,
+    "peak_vram_gb": 3.354901504
+  },
+  "per_example": [
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 2228,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 52841,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 36123,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 16156,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 45222,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 24467,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 39556,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 51861,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 57614,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 24631,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 58584,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 45162,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 4752,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 33290,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 8881,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 29947,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 616,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 27226,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 13235,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 51534,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 12150,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 24956,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 46565,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 2734,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 48752,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 34950,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 7142,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 11381,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 1019,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 39830,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 7457,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 55581,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 46428,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 6266,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 54865,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 55029,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 22209,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 34754,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": true,
+      "id": 18934,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 43185,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 40263,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 45116,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 48026,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 7480,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 37001,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 55275,
+      "n_gold_calls": 4
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 40943,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": true,
+      "id": 37707,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 29437,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 21561,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 31994,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 31974,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 59257,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 47128,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 32908,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 35701,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 59176,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 33202,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 48898,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 21573,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 51195,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 28281,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 20213,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 12865,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 48849,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 22446,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 9148,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 57367,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 16441,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 54923,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 31751,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 14141,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 42601,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 33795,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 58665,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 45888,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 30398,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 4258,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": true,
+      "id": 36860,
+      "n_gold_calls": 4
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 33358,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 46541,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 31781,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 14515,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 28669,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 13850,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 7464,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 48270,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 5273,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 49746,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 28048,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 7147,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 22937,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 16087,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": true,
+      "id": 42449,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 10260,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 13177,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 26147,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 43785,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 21943,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 22673,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 13577,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 21058,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 12546,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 51141,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 15644,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": true,
+      "id": 33787,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 18163,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 19293,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 12003,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 17077,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 53144,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 12840,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 49313,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 53726,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 20486,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 4397,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 22048,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 1091,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 32966,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 23457,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 14285,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 56585,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 6227,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 18779,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 46893,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 57706,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 8202,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 6719,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 13198,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 23493,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 51873,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": true,
+      "id": 51997,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 47068,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 54039,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 57269,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 2496,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 28198,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 10044,
+      "n_gold_calls": 4
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 12712,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 25110,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 3570,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 17399,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 35270,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 5572,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 6148,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 54312,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 11268,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 29407,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 56346,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 15284,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 16740,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 44054,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 48853,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 4555,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 27824,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 23906,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 1584,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 51926,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 35780,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 34538,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 56118,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 26367,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 52662,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 54861,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 53034,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 20022,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 56576,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 7148,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 29906,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 15437,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 29921,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 57288,
+      "n_gold_calls": 4
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 23576,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 52523,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 22060,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 56742,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 14289,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 20497,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 33219,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 26718,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 35115,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 10294,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 47792,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 14973,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 50391,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 1992,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 20769,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 12526,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 12147,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 28214,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 44905,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 7027,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 58207,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 49000,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 4476,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 30567,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 14765,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 11583,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 13331,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 26588,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 29043,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 17180,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 2241,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 47243,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 14396,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 41270,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 27068,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 36307,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 48787,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 30507,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 30852,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 29594,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 23585,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 44629,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 19036,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 23883,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 59362,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 42429,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 22941,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 15042,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 1578,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 34090,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 726,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 6772,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 49833,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 50045,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 53796,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 504,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 11487,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 54718,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 9016,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 44917,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 37661,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 41262,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 44134,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 6012,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 47003,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 23549,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 1957,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 58790,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 37292,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 14383,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 10897,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 3177,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 38538,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 16816,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 43427,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 43813,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": true,
+      "id": 59417,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 7677,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 7789,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 44081,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 30155,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 1153,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 22065,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 15366,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 22719,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 21828,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 28024,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 9280,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 22169,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 53681,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 30538,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 52979,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 1989,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 58157,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 26893,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 55874,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 13170,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 23378,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 19624,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 53233,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 8775,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 17472,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 23633,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 30903,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 33773,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 49520,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 27369,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 26731,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 29769,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 21131,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 21316,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 244,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 30776,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 34945,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 4950,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 33354,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 23300,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 16279,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 31314,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 40030,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 18906,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 36919,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 44937,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 32895,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 48177,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 19537,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 6505,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 37820,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 12031,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 53220,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 36253,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 41928,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 53024,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 49738,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 46040,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 41801,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 42521,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 11854,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 20207,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 38422,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 6590,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 4181,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 56215,
+      "n_gold_calls": 4
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 31366,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 53479,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 4764,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 38936,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 30255,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 56198,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 24608,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 22762,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 34679,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 55718,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 3533,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 24674,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 44123,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 14850,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": true,
+      "id": 7673,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 51464,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 22310,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 44252,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 21611,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 47883,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 42106,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 14632,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 59348,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 58920,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 22566,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 43713,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 50842,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 3229,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 57026,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 50316,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 25784,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 54455,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 17188,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 7615,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 15790,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 44483,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 21289,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 22351,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 5185,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 15378,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 4494,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 48721,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 53668,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 42146,
+      "n_gold_calls": 4
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 17273,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 16212,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 33710,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 11216,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 4262,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 42634,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 53682,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 130,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 58734,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 12604,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 8121,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 43008,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 23823,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 56710,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 7853,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 13987,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 24948,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 28272,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 58728,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 6693,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 33431,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 955,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 49839,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 31164,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 53561,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 42210,
+      "n_gold_calls": 4
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 37143,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 43791,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 32681,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 48901,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 37228,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 7942,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 9178,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": true,
+      "id": 4774,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 41068,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 21940,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 16354,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 24802,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 49248,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 24564,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": true,
+      "id": 51872,
+      "n_gold_calls": 4
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": true,
+      "id": 1646,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 18033,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 33369,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 17715,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 50611,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 57914,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 19957,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 26912,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 33575,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 41850,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 9052,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 55293,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 47302,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 20179,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 11701,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 27197,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 50821,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 32280,
+      "n_gold_calls": 4
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 51848,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 9074,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 29037,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 2323,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 59609,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": true,
+      "id": 29768,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 47670,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 35158,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 19540,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 36801,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 22033,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 40252,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 38998,
+      "n_gold_calls": 4
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 38146,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 36335,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 28663,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 40667,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 35861,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 49251,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 35545,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 45746,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 50743,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 33660,
+      "n_gold_calls": 4
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 54507,
+      "n_gold_calls": 4
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 36815,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 15552,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 45472,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 23590,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 38599,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 16229,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 32115,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 12587,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 56316,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 56015,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 57740,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 18188,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 19863,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 50249,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 24848,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 26162,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 13975,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 59357,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 51477,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 19888,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 58738,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 28007,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 52120,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 14479,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 45466,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 5123,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 35415,
+      "n_gold_calls": 4
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 16595,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 994,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 33110,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 18588,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 28222,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 4158,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 4134,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 26898,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 50498,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 21811,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 38408,
+      "n_gold_calls": 3
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 38623,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 47617,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 43592,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 405,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 29210,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 22324,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 49981,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 24694,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 49537,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": false,
+      "tool_selection": false,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 52660,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 9812,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 26897,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 31916,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 41496,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 11827,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 39018,
+      "n_gold_calls": 2
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": false,
+      "arg_exact_lenient": false,
+      "id": 59534,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 20292,
+      "n_gold_calls": 1
+    },
+    {
+      "json_valid": true,
+      "tool_selection": true,
+      "arg_exact": true,
+      "arg_exact_lenient": true,
+      "id": 9669,
+      "n_gold_calls": 2
+    }
+  ]
+}

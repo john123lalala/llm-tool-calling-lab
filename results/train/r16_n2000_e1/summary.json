@@ -1,0 +1,79 @@
+{
+  "run_name": "r16_n2000_e1",
+  "provenance": {
+    "timestamp_utc": "2026-12-17T01:53:39.148302+00:00",
+    "git_commit": "7a4252c3ae2956b0fdec74a99bf31262122d2aca",
+    "git_dirty": false,
+    "command": "scripts/train_lora.py --config configs/lora_r16.json --run-name r16_n2000_e1 --n-train 2000",
+    "use_hub_kernels_env": "NO",
+    "versions": {
+      "python": "3.12.16",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+      "torch": "2.11.0+cu128",
+      "torch_cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "transformers": "5.27.1",
+      "peft": "0.22.0",
+      "vllm": null,
+      "datasets": "5.2.0",
+      "driver": "| NVIDIA-SMI 620.67.01              KMD Version: 621.01        CUDA UMD Version: 13.5     |"
+    }
+  },
+  "config": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "lr": 0.0002,
+    "warmup_ratio": 0.03,
+    "weight_decay": 0.0,
+    "max_grad_norm": 1.0,
+    "batch_size": 16,
+    "max_len": 2048,
+    "epochs": 1,
+    "n_train": 2000,
+    "seed": 42,
+    "checkpoint_fractions": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "save_every": 200,
+    "log_every": 10,
+    "grad_checkpointing": true,
+    "max_vram_fraction": 0.75
+  },
+  "n_train_requested": 2000,
+  "n_train_used": 1998,
+  "n_dropped_over_max_len": 2,
+  "dropped_ids": [
+    46894,
+    31328
+  ],
+  "train_ids_sha256": "afab7101b31e32a2bb83d56bbaf834da25aef194e7b293aea987d953e78fb6b6",
+  "train_tokens_total": 1126887,
+  "steps_total": 125,
+  "steps_done": 125,
+  "partial": false,
+  "checkpoint_steps": [
+    31,
+    62,
+    94,
+    125
+  ],
+  "trainable_params": 8798208,
+  "total_params": 502830976,
+  "wall_seconds": 136.2725214789989,
+  "peak_vram_gb_this_session": 6.370973184,
+  "preflight_worst_batch_peak_vram_gb": 6.317478912
+}
