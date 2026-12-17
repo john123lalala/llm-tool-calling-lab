@@ -145,7 +145,7 @@ def main() -> int:
     stop_at = min(total, args.max_steps) if args.max_steps else total
 
     base = AutoModelForCausalLM.from_pretrained(
-        cfg["model"], dtype=torch.bfloat16, attn_implementation="sdpa"
+        cfg["model"], dtype=torch.bfloat16, attn_implementation="sdpa", use_kernels=False
     ).cuda()
     if cfg["grad_checkpointing"]:
         base.gradient_checkpointing_enable()

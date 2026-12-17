@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import platform
 import subprocess
 import sys
@@ -39,6 +40,7 @@ def provenance() -> dict:
         "git_commit": _run(["git", "rev-parse", "HEAD"]),
         "git_dirty": bool(_run(["git", "status", "--porcelain", "--untracked-files=no"])),
         "command": " ".join(sys.argv),
+        "use_hub_kernels_env": os.environ.get("USE_HUB_KERNELS"),
         "versions": {
             "python": sys.version.split()[0],
             "platform": platform.platform(),

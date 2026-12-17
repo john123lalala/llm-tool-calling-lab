@@ -33,3 +33,11 @@ def test_split_removes_test_duplicates_from_train_and_val():
     assert s["counts"]["val_removed_dup_of_test"] == 1
     assert s["counts"]["train_removed_dup_of_test"] == 1
     assert s["removed"] == {"val": [v0], "train": [tr0]}
+
+
+def test_hub_kernels_disabled_on_import():
+    import os
+
+    import llmlab  # noqa: F401
+
+    assert os.environ["USE_HUB_KERNELS"] == "NO"
