@@ -512,10 +512,13 @@ What the classes say:
   repetition_penalty 1.05). Prefix caching is off because the benchmark reuses a fixed prompt
   set and HF has no such cache.
 - **What vLLM actually ran** (parsed from the server logs, `results/vllm/*_log_parsed.json`):
-  `model_impl=auto` picked vLLM's **Transformers modeling backend**, not its native Qwen2 class,
-  with FLASH_ATTN attention and fused qkv / gate-up projections. FlashInfer kernels were
-  disabled (`flashinfer-cubin` not installed, no nvcc), so sampling used the fallback path. The
-  native implementation (`--model-impl vllm`) was not tried.
+  vLLM ran its **Transformers modeling backend** with FLASH_ATTN attention and fused qkv /
+  gate-up projections. FlashInfer kernels were disabled (`flashinfer-cubin` not installed, no
+  nvcc), so sampling used the fallback path. *Correction:* an earlier version of this section
+  said `auto` had picked this backend "instead of the native Qwen2 class". That was wrong: in
+  vLLM 0.35.0 the registry maps `Qwen2ForCausalLM` to `TransformersForCausalLM`, so there is no
+  separate native Qwen2 class and `--model-impl vllm` runs the same code (see the optimization
+  addendum below).
 
 ### Correctness first: vLLM on val (n=499) against HF
 
@@ -654,3 +657,77 @@ about 50 tokens, so prefill is a large share of the work. No request hit the 384
 - **Peak GPU memory** for vLLM is set by `--gpu-memory-utilization`, not by the load: about
   12.6 GB total on the card at every level, of which about 2 GB is the desktop. HF's peak is far
   lower (see `torch_peak_allocated_gb` in the HF result files) but it also serves far less.
+
+### Addendum: serving optimizations (time-boxed to 45 minutes)
+
+Three more vLLM variants, each checked on val before any speed run (`scripts/run_vllm_variant.sh`
+benchmarks only if val arg_exact is within 0.02 of the HF reference). Same flags as above
+otherwise. All at commit 5232003, `git_dirty: false`.
+
+```bash
+scripts/run_vllm_variant.sh native_base Qwen/Qwen2.5-0.5B-Instruct results/val_base_native.json \
+    --model-impl vllm
+scripts/run_vllm_variant.sh native_lora toolcall results/val_r16_full_e1_step3647_native.json \
+    --model-impl vllm --lora toolcall=<ckpt_step_3647>
+python scripts/merge_lora.py --adapter <ckpt_step_3647> --out ~/llm-lab-artifacts/merged/r16_full_e1_step3647
+scripts/run_vllm_variant.sh native_merged merged results/val_r16_full_e1_step3647_native.json \
+    --model-impl vllm --model ~/llm-lab-artifacts/merged/r16_full_e1_step3647 --served-model-name merged
+scripts/run_vllm_variant.sh lora_rep toolcall results/val_r16_full_e1_step3647_native.json \
+    --lora toolcall=<ckpt_step_3647>
+python scripts/opt_table.py
+```
+
+| variant | protocol | val arg_exact | c=1 TPOT (ms) | c=1 TTFT p50 (ms) | c=32 output tok/s | c=32 TTFT p95 (ms) | natural c=16 req/s | natural c=16 TPOT (ms) | natural c=16 E2E p95 (ms) |
+|---|---|---|---|---|---|---|---|---|---|
+| base, model_impl=auto (first runs) | A | 0.667 | 2.09 | 13 | 8300 | 155 | 65.3 | 3.83 | 444 |
+| base, --model-impl vllm | B | 0.665 | 2.10 | 12 | 8399 | 144 | 69.5 | 3.61 | 417 |
+| LoRA unmerged, model_impl=auto (first runs) | A | 0.844 | 2.83 | 22 | 5860 | 213 | 46.5 | 5.69 | 678 |
+| LoRA unmerged, --model-impl vllm | B | 0.840 | 2.81 | 22 | 6224 | 253 | 36.2 | 7.34 | 899 |
+| LoRA unmerged, model_impl=auto (repeat) | B | 0.838 | 2.86 | 18 | 6256 | 199 | 35.6 | 7.42 | 912 |
+| LoRA merged into weights, --model-impl vllm | B | 0.844 | 2.10 | 11 | 8315 | 148 | 68.8 | 3.80 | 413 |
+
+Protocol A: the first runs above (fixed-length levels 1, 4, 16, 32, then natural c=1 and 16 on
+the same server). Protocol B: `run_vllm_variant.sh` (fixed-length c=1 and c=32, then natural
+c=16). Compare rows within protocol B.
+
+Val correctness for the new rows (byte-identical outputs to the HF reference / arg_exact verdict
+agreement, n=499): base `--model-impl vllm` 476 / 495, LoRA `--model-impl vllm` 489 / 496,
+LoRA repeat 490 / 497, merged 486 / 494.
+
+What it shows:
+
+- **"Native implementation" is not a separate code path here.** `--model-impl vllm` was passed
+  (it is in the recorded command), but the server log again says "Using Transformers modeling
+  backend": vLLM 0.35.0 registers `Qwen2ForCausalLM` as `TransformersForCausalLM`. The two base
+  rows therefore run the same code, and their difference (c=1 TPOT 2.09 against 2.10 ms; c=32
+  8,300 against 8,399 tokens/s) is a measure of run-to-run noise, about 1%.
+- **Run-to-run variance is larger for unmerged LoRA.** The three LoRA rows run the same code.
+  The two protocol-B runs agree (natural c=16: 36.2 and 35.6 req/s), but the protocol-A run gave
+  46.5 req/s and its c=32 throughput was 5,860 against about 6,240. I could not establish why;
+  the LoRA natural-stop figures should be read as varying by up to about 25% between runs.
+- **Merging removes the LoRA overhead entirely, with no accuracy loss.** The merged model (LoRA
+  folded into the bf16 weights with `merge_and_unload`, `results/vllm_opt/merge_info.json`) runs
+  at base-model speed: c=1 TPOT 2.10 ms (unmerged 2.81 to 2.86), c=32 8,315 tokens/s (unmerged
+  about 6,240, so +33%), natural c=16 68.8 req/s (unmerged about 36, so about 1.9x). Val
+  arg_exact is 0.844, the same level as unmerged LoRA (0.838 to 0.844). 486 of 499 merged outputs
+  are byte-identical to HF's unmerged-LoRA outputs, against 489 to 490 for unmerged vLLM, so
+  rounding the merged weights to bf16 changed only a few outputs and not the score.
+- **The trade-off.** Unmerged LoRA lets one base model in GPU memory serve many adapters, chosen
+  per request (multi-tenant or multi-task serving), at the cost measured here: about 35% higher
+  TPOT and 25% (c=32, fixed length) to 48% (natural stop, c=16) lower throughput for this 0.5B model, where the LoRA matmuls are a large
+  share of the per-token work. A merged model serves exactly one fine-tune with no overhead; a
+  second fine-tune needs a second full copy of the weights (and its own server or GPU memory).
+  For a single production adapter, merge; for many adapters, keep them unmerged.
+
+### Notes on memory and provenance
+
+- **GPU memory figures for vLLM reflect preallocation, not need.** vLLM reserves
+  `--gpu-memory-utilization` x card memory (0.65 x 16 GB, about 10.5 GB) at startup, mostly as KV
+  cache (8.9 GiB, about 745k tokens), whatever the load. The 12.6 GB peak in the tables is the
+  whole card as reported by `nvidia-smi`, including what other processes use: idle before each
+  server start this was 2.06 to 2.24 GB as measured here (CLAUDE.md estimates the Windows desktop
+  at about 3 GB). The 0.5B model's weights take 0.92 GiB; the model does not need 12.6 GB.
+- **Why the first cold-start record has `git_dirty: true`.** `results/vllm/base_startup_cold.json`
+  was written at commit 24b9541 while `src/llmlab.egg-info/` was (by mistake) tracked by git and
+  had just been rewritten by the editable install into `~/venvs/vllm`. No source file differed.
+  The egg-info was then untracked (commit 8c877d7) and every later record is clean.

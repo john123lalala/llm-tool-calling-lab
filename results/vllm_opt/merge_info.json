@@ -1,0 +1,26 @@
+{
+  "provenance": {
+    "timestamp_utc": "2026-12-17T03:06:23.246206+00:00",
+    "git_commit": "5232003d52c5df5311da8ba054b572618fe23c2b",
+    "git_dirty": false,
+    "command": "scripts/merge_lora.py --adapter /home/xin/llm-lab-artifacts/runs/r16_full_e1/ckpt_step_3647 --out /home/xin/llm-lab-artifacts/merged/r16_full_e1_step3647",
+    "use_hub_kernels_env": "NO",
+    "versions": {
+      "python": "3.12.16",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+      "torch": "2.14.0+cu130",
+      "torch_cuda": "13.0",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "transformers": "5.25.1",
+      "peft": "0.22.0",
+      "vllm": "0.35.0",
+      "datasets": "5.2.0",
+      "driver": "| NVIDIA-SMI 620.67.01              KMD Version: 621.01        CUDA UMD Version: 13.5     |"
+    }
+  },
+  "base": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter": "/home/xin/llm-lab-artifacts/runs/r16_full_e1/ckpt_step_3647",
+  "out": "/home/xin/llm-lab-artifacts/merged/r16_full_e1_step3647",
+  "dtype": "bfloat16",
+  "method": "peft merge_and_unload"
+}

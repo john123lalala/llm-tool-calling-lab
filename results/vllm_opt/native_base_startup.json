@@ -1,0 +1,56 @@
+{
+  "name": "native_base",
+  "provenance": {
+    "timestamp_utc": "2026-12-17T03:01:03.346691+00:00",
+    "git_commit": "5232003d52c5df5311da8ba054b572618fe23c2b",
+    "git_dirty": false,
+    "command": "scripts/vllm_server.py --name native_base --model-impl vllm",
+    "use_hub_kernels_env": "NO",
+    "versions": {
+      "python": "3.12.16",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+      "torch": "2.14.0+cu130",
+      "torch_cuda": "13.0",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "transformers": "5.25.1",
+      "peft": "0.22.0",
+      "vllm": "0.35.0",
+      "datasets": "5.2.0",
+      "driver": "| NVIDIA-SMI 620.67.01              KMD Version: 621.01        CUDA UMD Version: 13.5     |"
+    }
+  },
+  "command": [
+    "/home/xin/venvs/vllm/bin/vllm",
+    "serve",
+    "Qwen/Qwen2.5-0.5B-Instruct",
+    "--port",
+    "8000",
+    "--dtype",
+    "bfloat16",
+    "--gpu-memory-utilization",
+    "0.65",
+    "--max-model-len",
+    "4096",
+    "--generation-config",
+    "vllm",
+    "--no-enable-prefix-caching",
+    "--seed",
+    "0",
+    "--model-impl",
+    "vllm"
+  ],
+  "gpu_mem_used_mb_idle_before_start": 2157,
+  "gpu_mem_used_mb_after_ready": 12669,
+  "seconds_until_ready": 63.02601673299978,
+  "parsed_from_log": {
+    "torch_compile_s": 9.24,
+    "dynamo_transform_s": 4.28,
+    "graph_capture_s": 3.0,
+    "kv_cache_gib": 8.9,
+    "kv_cache_tokens": 745472.0,
+    "attention_backend": "FLASH_ATTN",
+    "model_backend": "Transformers"
+  },
+  "server_pid": 72919,
+  "log": "/home/xin/llm-lab-artifacts/vllm/native_base_server.log"
+}
