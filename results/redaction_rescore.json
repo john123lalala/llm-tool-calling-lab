@@ -1,0 +1,95 @@
+{
+ "results/preds/test_Qwen2.5-0.5B-Instruct_fewshot.jsonl": {
+  "redacted_outputs": 9,
+  "score_changed": 0,
+  "changes": []
+ },
+ "results/preds/test_Qwen2.5-0.5B-Instruct_native.jsonl": {
+  "redacted_outputs": 5,
+  "score_changed": 0,
+  "changes": []
+ },
+ "results/preds/test_Qwen2.5-0.5B-Instruct_zeroshot.jsonl": {
+  "redacted_outputs": 38,
+  "score_changed": 0,
+  "changes": []
+ },
+ "results/preds/val_base_native.jsonl": {
+  "redacted_outputs": 5,
+  "score_changed": 0,
+  "changes": []
+ },
+ "results/preds/val_kd3b_all_n8000_e1_step500_native.jsonl": {
+  "redacted_outputs": 1,
+  "score_changed": 1,
+  "changes": [
+   {
+    "id": 51997,
+    "before": {
+     "json_valid": true,
+     "tool_selection": true,
+     "arg_exact": false,
+     "arg_exact_lenient": true
+    },
+    "after": {
+     "json_valid": true,
+     "tool_selection": true,
+     "arg_exact": false,
+     "arg_exact_lenient": false
+    }
+   }
+  ]
+ },
+ "results/preds/val_kd3b_parsable_n8000_e1_step493_native.jsonl": {
+  "redacted_outputs": 1,
+  "score_changed": 1,
+  "changes": [
+   {
+    "id": 51997,
+    "before": {
+     "json_valid": true,
+     "tool_selection": true,
+     "arg_exact": false,
+     "arg_exact_lenient": true
+    },
+    "after": {
+     "json_valid": true,
+     "tool_selection": true,
+     "arg_exact": false,
+     "arg_exact_lenient": false
+    }
+   }
+  ]
+ },
+ "results/preds/val_r16_n2000_e1_step125_native.jsonl": {
+  "redacted_outputs": 1,
+  "score_changed": 1,
+  "changes": [
+   {
+    "id": 51997,
+    "before": {
+     "json_valid": true,
+     "tool_selection": true,
+     "arg_exact": false,
+     "arg_exact_lenient": true
+    },
+    "after": {
+     "json_valid": true,
+     "tool_selection": true,
+     "arg_exact": false,
+     "arg_exact_lenient": false
+    }
+   }
+  ]
+ },
+ "results/preds/vllm_val_base.jsonl": {
+  "redacted_outputs": 5,
+  "score_changed": 0,
+  "changes": []
+ },
+ "results/preds/vllm_val_native_base.jsonl": {
+  "redacted_outputs": 6,
+  "score_changed": 0,
+  "changes": []
+ }
+}

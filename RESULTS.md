@@ -8,6 +8,23 @@ Environment (from `results/env_check.json`): Python 3.12.16, torch 2.11.0+cu128,
 5.27.1, RTX 5070 Ti (sm_120), NVIDIA-SMI 620.67.01 / KMD 621.01, CUDA UMD 13.5. peft and vllm are
 not installed yet.
 
+> **Commit ids and the history rewrite.** The commit ids in this file and in the provenance of
+> `results/*.json` refer to the original, pre-publication history. The corresponding published
+> commits are listed in [`docs/commit_map.txt`](docs/commit_map.txt). The history was rewritten
+> once before publication, only to (1) replace third-party RapidAPI keys that occur in the
+> `Salesforce/xlam-function-calling-60k` dataset itself (and that models copied into their
+> outputs) with `REDACTED_RAPIDAPI_KEY`, and (2) remove the local configuration file `CLAUDE.md`.
+> No `results/*.json` file changed (byte-identical before and after). 71 model outputs in
+> `results/preds/` were redacted; rescoring them changes the score of 3 examples, all the same val
+> example (id 51997) in three student runs, and only the lenient metric (`arg_exact_lenient`
+> True -> False, because the copied key had equalled the tool's declared default); strict
+> metrics are unaffected. The reported numbers are those of the original runs. Details:
+> `results/redaction_rescore.json`.
+>
+> **Data excerpts.** Short examples quoted in this file and in `results/error_analysis_test_lora.json`
+> (33 examples: query, gold calls, prediction) come from `Salesforce/xlam-function-calling-60k`
+> (CC-BY-4.0); no bulk copy of the dataset is stored in this repository.
+
 ## Format decision (December 2026)
 
 Experiment 1 has three baseline formats: zero-shot JSON, few-shot JSON and Qwen's native

@@ -19,3 +19,6 @@ NOTES_zh.md
 
 # packaging metadata
 *.egg-info/
+
+# local assistant instructions (personal paths); removed from history before publication
+CLAUDE.md
