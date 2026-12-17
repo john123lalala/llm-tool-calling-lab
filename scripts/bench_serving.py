@@ -7,6 +7,9 @@ Usage:
 Prompts: native_prompt() of the first --n-prompts test examples (prompts only, never scored).
 Every request asks for exactly --max-tokens output tokens (ignore_eos), so TPOT and throughput
 compare across systems. Each concurrency level starts with a warmup that is not measured.
+
+--natural-stop: no ignore_eos, the model stops at <|im_end|> (max_tokens defaults to 384), which is
+closer to a real tool-calling load; output lengths then differ per request and are reported.
 """
 
 from __future__ import annotations
@@ -47,10 +50,10 @@ async def one_request(client, body: dict) -> dict:
             "n_out": n_usage if n_usage is not None else n_chunks}  # fmt: skip
 
 
-async def run_level(base_url, model, prompts, conc, n_req, n_warm, max_tokens) -> tuple:
+async def run_level(base_url, model, prompts, conc, n_req, n_warm, max_tokens, natural) -> tuple:
     body = lambda k: {  # noqa: E731
         "model": model, "prompt": prompts[k % len(prompts)], "max_tokens": max_tokens,
-        "ignore_eos": True, "temperature": 0.0, "top_p": 1.0, "top_k": -1,
+        "ignore_eos": not natural, "temperature": 0.0, "top_p": 1.0, "top_k": -1,
         "repetition_penalty": 1.0, "stream": True, "stream_options": {"include_usage": True},
     }  # fmt: skip
     limits = httpx.Limits(max_connections=conc + 4, max_keepalive_connections=conc + 4)
@@ -84,10 +87,13 @@ def main() -> int:
     ap.add_argument("--tokenizer", default="Qwen/Qwen2.5-0.5B-Instruct")
     ap.add_argument("--concurrency", type=int, nargs="+", default=[1, 4, 16, 32])
     ap.add_argument("--n-prompts", type=int, default=256)
-    ap.add_argument("--max-tokens", type=int, default=128)
+    ap.add_argument("--max-tokens", type=int, default=None, help="128, or 384 with --natural-stop")
+    ap.add_argument("--natural-stop", action="store_true")
     ap.add_argument("--startup", default=None, help="startup json from vllm_server.py")
     ap.add_argument("--out-dir", default="results")
     args = ap.parse_args()
+    if args.max_tokens is None:
+        args.max_tokens = 384 if args.natural_stop else 128
 
     rows, splits = load_rows(), load_splits()
     ids = splits["test"][: args.n_prompts]
@@ -98,7 +104,16 @@ def main() -> int:
     for c in args.concurrency:
         n_req, n_warm = max(200, 10 * c), max(8, 2 * c)
         reqs, wall, peak = asyncio.run(
-            run_level(args.base_url, args.model_name, prompts, c, n_req, n_warm, args.max_tokens)
+            run_level(
+                args.base_url,
+                args.model_name,
+                prompts,
+                c,
+                n_req,
+                n_warm,
+                args.max_tokens,
+                args.natural_stop,
+            )
         )
         s = summarize_requests(reqs, wall)
         s.update(
@@ -109,6 +124,11 @@ def main() -> int:
                 "all_requests_full_length": all(r["n_out"] == args.max_tokens for r in reqs),
             }
         )
+        lens = sorted(r["n_out"] for r in reqs)
+        s["output_len"] = {"min": lens[0], "p50": lens[len(lens) // 2],
+                           "p95": lens[int(0.95 * (len(lens) - 1))], "max": lens[-1],
+                           "mean": sum(lens) / len(lens),
+                           "hit_max_tokens": sum(n >= args.max_tokens for n in lens)}  # fmt: skip
         levels[str(c)] = s
         print(
             f"  c={c:>2} n={n_req} ttft p50/p95 {s['ttft_p50_ms']:.0f}/{s['ttft_p95_ms']:.0f} ms "
